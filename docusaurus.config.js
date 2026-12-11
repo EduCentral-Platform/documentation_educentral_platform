@@ -2,7 +2,8 @@ const deploymentHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.
 
 /** @type {import('@docusaurus/types').Config} */
 module.exports = {
-  title: 'EduCentral OS',
+  title: 'EduCentral',
+  favicon: 'img/educentral-icon.ico',
   tagline: 'Manual de desarrollo',
   url: process.env.SITE_URL || (deploymentHost ? 'https://' + deploymentHost : 'http://localhost:3000'),
   baseUrl: '/',
@@ -29,7 +30,7 @@ module.exports = {
     prism: { darkTheme: require('prism-react-renderer').themes.vsDark },
     mermaid: { theme: {light: 'neutral', dark: 'dark'} },
     navbar: {
-      title: 'EduCentral OS',
+      title: 'EduCentral',
       logo: { alt: '', src: 'img/educentral.jpg' },
       items: [
         { type: 'docSidebar', sidebarId: 'oficial', label: 'Documentación oficial', position: 'left' },

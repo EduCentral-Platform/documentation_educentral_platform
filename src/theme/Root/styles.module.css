@@ -1,7 +1,19 @@
 .chat { position: fixed; z-index: 199; bottom: 1rem; right: 1rem; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: .5rem; }
-.chat button { border: 1px solid var(--portal-border); border-radius: 6px; background: var(--portal-action-bg); color: var(--portal-action-fg); padding: .65rem 1rem; font: inherit; cursor: pointer; }
-.chat button:disabled { opacity: .6; cursor: default; }
-.chat form { width: min(22rem,calc(100vw - 2rem)); padding: 1rem; max-height: 68dvh; overflow-y: auto; background: var(--ifm-background-surface-color); border: 1px solid var(--portal-border); border-radius: 8px; box-shadow: 0 4px 18px #0002; }
-.chat label { font-weight: 650; }
+.launcher { display: inline-flex; align-items: center; gap: .55rem; border: 1px solid var(--portal-border); border-radius: 999px; background: var(--portal-action-bg); color: var(--portal-action-fg); padding: .45rem .9rem .45rem .5rem; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 2px 10px #0002; }
+.launcher img { width: 2.3rem; height: 2.3rem; object-fit: cover; border-radius: 50%; background: white; }
+.chat form { width: min(23rem,calc(100vw - 2rem)); padding: 1rem; max-height: 72dvh; overflow-y: auto; background: var(--ifm-background-surface-color); border: 1px solid var(--portal-border); border-radius: 10px; box-shadow: 0 4px 18px #0003; }
+.chat form > button { border: 1px solid var(--portal-border); border-radius: 6px; background: var(--portal-action-bg); color: var(--portal-action-fg); padding: .55rem .85rem; font: inherit; cursor: pointer; }
+.chat form > button:disabled { opacity: .6; cursor: default; }
+.chat label { display: block; font-weight: 650; }
 .chat textarea { display: block; width: 100%; margin: .5rem 0; padding: .6rem; font: inherit; color: inherit; background: var(--ifm-background-color); border: 1px solid var(--portal-border); border-radius: 4px; }
 .chat p { margin: .75rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.greeting { margin-bottom: .9rem; }
+.greeting > img { display: block; width: 4rem; height: 4rem; object-fit: cover; border: 1px solid var(--portal-border); border-radius: 50%; background: white; }
+.greeting p { line-height: 1.5; }
+.suggestions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.suggestions button { border: 1px solid var(--portal-border); border-radius: 999px; padding: .35rem .6rem; background: var(--portal-surface-hover); color: var(--ifm-font-color-base); font: inherit; font-size: .82rem; cursor: pointer; }
+.chat button:focus-visible, .chat textarea:focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .chat { bottom: .7rem; right: .7rem; }
+  .chat form { width: calc(100vw - 1.4rem); }
+}

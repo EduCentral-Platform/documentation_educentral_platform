@@ -38,13 +38,13 @@ function WorkflowDiagram() {
 
 export default function Home() {
   return (
-    <Layout title="Manual de desarrollo" description="Documentación de EduCentral OS para el equipo de desarrollo. Consulta el MVP, la arquitectura, el glosario y los sprints.">
+    <Layout title="Manual de desarrollo" description="Documentación de EduCentral para el equipo de desarrollo. Consulta el MVP, la arquitectura, el glosario y los sprints.">
       <main className={styles.main}>
         <header className={styles.hero}>
           <div>
             <div className={styles.edition}><span /> PROYECTO RIWI <b> / </b> V1.0</div>
             <h1>Manual de<br />desarrollo<span>.</span></h1>
-            <p>La guía del equipo para construir EduCentral OS, la plataforma de gestión académica para instituciones educativas.</p>
+            <p>La guía del equipo para construir EduCentral, la plataforma de gestión académica para instituciones educativas.</p>
             <div className={styles.actions}>
               <Link className={styles.primary} to="/docs/producto/mvp/">Explorar el MVP <ArrowRight size={17} /></Link>
               <a className={styles.secondary} href="/contexto-ia.md" download><Download size={16} /> Contexto para IA</a>

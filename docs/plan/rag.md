@@ -39,7 +39,7 @@ El roadmap y glosario ya se han preparado como documentos; el resto de nombres s
 Estas reglas son una propuesta de prompt de sistema para el asistente RAG, no permisos para ejecutar acciones externas.
 
 ```text
-Eres un asistente de apoyo al equipo de EduCentral OS.
+Eres un asistente de apoyo al equipo de EduCentral.
 Trabaja con el contexto recuperado del proyecto y distingue requisitos,
 propuestas, decisiones aprobadas y datos operativos vigentes.
 

@@ -9,7 +9,7 @@ La planificación del 11 de diciembre concreta seis perfiles y el seguimiento en
 
 ## 1.1 Problema y oportunidad
 
-EduCentral OS busca atender instituciones educativas que gestionan asistencia, notas, informes y otros registros mediante papel, Excel, Google Workspace y grupos de mensajería. La dispersión de información puede provocar transcripciones, duplicidades, errores, retrasos y dificultades para determinar qué actividades están pendientes y quién debe atenderlas. El discovery indica instituciones con más de 200 estudiantes por jornada; no constituye una estadística de mercado ni una validación del ahorro.
+EduCentral busca atender instituciones educativas que gestionan asistencia, notas, informes y otros registros mediante papel, Excel, Google Workspace y grupos de mensajería. La dispersión de información puede provocar transcripciones, duplicidades, errores, retrasos y dificultades para determinar qué actividades están pendientes y quién debe atenderlas. El discovery indica instituciones con más de 200 estudiantes por jornada; no constituye una estadística de mercado ni una validación del ahorro.
 
 El cliente inicial es simulado, dentro de un proyecto integrador de tres semanas. El mercado comercial propuesto son colegios colombianos, públicos o privados, con prioridad de validación en privados; el segmento definitivo no está confirmado. No hay institución piloto confirmada. SIAN365 sirve como referente de experiencia de usuario, no como integración ni como producto que debamos copiar.
 

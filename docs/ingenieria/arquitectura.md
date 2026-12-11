@@ -57,7 +57,7 @@ flowchart TB
 ## 9.3 Estructura del repositorio
 
 ```text
-educentral-os/
+educentral/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py

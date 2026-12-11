@@ -3,7 +3,7 @@ title: Documentación oficial
 slug: /oficial
 sidebar_position: 1
 sidebar_label: Índice de documentos
-description: Documentos emitidos por RIWI y entregables aprobados de EduCentral OS, con su versión y estado de publicación.
+description: Documentos emitidos por RIWI y entregables aprobados de EduCentral, con su versión y estado de publicación.
 ---
 
 ## Enunciado de RIWI

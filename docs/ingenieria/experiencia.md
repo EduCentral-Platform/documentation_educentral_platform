@@ -44,6 +44,8 @@ No es necesario usar IA para cálculos deterministas. Las calificaciones, permis
 
 ## 12.3 Asistente IA (HU-020)
 
+La guía de implementación del asistente público Eddi está en [Ingeniería → Chat Eddi](/docs/ingenieria/asistente-eddie/). Esa guía describe el asistente del manual y no implica acceso a los expedientes de la plataforma educativa.
+
 **Alcance propuesto:** asistente de consultas rápidas sobre manual de uso, definiciones de indicadores y métricas agregadas autorizadas. Ejemplos: «¿Cómo confirmo la asistencia?», «¿Qué significa cumplimiento de notas?», «¿Cuántas sesiones pendientes tiene mi grupo?». No es un chatbot de atención a menores ni un sistema de evaluación psicológica.
 
 Implementación mínima:

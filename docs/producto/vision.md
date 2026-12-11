@@ -5,7 +5,7 @@ sidebar_label: "Visión del producto"
 
 *Documento maestro v1.0 · propuesta del 10/12/2026 · 1*
 
-EduCentral OS es una plataforma web de gestión e inteligencia operativa para instituciones educativas. Su propósito no es reemplazar todas las herramientas existentes ni construir un ERP completo en tres semanas, sino centralizar los procesos académicos prioritarios y convertir los registros cotidianos en indicadores accionables para los directivos.
+EduCentral es una plataforma web de gestión e inteligencia operativa para instituciones educativas. Su propósito no es reemplazar todas las herramientas existentes ni construir un ERP completo en tres semanas, sino centralizar los procesos académicos prioritarios y convertir los registros cotidianos en indicadores accionables para los directivos.
 
 En la primera versión, un administrador configura la institución, registra usuarios y estudiantes, organiza los cursos y asigna docentes. Los docentes registran asistencia y calificaciones desde un navegador; los usuarios autorizados supervisan pendientes, revisan informes y generan boletines personalizados. Un panel de control identifica registros incompletos y posibles cuellos de botella. Como ampliación acotada, un asistente de consultas responde preguntas sobre procedimientos o indicadores agregados autorizados.
 

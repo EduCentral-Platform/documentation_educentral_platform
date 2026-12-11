@@ -13,7 +13,7 @@ sidebar_label: "Contexto del plan"
 
 ## Producto y alcance
 
-EduCentral OS es una propuesta de plataforma web SaaS B2B de gestión educativa e inteligencia operativa para instituciones educativas, con enfoque inicial en colegios. Nace como proyecto integrador de RIWI y tiene una posible etapa de comercialización posterior.
+EduCentral es una propuesta de plataforma web SaaS B2B de gestión educativa e inteligencia operativa para instituciones educativas, con enfoque inicial en colegios. Nace como proyecto integrador de RIWI y tiene una posible etapa de comercialización posterior.
 
 El problema central es la dispersión de datos y procesos entre papel, Excel, Google Workspace y grupos de mensajería. Esto puede producir duplicidades, errores, retrasos, cuellos de botella y dificultad para tomar decisiones. La propuesta no busca reemplazar indiscriminadamente todas las herramientas existentes ni construir un ERP completo en tres semanas.
 

@@ -1,4 +1,4 @@
-# EduCentral OS · Documentación del proyecto
+# EduCentral · Documentación del proyecto
 
 Manual de desarrollo en español construido con Docusaurus. Reúne el documento maestro v1.0 (10 de diciembre de 2026), el glosario técnico y de negocio v1.0 y el roadmap v1.0-rag (11 de diciembre de 2026). El contenido se puede compilar desde este repositorio de forma independiente.
 
@@ -39,7 +39,7 @@ npm run serve
 |---|---|
 | `docs/oficial/` | Sección independiente de documentación oficial, con índice y navegación automática |
 | `docs/producto/` | Visión, alcance, requisitos, permisos y backlog del documento maestro |
-| `docs/ingenieria/` | Arquitectura, API, modelo de datos, seguridad, operación y pruebas del maestro |
+| `docs/ingenieria/` | Arquitectura, API, modelo de datos, seguridad, operación, pruebas y guía del asistente Eddi |
 | `docs/entrega/` | Organización inicial, decisiones, entregables y fuentes del maestro |
 | `docs/plan/` | Roadmap por sprint, actividades y anexos de referencia |
 | `docs/glosario/` | Los 17 capítulos del glosario, incluidos indicadores y convenciones |
@@ -58,9 +58,9 @@ Registra los avances en [Seguimiento público](docs/plan/seguimiento.md) con su 
 
 La función `api/chat.js` recupera hasta tres fragmentos de los Markdown públicos y devuelve la respuesta con enlaces locales. Cada pregunta es independiente. La documentación se puede navegar sin configurar el chat.
 
-En **Project Settings → Environment Variables**, configura las cinco variables de [.env.example](.env.example) para los entornos que usarán el asistente. Usa un servicio HTTPS compatible con Chat Completions que acepte `max_tokens`, y la URL REST y el token de escritura de una base Upstash Redis. El proveedor recibe la pregunta y los fragmentos. Redis conserva contadores temporales y un identificador derivado de la IP mediante HMAC. La función no guarda historiales.
+En **Project Settings → Environment Variables**, configura las cinco variables de [.env.example](.env.example) para los entornos que usarán el asistente. Configura `CHAT_API_URL` con el endpoint de OpenRouter, `CHAT_API_KEY` con tu clave secreta y `CHAT_MODEL` con el identificador completo del modelo elegido. Comprueba que ese modelo aparezca como gratuito en OpenRouter y esté disponible para tu cuenta. La URL y el token de escritura de Upstash Redis habilitan el límite de consumo compartido. El proveedor recibe la pregunta y los fragmentos. Redis conserva contadores temporales y un identificador derivado de la IP mediante HMAC. La función no guarda historiales.
 
-Para rotar la credencial, actualiza `CHAT_API_KEY` y vuelve a desplegar. Si cambias de proveedor, actualiza también `CHAT_API_URL` y `CHAT_MODEL`. Verifica una consulta en el despliegue nuevo antes de revocar la clave anterior. Usa credenciales y bases separadas para Preview y Production si necesitas presupuestos independientes.
+Para rotar la credencial, actualiza `CHAT_API_KEY` y vuelve a desplegar. Si cambias de proveedor, actualiza también `CHAT_API_URL`, `CHAT_API_KEY` y `CHAT_MODEL`. Verifica una consulta en el despliegue nuevo antes de revocar la clave anterior. Usa credenciales y bases separadas para Preview y Production si necesitas presupuestos independientes.
 
 El límite compartido por base es de 100 solicitudes al modelo en 24 horas desde la primera reserva y 6 por cliente en 60 segundos. Cada entrada admite 500 caracteres y la salida se limita a 280 tokens. Un fallo de Redis bloquea el acceso al modelo. Una reserva cuenta incluso si el proveedor falla. Configura además el presupuesto monetario en el proveedor según el precio del modelo.
 

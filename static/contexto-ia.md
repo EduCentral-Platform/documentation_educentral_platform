@@ -1,10 +1,10 @@
-# EduCentral OS · Contexto para un modelo de IA
+# EduCentral · Contexto para un modelo de IA
 
 **Corte documental del 11 de diciembre de 2026.** Proyecto EDU, CODEUP RIWI – Beyond Limits, Ruta Avanzada 2026, C5 BQA. Este archivo se puede entregar por separado a un asistente que vaya a diseñar, implementar o revisar una historia. Resume el contenido de los tres documentos de la versión inicial. El repositorio de documentación contiene el manual. Para afirmar que una funcionalidad existe, hace falta evidencia en el repositorio de la aplicación, en las pruebas o en el despliegue correspondiente.
 
 ## Qué problema resuelve
 
-Un colegio puede repartir la asistencia, las notas y los informes entre papel, hojas de cálculo y mensajería. Si una clase carece de registros, rectoría necesita saber si se canceló, si el docente sigue a tiempo o si hay una entrega vencida. EduCentral OS propone registrar lo esperado y lo confirmado para responder esa pregunta por sede, jornada, grupo y periodo.
+Un colegio puede repartir la asistencia, las notas y los informes entre papel, hojas de cálculo y mensajería. Si una clase carece de registros, rectoría necesita saber si se canceló, si el docente sigue a tiempo o si hay una entrega vencida. EduCentral propone registrar lo esperado y lo confirmado para responder esa pregunta por sede, jornada, grupo y periodo.
 
 El cliente del proyecto académico es simulado. El comprador comercial previsto es la institución educativa colombiana. Docentes y personal administrativo operan el sistema. Rectoría y coordinación consultan indicadores y autorizan cambios. La suscripción B2B por estudiantes activos y módulos, los precios en COP y las estimaciones de ahorro son hipótesis para validar con un piloto. Para la demo se usan dos instituciones sintéticas que permitan comprobar el aislamiento.
 
