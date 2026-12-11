@@ -66,12 +66,12 @@ module.exports = async function chat(req,res) {
     const hits = passages(body.question)
     if (!hits.length) return res.status(200).json({answer:'No encontré esa información en el manual.',sources:[]})
     const env = process.env
-    if (!env.CHAT_API_KEY || !env.CHAT_MODEL || !env.UPSTASH_REDIS_REST_URL || !env.UPSTASH_REDIS_REST_TOKEN) throw Error('configuration')
+    if (!env.CHAT_API_KEY || !env.CHAT_MODEL || !env.KV_REST_API_URL || !env.KV_REST_API_TOKEN) throw Error('configuration')
     const modelUrl = endpoint(env.CHAT_API_URL)
     const ip = req.headers['x-vercel-forwarded-for'] || req.socket?.remoteAddress || 'shared'
-    const client = createHmac('sha256',env.UPSTASH_REDIS_REST_TOKEN).update(String(ip)).digest('hex')
-    const quota = await fetch(endpoint(env.UPSTASH_REDIS_REST_URL),{method:'POST', redirect:'error',signal:AbortSignal.timeout(3000),
-      headers:{Authorization:'Bearer '+env.UPSTASH_REDIS_REST_TOKEN,'Content-Type':'application/json'},
+    const client = createHmac('sha256',env.KV_REST_API_TOKEN).update(String(ip)).digest('hex')
+    const quota = await fetch(endpoint(env.KV_REST_API_URL),{method:'POST', redirect:'error',signal:AbortSignal.timeout(3000),
+      headers:{Authorization:'Bearer '+env.KV_REST_API_TOKEN,'Content-Type':'application/json'},
       body:JSON.stringify(['EVAL',quotaScript,2,'edu:chat:client:'+client,'edu:chat:global'])})
     if (!quota.ok) throw Error('quota unavailable')
     const quotaData = await quota.json()

@@ -30,8 +30,8 @@ La integración compatible separa la URL, la credencial y el modelo. Para OpenRo
 | `CHAT_API_URL` | Endpoint de Chat Completions. OpenRouter usa `https://openrouter.ai/api/v1/chat/completions`. |
 | `CHAT_API_KEY` | Clave API del lado servidor. Nunca se incorpora al código del navegador ni al repositorio. |
 | `CHAT_MODEL` | Identificador exacto del modelo, con `:free` cuando aplique. |
-| `UPSTASH_REDIS_REST_URL` | URL REST de la base Redis compartida para los límites. |
-| `UPSTASH_REDIS_REST_TOKEN` | Token REST de acceso a esa base. Mantenerlo privado. |
+| `KV_REST_API_URL` | URL REST de la base Redis compartida para los límites. |
+| `KV_REST_API_TOKEN` | Token REST de acceso a esa base. Mantenerlo privado. |
 
 La clave API, el token REST y cualquier otro valor secreto se guardan exclusivamente en la configuración privada de Vercel. `.env.example` contiene nombres de variables sin credenciales reales.
 
