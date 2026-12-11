@@ -1,0 +1,70 @@
+.main {
+  width: min(1180px, 100% - clamp(2.4rem, 9vw, 9rem));
+  margin: 0 auto;
+  color: var(--ifm-heading-color);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: center;
+  padding: clamp(3rem, 6.8vw, 6.3rem) 0 clamp(2.8rem, 6vw, 5rem);
+}
+.edition, .mono {
+  font: 600 .69rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .09em;
+}
+.edition { display: flex; align-items: center; gap: .7rem; }
+.edition span { width: 19px; height: 2px; background: currentColor; }
+.edition b { color: #989898; }
+.hero h1 { margin: 1.25rem 0; font-size: clamp(3.8rem, 6.4vw, 6rem); line-height: .96; letter-spacing: -.071em; }
+.hero h1 span { color: #777; }
+.hero p, .card p { color: var(--portal-text-muted); }
+.hero p { font-size: clamp(1.02rem, 1.5vw, 1.15rem); max-width: 30rem; line-height: 1.6; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.7rem; }
+.actions a { display: inline-flex; align-items: center; gap: .65rem; padding: .7rem 1rem; border-radius: 6px; font-size: .89rem; font-weight: 650; text-decoration: none; }
+.primary, .primary:hover { background: var(--portal-action-bg); color: var(--portal-action-fg); }
+.primary:hover { background: var(--portal-action-hover); }
+.secondary { border: 1px solid var(--portal-border); color: var(--ifm-font-color-base); }
+.secondary:hover { background: var(--portal-surface-hover); }
+.diagram { border: 1px solid #363636; color: #f8f8f8; background: #171717; border-radius: 10px; overflow: hidden; }
+.diagramHeader { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #393939; padding: .85rem 1.15rem; }
+.diagramHeader span:first-child { display: flex; align-items: center; gap: .55rem; font-size: .84rem; font-weight: 570; }
+.mono { color: #c3c3c3; }
+.canvas { padding: 2.6rem 1.5rem; display: flex; flex-direction: column; align-items: center; background-image: radial-gradient(#424242 0.8px, transparent 1px); background-size: 13px 13px; }
+.node, .output { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 5px; font-size: .82rem; font-weight: 550; padding: .54rem .85rem; line-height: 1.4; }
+.node { color: #f1f1f1; border: 1px solid #686868; background: #262626; }
+.output { background: #eee; color: #171717; border: 1px solid white; }
+.node svg, .output svg { width: 15px; height: 15px; }
+.pair { display: flex; width: 100%; max-width: 338px; justify-content: space-around; }
+.branches, .merge { position: relative; height: 16px; width: min(50%, 169px); border: 1px solid #aaa; margin-top: 16px; border-bottom: none; }
+.branches::before, .merge::before { content: ''; height: 16px; width: 1px; background: #aaa; position: absolute; bottom: 100%; left: 50%; }
+.merge { transform: rotate(180deg); margin: 0 0 16px; }
+.section { padding: 2.25rem 0; border-top: 1px solid var(--portal-border); }
+.main h2 { font-size: clamp(1.55rem, 2.4vw, 2rem); letter-spacing: -.05em; margin: 0 0 1.2rem; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: .85rem; }
+.card { display: block; padding: 1.25rem; border: 1px solid var(--portal-border); border-radius: 8px; color: inherit; text-decoration: none; }
+.card:hover { border-color: #737373; background: var(--portal-surface-hover); color: inherit; text-decoration: none; }
+.cardTop { display: flex; align-items: center; justify-content: space-between; }
+.cardTop svg:last-child { color: #777; }
+.card h3 { font-size: 1.13rem; margin: 1.1rem 0 .4rem; letter-spacing: -.035em; }
+.card p { font-size: .87rem; line-height: 1.55; margin: 0; }
+.quick { padding: .5rem 0 3rem; }
+.quick div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2rem; }
+.quick a { display: flex; gap: .65rem; align-items: center; border-top: 1px solid var(--portal-border); padding: .85rem 0; text-decoration: none; font-size: .94rem; }
+.quick a svg:last-child { margin-left: auto; }
+.quick a:hover { text-decoration: underline; }
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .hero { gap: 1.8rem; }
+}
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 1fr; padding-top: 2.7rem; }
+  .canvas { padding: 1.5rem .8rem; }
+  .quick div { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .cards { grid-template-columns: 1fr; }
+  .card { padding: 1rem; }
+  .card h3 { margin-top: .65rem; }
+}

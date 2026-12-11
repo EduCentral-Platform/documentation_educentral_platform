@@ -1,0 +1,87 @@
+---
+title: "10. Modelo de datos y ciclo de vida"
+sidebar_label: "Modelo de datos"
+---
+
+*Documento maestro v1.0 · propuesta del 10/12/2026 · 10*
+
+## 10.1 Entidades principales (modelo lógico)
+
+Todas las entidades institucionales tienen `institution_id` salvo catálogos globales e identidad de cuenta. Las relaciones incluyen claves foráneas y, cuando aplique, referencias compuestas por institución e ID para impedir cruces entre tenants. UUID para identificadores públicos no sustituye autorización. Fechas con zona horaria coherente (almacenar UTC, mostrar America/Bogota).
+
+| Entidad | Atributos relevantes | Restricciones principales |
+|---|---|---|
+| institutions | id, name, slug, logo_ref, status | slug único |
+| campuses | id, institution_id, name | nombre único por institución |
+| shifts | id, institution_id, name | nombre único por institución |
+| users | id, email, password_hash, name, status | email único normalizado |
+| memberships | id, institution_id, user_id, status | único institución/usuario |
+| roles | id, institution_id, name, is_system, status | nombre único por institución |
+| permissions | id, code, description, delegable | code único |
+| role_permissions | institution_id, role_id, permission_id | único rol/permiso |
+| membership_roles | institution_id, membership_id, role_id | único membresía/rol |
+| sessions_auth | id_hash, membership_id, expires_at, revoked_at | token hash único; expiración |
+| students | id, institution_id, external_id, names, status | identificador externo único por institución |
+| grades_levels | id, institution_id, name | nombre único por institución |
+| academic_groups | id, institution_id, campus_id, shift_id, grade_level_id, name, academic_year | único por sede/jornada/grado/año/nombre |
+| subjects | id, institution_id, name | nombre único por institución |
+| periods | id, institution_id, academic_year, name, start_at, end_at, status, revision | fechas válidas y transición controlada |
+| enrollments | id, institution_id, student_id, group_id, valid_from, valid_to, status | vigencia sin solapamientos incompatibles; historial |
+| teaching_assignments | id, institution_id, membership_id, group_id, subject_id, valid_from, valid_to | evitar asignaciones incompatibles; comprobar rol |
+| group_directors | institution_id, group_id, membership_id, valid_from, valid_to | vínculo vigente y autorizado |
+| class_sessions | id, institution_id, assignment_id, date, block, deadline_at, status | único asignación/fecha/bloque |
+| attendance_records | id, institution_id, session_id, enrollment_id, status, updated_by | único sesión/matrícula |
+| grading_schemes | id, institution_id, period_id, assignment_id, min_grade, max_grade, pass_grade, decimals | único periodo/asignación; escala válida |
+| grading_components | id, institution_id, scheme_id, name, weight, deadline_at | pesos positivos; suma validada en transacción |
+| grade_records | id, institution_id, component_id, enrollment_id, value, updated_by | único componente/matrícula; decimal |
+| period_revisions | id, institution_id, period_id, revision, closed_at, closed_by | único periodo/revisión |
+| bulletin_issues | id, institution_id, period_revision_id, enrollment_id, issued_by, issued_at, file_ref, checksum | único revisión/matrícula para emisión idempotente |
+| audit_events | id, institution_id, actor_membership_id, action, entity_type, entity_id, at, request_id, result, metadata_min | append-only lógico, sin secretos |
+| import_jobs (S) | id, institution_id, actor_id, checksum, status, counts | idempotencia y reporte de errores |
+
+No almacenar nombres de docentes o estudiantes repetidos en tablas de asistencia o calificaciones. Usar relaciones y agregaciones; conservar versiones documentales y snapshots estrictamente necesarios como excepciones justificadas. Las dependencias funcionales deben revisarse con el ER físico para demostrar 3FN cuando aplique; esta tabla es diseño lógico, no certificación de normalización del esquema aún no construido.
+
+## 10.2 Diagrama ER simplificado (núcleo)
+
+```mermaid
+erDiagram
+    INSTITUTIONS ||--o{ MEMBERSHIPS : contiene
+    USERS ||--o{ MEMBERSHIPS : pertenece
+    INSTITUTIONS ||--o{ ROLES : configura
+    MEMBERSHIPS ||--o{ MEMBERSHIP_ROLES : recibe
+    ROLES ||--o{ MEMBERSHIP_ROLES : asigna
+    ROLES ||--o{ ROLE_PERMISSIONS : otorga
+    PERMISSIONS ||--o{ ROLE_PERMISSIONS : define
+    INSTITUTIONS ||--o{ ACADEMIC_GROUPS : organiza
+    INSTITUTIONS ||--o{ STUDENTS : registra
+    STUDENTS ||--o{ ENROLLMENTS : tiene
+    ACADEMIC_GROUPS ||--o{ ENROLLMENTS : agrupa
+    MEMBERSHIPS ||--o{ TEACHING_ASSIGNMENTS : imparte
+    ACADEMIC_GROUPS ||--o{ TEACHING_ASSIGNMENTS : recibe
+    SUBJECTS ||--o{ TEACHING_ASSIGNMENTS : corresponde
+    TEACHING_ASSIGNMENTS ||--o{ CLASS_SESSIONS : programa
+    CLASS_SESSIONS ||--o{ ATTENDANCE_RECORDS : contiene
+    ENROLLMENTS ||--o{ ATTENDANCE_RECORDS : registra
+    PERIODS ||--o{ GRADING_SCHEMES : define
+    TEACHING_ASSIGNMENTS ||--o{ GRADING_SCHEMES : usa
+    GRADING_SCHEMES ||--o{ GRADING_COMPONENTS : contiene
+    GRADING_COMPONENTS ||--o{ GRADE_RECORDS : recibe
+    ENROLLMENTS ||--o{ GRADE_RECORDS : obtiene
+    PERIODS ||--o{ PERIOD_REVISIONS : versiona
+    PERIOD_REVISIONS ||--o{ BULLETIN_ISSUES : emite
+    ENROLLMENTS ||--o{ BULLETIN_ISSUES : recibe
+```
+
+Las tablas de sede, jornada, nivel, auditoría y sesión de autenticación se omiten del diagrama por legibilidad; están incluidas en el diccionario. Entregable final: diagrama ER completo con PK, FK, cardinalidades y restricciones de las migraciones ejecutadas.
+
+## 10.3 Ciclo de vida y analítica
+
+1. Captura: entrada manual o importación autorizada; validación y deduplicación.
+2. Operación: PostgreSQL transaccional como fuente de verdad.
+3. Consumo: consultas SQL agregadas para dashboard e informes; no duplicar base por prematuridad.
+4. Retiro/graduación: matrícula inactiva, historial consultable según permiso y finalidad.
+5. Archivo: aplicar política de retención aprobada; copia protegida si procede.
+6. Analítica futura: ETL incremental a esquema o base separada, identificadores desidentificados, métricas por periodo y sede, controles de acceso, conciliación de conteos y borrado/retención conforme a política.
+7. Eliminación: solo cuando autorizada y compatible con obligaciones de conservación; incluye copias, archivos y proveedores según procedimiento.
+
+No existe plazo legal específico verificado en este documento; no asumir eliminación automática al grado. El MVP no crea un almacén analítico separado.

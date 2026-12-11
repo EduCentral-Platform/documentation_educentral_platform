@@ -1,0 +1,7 @@
+.chat { position: fixed; z-index: 199; bottom: 1rem; right: 1rem; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: .5rem; }
+.chat button { border: 1px solid var(--portal-border); border-radius: 6px; background: var(--portal-action-bg); color: var(--portal-action-fg); padding: .65rem 1rem; font: inherit; cursor: pointer; }
+.chat button:disabled { opacity: .6; cursor: default; }
+.chat form { width: min(22rem,calc(100vw - 2rem)); padding: 1rem; max-height: 68dvh; overflow-y: auto; background: var(--ifm-background-surface-color); border: 1px solid var(--portal-border); border-radius: 8px; box-shadow: 0 4px 18px #0002; }
+.chat label { font-weight: 650; }
+.chat textarea { display: block; width: 100%; margin: .5rem 0; padding: .6rem; font: inherit; color: inherit; background: var(--ifm-background-color); border: 1px solid var(--portal-border); border-radius: 4px; }
+.chat p { margin: .75rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }

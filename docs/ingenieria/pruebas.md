@@ -1,0 +1,62 @@
+---
+title: "16. Pruebas y aceptación"
+sidebar_label: "Pruebas y aceptación"
+---
+
+*Documento maestro v1.0 · propuesta del 10/12/2026 · 16*
+
+## 16.1 Estrategia
+
+Unitarias: cálculo, validaciones, permisos y transiciones. Integración: API + PostgreSQL real de pruebas, restricciones y transacciones. UI: validaciones, estados y navegación. E2E: Playwright o escenario manual repetible del flujo principal. Seguridad: accesos cruzados, roles y exportación; rendimiento: medición con dataset sintético. Evidencias: ID, fecha, ambiente, datos, esperado, observado, estado, captura/log sanitizado, PR de corrección si falla.
+
+## 16.2 Matriz inicial de casos
+
+Todos los casos están **pendientes de ejecución**. Agregar resultado observado al ejecutar.
+
+| ID | HU/Req | Escenario | Resultado esperado |
+|---|---|---|---|
+| CP01 | HU-001 | Credencial válida e inválida; logout | Sesión válida; errores genéricos; sesión revocada |
+| CP02 | HU-003 | Crear rol personalizado y asignar dos roles | Permisos delegables efectivos sin escalamiento |
+| CP03 | HU-004 | Desactivar usuario / último admin | Usuario sin acceso; último admin protegido |
+| CP04 | HU-005/006 | CRUD y referencia inválida | Datos válidos persisten, inválidos se rechazan |
+| CP05 | HU-007 | Docente consulta otro grupo | API deniega sin exponer información |
+| CP06 | HT-003 | Usuario institución A accede a estudiante B por ID | Denegado, sin lectura ni mutación |
+| CP07 | HU-008/009 | Dos sesiones en día y reenvío de lote | Bloques válidos; cero duplicados |
+| CP08 | HU-010 | Confirmación con estudiante sin estado | Rechazo; borrador preservado |
+| CP09 | HU-010 | Confirmar completo y editar sin permiso | Confirma; edición posterior denegada |
+| CP10 | HU-010 | Corrección autorizada con motivo | Cambio válido y evento auditado |
+| CP11 | HU-011 | Pesos 40+50 y escala invertida | Rechazo; configuración previa intacta |
+| CP12 | HU-012 | Nota fuera de rango y grupo ajeno | Rechazo sin mutación |
+| CP13 | HU-013 | 4,0 × 40% + 3,0 × 60% | 3,4 según precisión |
+| CP14 | HU-013 | Componente obligatorio faltante | Incompleto, no tratado como cero |
+| CP15 | HU-014 | Cierre con faltantes | Permanece abierto y muestra pendientes |
+| CP16 | HU-014 | Cierre completo y edición docente | Cierre válido; edición denegada |
+| CP17 | HU-014 | Reapertura sin motivo/con motivo; recierre | Rechazo sin motivo; autorizado y auditado; nueva revisión |
+| CP18 | HU-015 | Completar una sesión pendiente | Indicador cambia conforme al denominador |
+| CP19 | HU-015 | Sin registros esperados | N/D, no porcentaje engañoso |
+| CP20 | HU-016 | Exportación por docente | Solo sus asignaciones, auditoría y CSV correcto |
+| CP21 | HU-017 | Emitir PDF en periodo cerrado | PDF con logo, datos, notas calculadas y revisión correctos |
+| CP22 | HU-017 | Emitir antes de cierre o descargar de otro tenant | Denegado |
+| CP23 | HU-017 | Recierre tras corrección | Versión anterior protegida, nueva versión coherente |
+| CP24 | RNF04 | CSRF, sesión expirada y login repetido | Escrituras sin token válido rechazadas, expiración y límite |
+| CP25 | RNF06 | Dos solicitudes concurrentes de nota/cierre | No hay cambios silenciosos tras cierre ni duplicados |
+| CP26 | RNF01/12 | Asistencia a 360 px y teclado | Flujo usable, estados visibles y foco adecuado |
+| CP27 | HT-004 | Reinicio cloud y acceso desde otra red | URL operativa, datos persisten |
+| CP28 | RNF10 | Restaurar respaldo sintético | Datos y relaciones esperados recuperados |
+| CP29 | RNF02 | 500 estudiantes y 10 usuarios concurrentes | Medir p95 y PDF, documentar resultado y desviación |
+| CP30 | HU-018 (S) | CSV inválido y reimportación | Errores claros, sin duplicados ni cambios parciales |
+| CP31 | HU-019 (S) | Conflicto de horario | Conflicto detectado |
+| CP32 | HU-020 (S) | FAQ, métrica, dato ajeno, prompt malicioso y caída | Fuente, scope, rechazo y fallback correcto |
+| CP33 | HU-021 (S) | Lote de boletines | Archivos correctos, protegidos y fallos identificados |
+| CP34 | Flujo E2E | Login → configuración → estudiante → asistencia → nota → cierre → informe/boletín | Flujo completo persistido y auditado |
+
+## 16.3 Criterios de aceptación de la release
+
+- Todas las historias Must aprobadas o cambio de alcance explícitamente acordado, respetando requerimientos RIWI.
+- Cero defectos críticos/altos abiertos que afecten seguridad o flujo principal; los restantes documentados con prioridad.
+- Pruebas negativas de permisos y aislamiento aprobadas; PDF/informes coherentes con DB.
+- URL pública funcional con datos sintéticos y credenciales controladas; instalación reproducible.
+- Documentación, prototipos, evidencia Scrum/Git/IA, pruebas y ambos pitches listos.
+- Registrar aprobación del PO y revisión SM/equipo; no confundir aceptación interna con aprobación del jurado.
+
+Plantilla de defecto: BUG-ID | HU/CP | entorno | pasos | esperado | observado | severidad | responsable | estado | PR/evidencia. Severidad crítica: fuga de datos, corrupción o flujo principal bloqueado; alta: función Must inutilizable; media/baja: degradación o defecto menor.

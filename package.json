@@ -1,0 +1,36 @@
+{
+  "name": "educentral-documentacion",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "docusaurus start",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/theme-mermaid": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "0.55.3",
+    "@mdx-js/react": "^3.1.1",
+    "lucide-react": "^0.468.0",
+    "prism-react-renderer": "2.4.1",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "browserslist": {
+    "production": [
+      "> 0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 2 Chrome versions",
+      "last 2 Firefox versions",
+      "last 3 Safari versions"
+    ]
+  }
+}

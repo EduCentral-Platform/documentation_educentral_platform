@@ -1,0 +1,12 @@
+{
+  "theme.SearchBar.label": { "message": "Buscar" },
+  "theme.SearchBar.seeAll": { "message": "Ver todos los resultados" },
+  "theme.SearchBar.noResultsText": { "message": "Sin resultados" },
+  "theme.SearchBar.searchInContext": { "message": "Ver resultados en {context}" },
+  "theme.SearchBar.seeAllOutsideContext": { "message": "Ver resultados fuera de {context}" },
+  "theme.SearchPage.emptyResultsTitle": { "message": "Buscar en la documentación" },
+  "theme.SearchPage.existingResultsTitle": { "message": "Resultados para «{query}»" },
+  "theme.SearchPage.searchContext.everywhere": { "message": "Todo el manual" },
+  "theme.SearchPage.documentsFound.plurals": { "message": "1 documento encontrado|{count} documentos encontrados" },
+  "theme.SearchPage.noResultsText": { "message": "Sin resultados" }
+}

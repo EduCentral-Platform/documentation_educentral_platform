@@ -1,0 +1,78 @@
+:root {
+  --ifm-color-primary: #292929;
+  --ifm-color-primary-dark: #242424;
+  --ifm-color-primary-darker: #212121;
+  --ifm-color-primary-darkest: #171717;
+  --ifm-color-primary-light: #373737;
+  --ifm-color-primary-lighter: #434343;
+  --ifm-color-primary-lightest: #505050;
+  --ifm-font-family-base: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --portal-border: #d9d9d9;
+  --portal-surface-hover: #f6f6f6;
+  --portal-text-muted: #535353;
+  --portal-action-bg: #161616;
+  --portal-action-hover: #383838;
+  --portal-action-fg: #fff;
+  --portal-table-header: #f1f1f1;
+  --ifm-heading-color: #111;
+  --ifm-font-color-base: #292929;
+  --ifm-navbar-search-input-placeholder-color: #535353;
+  --ifm-menu-color-active: #111;
+  --ifm-menu-color-background-active: #ededed;
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-height: 4rem;
+  --ifm-code-font-size: 90%;
+  --doc-sidebar-width: 278px !important;
+  --ifm-breadcrumb-color-active: #151515;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ifm-background-color: #171717;
+  --ifm-background-surface-color: #202020;
+  --ifm-navbar-background-color: var(--ifm-background-surface-color);
+  --ifm-card-background-color: var(--ifm-background-surface-color);
+  --ifm-color-primary: #e0e0e0;
+  --ifm-color-primary-dark: #ccc;
+  --ifm-color-primary-darker: #bfbfbf;
+  --ifm-color-primary-darkest: #b0b0b0;
+  --ifm-color-primary-light: #eaeaea;
+  --ifm-color-primary-lighter: #f4f4f4;
+  --ifm-color-primary-lightest: #fff;
+  --ifm-font-color-base: #e5e5e5;
+  --ifm-heading-color: #f7f7f7;
+  --ifm-menu-color-active: #fafafa;
+  --ifm-menu-color-background-active: #343434;
+  --ifm-breadcrumb-color-active: #eee;
+  --ifm-navbar-search-input-placeholder-color: #bcbcbc;
+  --portal-border: #494949;
+  --portal-surface-hover: #282828;
+  --portal-text-muted: #bcbcbc;
+  --portal-action-bg: #ebebeb;
+  --portal-action-hover: #fff;
+  --portal-action-fg: #161616;
+  --portal-table-header: #303030;
+  --search-local-muted-color: #bcbcbc;
+  --search-local-hit-active-color: #171717;
+}
+[data-theme='dark'] .navbar__logo img { filter: invert(1); mix-blend-mode: screen; }
+.navbar { border-bottom: 1px solid var(--portal-border); padding-inline: clamp(1rem, 4vw, 4rem); }
+.navbar__logo { width: 35px; height: 34px; overflow: hidden; position: relative; }
+.navbar__logo img { width: 194px; height: 194px; max-width: none; position: absolute; left: -25.5px; top: -80px; }
+.navbar__brand { gap: 2px; margin-right: 2.5rem; }
+.navbar__title { letter-spacing: -.045em; font-size: 1.24rem; }
+.navbar__link { font-size: .9rem; }
+.menu { font-size: .9rem; }
+.markdown h1 { font-size: clamp(1.95rem, 3.5vw, 3rem); letter-spacing: -.045em; }
+.markdown h2 { letter-spacing: -.03em; }
+.markdown table { font-size: .92rem; }
+.markdown table th { background: var(--portal-table-header); }
+.markdown table td, .markdown table th { text-align: start; min-width: 6rem; }
+.markdown a:not(.hash-link) { text-decoration: underline; text-underline-offset: 3px; }
+.markdown pre { tab-size: 2; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 996px) {
+  .navbar { padding-inline: .8rem; }
+  .navbar__brand { margin-right: .3rem; }
+}
+/* Mantiene el medidor invisible del autocompletado dentro de la barra móvil. */
+.navbar__search pre[aria-hidden='true'] { right: 0; }
