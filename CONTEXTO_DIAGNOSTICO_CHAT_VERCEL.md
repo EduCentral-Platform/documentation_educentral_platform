@@ -32,7 +32,7 @@ La función `api/chat.js` hace lo siguiente:
 1. Acepta solo POST con JSON y una pregunta de hasta 500 caracteres.
 2. Busca términos en archivos Markdown de `docs/` y selecciona un máximo de tres fragmentos de aproximadamente 1000 caracteres.
 3. Si no encuentra fragmentos relevantes, termina con una respuesta local sin consumir tokens.
-4. Requiere `CHAT_API_KEY`, `CHAT_MODEL`, `KV_REST_API_URL` y `KV_REST_API_TOKEN`. También necesita una URL HTTPS válida en `CHAT_API_URL`.
+4. Requiere `CHAT_API_KEY`, `CHAT_MODEL`, `UPSTASH_REDIS_REST_URL` y `UPSTASH_REDIS_REST_TOKEN`. También necesita una URL HTTPS válida en `CHAT_API_URL`.
 5. Reserva límites en Redis mediante REST antes de llamar al proveedor.
 6. Envía el contexto seleccionado a Chat Completions con un máximo de 280 tokens de respuesta.
 
@@ -47,8 +47,8 @@ En Vercel → Project → Settings → Environment Variables, comprueba solo los
 | `CHAT_API_URL` | Endpoint del proveedor. Para OpenRouter: `https://openrouter.ai/api/v1/chat/completions`. |
 | `CHAT_API_KEY` | Clave privada de OpenRouter. |
 | `CHAT_MODEL` | Identificador del modelo, por ejemplo `meta/muse-ember-1.1:free`. |
-| `KV_REST_API_URL` | URL REST de la base Redis enlazada. |
-| `KV_REST_API_TOKEN` | Token privado REST de esa base. |
+| `UPSTASH_REDIS_REST_URL` | URL REST de la base Redis enlazada. |
+| `UPSTASH_REDIS_REST_TOKEN` | Token privado REST de esa base. |
 
 Deben estar en **Production** para el dominio público. Añade **Preview** si se prueba en despliegues de preview. Después de crear o cambiar variables, hace falta desplegar de nuevo para que la función reciba esos valores.
 
