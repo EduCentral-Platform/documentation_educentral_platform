@@ -268,7 +268,7 @@ module.exports = async function chat(req, res) {
       },
       body: JSON.stringify({
         model: env.CHAT_MODEL,
-        max_tokens: 280,
+        max_tokens: 800,
         messages: [
           {
             role: 'system',
