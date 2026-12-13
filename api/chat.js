@@ -289,15 +289,16 @@ module.exports = async function chat(req, res) {
     })
 
     if (!response.ok) {
-      console.error('[chat] provider_http_status=' + response.status)
+      const errText = await response.text().catch(() => '')
+      console.error('[chat] provider_http_error status=' + response.status + ' body=' + errText.slice(0, 200))
       throw Error('provider_http_' + response.status)
     }
 
-    const answer = (
-      await response.json()
-    ).choices?.[0]?.message?.content
+    const data = await response.json()
+    const answer = data.choices?.[0]?.message?.content
 
     if (typeof answer !== 'string' || !answer.trim()) {
+      console.error('[chat] empty_response keys=' + Object.keys(data).join(',') + ' choices=' + JSON.stringify(data.choices).slice(0, 200))
       throw Error('empty')
     }
 
