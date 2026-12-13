@@ -17,7 +17,7 @@ El asistente consulta el contenido Markdown publicado en este portal. Recupera h
 3. La búsqueda local compara los términos de la pregunta con los documentos públicos. Si no encuentra coincidencias suficientes, el modelo no recibe una solicitud.
 4. Upstash Redis aplica el límite compartido de consultas antes de llamar al modelo.
 5. La función envía a OpenRouter la pregunta y un máximo de tres fragmentos relevantes. El modelo no accede a la base de datos del producto, consulta Jira ni ejecuta acciones.
-6. La respuesta tiene un límite de 280 tokens. La interfaz presenta los documentos de origen.
+6. La respuesta tiene un límite de 3000 tokens, suficiente para el razonamiento interno del modelo. La interfaz presenta los documentos de origen.
 
 La aplicación no conserva el historial del chat. La IP se convierte en un identificador HMAC para el contador temporal de frecuencia. El proveedor recibe la pregunta y los fragmentos seleccionados. No incluyas nombres, expedientes, notas individuales, datos reales de estudiantes, tokens ni secretos en preguntas o documentación pública.
 
@@ -41,7 +41,7 @@ Para cambiar a otro proveedor compatible, actualiza `CHAT_API_URL`, `CHAT_API_KE
 
 ## Límites de consumo
 
-El servicio limita cada entrada a 500 caracteres, selecciona un máximo de tres fragmentos, reserva hasta 280 tokens para la respuesta y cancela solicitudes que excedan el tiempo máximo. Upstash aplica hasta 6 solicitudes por cliente en 60 segundos y hasta 100 llamadas globales por ventana de 24 horas. Cada llamada se reserva antes de contactar al proveedor. Si Redis no responde, la función no llama al modelo.
+El servicio limita cada entrada a 500 caracteres, selecciona un máximo de tres fragmentos, reserva hasta 3000 tokens para la respuesta y cancela solicitudes que excedan el tiempo máximo. Upstash aplica hasta 6 solicitudes por cliente en 60 segundos y hasta 100 llamadas globales por ventana de 24 horas. Cada llamada se reserva antes de contactar al proveedor. Si Redis no responde, la función no llama al modelo.
 
 Estos límites son barreras de aplicación y no garantizan un máximo de facturación. Configura también un límite de crédito para la clave de OpenRouter y revisa los controles de uso de tu cuenta. Las tarifas, cuotas y disponibilidad de los modelos gratuitos dependen de las condiciones vigentes del proveedor.
 

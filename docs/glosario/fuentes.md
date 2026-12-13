@@ -7,7 +7,7 @@ sidebar_label: "Fuentes del glosario"
 
 ## Fuentes de contexto
 
-1. `EduCentral_OS_Documento_Maestro_v1.0.md` (10/12/2026): secciones 1–8 (negocio, alcance, roles y reglas); 9–13 (arquitectura, datos, API, UX, IA y seguridad); 14–18 (Scrum, operación, QA y entregables); 19 (roadmap comercial). Documento consultado directamente para construir este glosario.
+1. `EduCentral_Documento_Maestro_v1.0.md` (10/12/2026): secciones 1–8 (negocio, alcance, roles y reglas); 9–13 (arquitectura, datos, API, UX, IA y seguridad); 14–18 (Scrum, operación, QA y entregables); 19 (roadmap comercial). Documento consultado directamente para construir este glosario.
 2. Enunciado RIWI — Proyecto Integrador Ruta Avanzada 2026 C5 BQA: requisitos de evaluación según la trazabilidad del documento maestro, §2. La interpretación sobre IA y el cronograma de sustentación se mantienen pendientes de confirmación; este glosario no es una nueva auditoría del PDF.
 3. Product Backlog EDU en Jira: 7 épicas y 37 elementos de trabajo registrados y verificados en la planificación previa; 123 SP obligatorios y 20 opcionales, 6 historias futuras sin estimar. Este documento no modifica el tablero.
 4. Roadmap y planificación Scrum v1.0 en Confluence y EDU-13: fechas propuestas, capacidad de 6 integrantes, horario y organización diaria.

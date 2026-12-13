@@ -7,6 +7,7 @@ Manual de desarrollo en español construido con Docusaurus. Reúne el documento 
 - Para entender el producto, lee el [alcance del MVP](docs/producto/mvp.md) y las [reglas académicas](docs/producto/reglas.md).
 - Para trabajar una historia, localiza su clave EDU en el [índice de actividades](docs/plan/actividades.md), revisa su [vocabulario](docs/glosario/jira.md) y consulta los [criterios de aceptación](docs/producto/backlog.md).
 - Para preparar a otro modelo, entrégale [contexto-ia.md](static/contexto-ia.md). Ese único archivo incluye alcance, reglas, arquitectura propuesta, sprints, decisiones pendientes y fuentes. También se descarga desde la portada.
+- Para consultar todo el proyecto en un solo archivo, abre [EDUCENTRAL_DOCUMENTACION_COMPLETA.md](EDUCENTRAL_DOCUMENTACION_COMPLETA.md). Reúne el contenido completo del portal y refleja la identidad actual: la plataforma se llama **EduCentral** y la abreviatura «OS» no se usa.
 
 ## Desarrollo local
 
@@ -44,6 +45,7 @@ npm run serve
 | `docs/plan/` | Roadmap por sprint, actividades y anexos de referencia |
 | `docs/glosario/` | Los 17 capítulos del glosario, incluidos indicadores y convenciones |
 | `static/contexto-ia.md` | Síntesis autónoma para modelos |
+| `EDUCENTRAL_DOCUMENTACION_COMPLETA.md` | Documento maestro consolidado con todo el portal en un único archivo |
 | `sidebars.json` | Orden de lectura y páginas de índice por sección |
 
 Edita el capítulo correspondiente conservando su referencia de origen y los identificadores Jira, HU, HT y CP. Para añadir un capítulo, registra su ruta en la sección de `sidebars.json`. Si cambia el alcance o se aprueba una decisión, actualiza el capítulo, el contexto para IA y el corte documental. Los estados y asignaciones se consultan en Jira. Ejecuta `npm run build` para validar las rutas internas y generar el índice de búsqueda.
@@ -62,6 +64,6 @@ En **Project Settings → Environment Variables**, configura las cinco variables
 
 Para rotar la credencial, actualiza `CHAT_API_KEY` y vuelve a desplegar. Si cambias de proveedor, actualiza también `CHAT_API_URL`, `CHAT_API_KEY` y `CHAT_MODEL`. Verifica una consulta en el despliegue nuevo antes de revocar la clave anterior. Usa credenciales y bases separadas para Preview y Production si necesitas presupuestos independientes.
 
-El límite compartido por base es de 100 solicitudes al modelo en 24 horas desde la primera reserva y 6 por cliente en 60 segundos. Cada entrada admite 500 caracteres y la salida se limita a 280 tokens. Un fallo de Redis bloquea el acceso al modelo. Una reserva cuenta incluso si el proveedor falla. Configura además el presupuesto monetario en el proveedor según el precio del modelo.
+El límite compartido por base es de 100 solicitudes al modelo en 24 horas desde la primera reserva y 6 por cliente en 60 segundos. Cada entrada admite 500 caracteres y la salida se limita a 3000 tokens. Un fallo de Redis bloquea el acceso al modelo. Una reserva cuenta incluso si el proveedor falla. Configura además el presupuesto monetario en el proveedor según el precio del modelo.
 
 Para probar la API localmente usa `vercel dev` con las variables en `.env.local`. `npm start` y `npm run serve` sirven la interfaz de Docusaurus. En Preview comprueba una pregunta con fuentes, una pregunta sin coincidencias y el mensaje de límite al superar la cuota.

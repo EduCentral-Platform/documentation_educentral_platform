@@ -65,8 +65,8 @@ Para dar una historia por terminada se requieren criterios de aceptación, revis
 
 | Fuente analizada | Consulta recomendada |
 |---|---|
-| EduCentral_OS_Documento_Maestro_v1.0.md (10 dic.) | §§2 y 5–8 para requisitos y aceptación, §§9–13 para arquitectura, datos, API y seguridad, §§16–18 para pruebas, decisiones y entrega. En el portal: Producto, Ingeniería y Entrega y decisiones. |
-| EduCentral_OS_Glosario_Tecnico_y_de_Negocio_v1.0.md (11 dic.) | §§3–4 para entidades y roles, §14 para denominadores y ejemplos, §15 para la correspondencia entre Jira y vocabulario, §16 para convenciones español/inglés. En el portal: Glosario. |
-| EduCentral_OS_Roadmap_RAG_v1.0.md (v1.0-rag, 11 dic.) | §§1–6 para capacidad, perfiles y jornadas. Anexo A para claves EDU/HU/HT/EN. Anexo B para tecnologías propuestas. Anexo C para uso interno con IA. En el portal: Plan de trabajo. |
+| EduCentral_Documento_Maestro_v1.0.md (10 dic.) | §§2 y 5–8 para requisitos y aceptación, §§9–13 para arquitectura, datos, API y seguridad, §§16–18 para pruebas, decisiones y entrega. En el portal: Producto, Ingeniería y Entrega y decisiones. |
+| EduCentral_Glosario_Tecnico_y_de_Negocio_v1.0.md (11 dic.) | §§3–4 para entidades y roles, §14 para denominadores y ejemplos, §15 para la correspondencia entre Jira y vocabulario, §16 para convenciones español/inglés. En el portal: Glosario. |
+| EduCentral_Roadmap_RAG_v1.0.md (v1.0-rag, 11 dic.) | §§1–6 para capacidad, perfiles y jornadas. Anexo A para claves EDU/HU/HT/EN. Anexo B para tecnologías propuestas. Anexo C para uso interno con IA. En el portal: Plan de trabajo. |
 
 El índice de actividades del roadmap permite localizar cada historia por su clave EDU. El portal reúne el seguimiento público en Plan de trabajo y el estado de las fuentes oficiales en Documentación oficial.
