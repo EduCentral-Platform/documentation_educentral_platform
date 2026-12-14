@@ -18,6 +18,7 @@ Documento normativo del proyecto. Toda historia debe respetar estas reglas. Si u
 | Desacuerdos | Se registra la alternativa y se decide en Daily o Planning; el PO desempata en valor y el equipo en técnica. |
 | Cambios posteriores | ADR si afecta arquitectura, datos o seguridad; nota de cambio en el resto. |
 | Cambios de alcance | Solo el PO, con registro de impacto y revisión de requisitos RIWI. |
+| Actualización documental | Sigue la «Guía de actualización documental» del `README.md` del repo: una sola fuente de verdad por tema (los demás módulos solo enlazan), plantilla de PR, `npm run build` en verde y evidencia enlazada en la historia. |
 
 ## 2. Reglas de equipo y Scrum
 
