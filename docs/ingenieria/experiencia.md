@@ -24,7 +24,7 @@ sidebar_label: "UX y automatización"
 | Auditoría | Rol autorizado | Filtros de eventos y detalles mínimos |
 | Asistente (S) | Roles autorizados | Pregunta, respuesta, fuente y aviso de alcance |
 
-Priorizar wireframes de login, dashboard, configuración, asistencia, notas, cierre y boletín. Elaborar prototipo navegable del flujo completo; guardar vínculo y capturas en documentación final. No se ha creado el archivo Figma en esta propuesta.
+Los wireframes prioritarios son login, dashboard, configuración, asistencia, notas, cierre y boletín. El [módulo de EDU-11](/docs/ingenieria/prototipo-ui-ux/) reúne el prototipo navegable y su guía de revisión.
 
 Diseño: sidebar en escritorio y navegación compacta en móvil; jerarquía clara, formularios cortos, iconos con texto, componentes reutilizables, contraste suficiente, teclado y foco visible, mensajes de éxito/error, no depender solo del color. Branding institucional limitado a logo, nombre y color principal validado, sin duplicar el diseño por colegio.
 
