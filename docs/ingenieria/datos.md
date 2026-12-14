@@ -5,6 +5,8 @@ sidebar_label: "Modelo de datos"
 
 *Documento maestro v1.0 · propuesta del 10/12/2026 · 10*
 
+> **Diseño técnico EDU-10 (HT-005):** el modelo físico completo —diagrama ER, diccionario por entidad con PK/FK/UNIQUE/índices, restricciones, contratos API y archivo analítico futuro— está en [Modelo de datos EDU-10](/docs/ingenieria/modelo-datos-edu10/), con el DDL y el OpenAPI descargables. Sus decisiones nuevas (RLS, escala, PDF en BD y nombres de tablas) están marcadas como **propuestas pendientes de aprobación del PO**.
+
 ## 10.1 Entidades principales (modelo lógico)
 
 Todas las entidades institucionales tienen `institution_id` salvo catálogos globales e identidad de cuenta. Las relaciones incluyen claves foráneas y, cuando aplique, referencias compuestas por institución e ID para impedir cruces entre tenants. Se usa **UUID v4** para identificadores públicos y **RLS habilitado** como defensa en profundidad; el UUID no sustituye autorización. Fechas con zona horaria coherente (almacenar UTC, mostrar America/Bogota).
