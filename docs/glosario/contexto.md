@@ -59,9 +59,9 @@ No se desarrollan en el MVP aplicaciones móviles nativas, trabajo offline, QR/b
 | Sprint | Ventana acordada en la planificación | Días de trabajo | Horas-equipo brutas / efectivas | SP obligatorios |
 |---|---|---:|---:|---:|
 | S1 | 11–17 diciembre de 2026 | 5 | 180 / 150 | 23 |
-| S2 | 18–24 diciembre de 2026 (sin 24) | 4 | 144 / 120 | 92 |
+| S2 | 18–24 diciembre de 2026 (sin 24) | 4 | 144 / 120 | 97 |
 | S3 | 25–31 diciembre de 2026 (sin 25 ni 31) | 3 | 108 / 90 | 8 |
-| Total | 12 jornadas efectivas | 12 | 432 / 360 | 123 |
+| Total | 12 jornadas efectivas | 12 | 432 / 360 | 128 |
 
-Seis integrantes, 08:00–14:00 (America/Bogota), seis horas brutas diarias por persona; cinco horas de foco estimadas. No se trabaja fines de semana ni el 25 de diciembre; por decisión del 14/12/2026 tampoco se trabaja el 24 ni el 31 de diciembre. La sustentación quedó confirmada para el 4 de enero de 2027 (hora exacta por confirmar con RIWI). S2 concentra el 74,8 % de los SP obligatorios; la viabilidad debe validarse, pues los SP no son horas ni garantizan velocidad.
+Seis integrantes, 08:00–14:00 (America/Bogota), seis horas brutas diarias por persona; cinco horas de foco estimadas. No se trabaja fines de semana ni el 25 de diciembre; por decisión del 14/12/2026 tampoco se trabaja el 24 ni el 31 de diciembre. La sustentación quedó confirmada para el 4 de enero de 2027 (hora exacta por confirmar con RIWI). S2 concentra el 75,8 % de los SP obligatorios (97 de 128, incluida la IA como Must); la viabilidad se protege recortando Should si hay sobrecarga, pues los SP no son horas ni garantizan velocidad.
 

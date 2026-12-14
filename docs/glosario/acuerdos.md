@@ -33,7 +33,7 @@ sidebar_label: "Preguntas y convenciones"
 
 **¿Qué se debe documentar en HT-000?** Acuerdos de trabajo, estándares de código/datos, herramientas, nomenclatura, módulos, arquitectura, esquema OLTP, ciclo de vida, API, seguridad, Git y pruebas. El glosario ayuda, pero no es el entregable completo de HT-000.
 
-**¿Los 92 SP de Sprint 2 son 92 horas?** No. La capacidad efectiva estimada es 150 horas-persona, pero la velocidad y la relación tamaño/tiempo todavía no están validadas. Ajustar en Planning.
+**¿Los 97 SP de Sprint 2 son 97 horas?** No. La capacidad efectiva estimada de Sprint 2 es 120 horas-persona (4 jornadas, sin el 24 de diciembre), pero la velocidad y la relación tamaño/tiempo todavía no están validadas. Ajustar en Planning; si hay sobrecarga se recorta Should, no Must.
 
 **¿Un prototipo Figma es un MVP?** No. Figma valida diseño y recorridos; el MVP debe ejecutar lógica, persistir datos, respetar permisos y estar desplegado.
 

@@ -22,6 +22,8 @@ sidebar_label: "Roles y permisos"
 
 El cliente seleccionó rector, administrador, docente, orientador, acudiente, director de grupo y soporte; mencionó al coordinador administrativo en las autorizaciones. Se incluye como propuesta explícita para resolver esa diferencia. El operador SaaS se añade como necesidad técnica, no como acceso global a expedientes.
 
+> **Simplificación HT-001 (14/12/2026):** para el MVP basta con **un rol administrador institucional**; el «coordinador administrativo» queda como **plantilla de permisos** (corrección y supervisión delegadas) sobre ese rol, no como rol separado. La matriz §6.2 se mantiene como propuesta v1 de mínimo privilegio; la diferenciación fina queda para una fase posterior y no bloquea el desarrollo.
+
 ## 6.2 Matriz RBAC (propuesta)
 
 Leyenda: T = alcance institucional autorizado; A = asignación propia; G = grupo asignado; P = permiso específico; — = denegado; F = fase futura. Los permisos se aplican también en API y consultas de base de datos, no solo en interfaz.

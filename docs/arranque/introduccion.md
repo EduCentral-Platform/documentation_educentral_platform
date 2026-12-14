@@ -106,11 +106,30 @@ Estas respuestas quedaron registradas como pendientes en el cuestionario y no de
 |---|---|
 | Proveedor cloud definitivo (AWS vs. alternativa) | Pendiente de validación en HT-008. |
 | Región, dominio y presupuesto/cuotas cloud | Por definir. |
-| PO, SM y PM nominales | Respuesta del cuestionario «YO + Subordinación»; se concreta en Planning 1 y Jira. |
+| PO, SM y PM nominales | Sin efecto bloqueante: la asignación es **operativa en Jira** (quien ejerce la función), no un requisito de la documentación. Se registra en el tablero, no en este portal. |
 | Propiedad intelectual en caso de comercialización | RIWI. |
 | Retención legal de datos | Sin plazo verificado; no borrar automáticamente. |
 | Hora exacta de sustentación | **Fecha confirmada: 4 de enero de 2027**; hora exacta por confirmar con RIWI. |
 | Precios en el pitch | No se harán implícitos; habrá una sección de contacto para acordar con la institución. |
+
+## Cierre de HT-001 (EDU-9): alcance, reglas y capacidad
+
+Estado evaluado el 14/12/2026. HT-001 queda **lista para cerrar** con la evidencia enlazada en Jira; sus criterios se resolvieron así en cada módulo:
+
+| Criterio HT-001 | Resolución | Módulo |
+|---|---|---|
+| Problema / Product Goal validados | Sin cambios; tesis y objetivo vigentes | [Discovery](/docs/producto/discovery/), [Visión](/docs/producto/vision/) |
+| MoSCoW | **Congelado v1**; asistente IA como Must (EDU-35) | [Alcance del MVP](/docs/producto/mvp/) |
+| Reglas académicas | **Congeladas v1**: se dan por claras; ajustes solo por nota de cambio | [Reglas de negocio](/docs/producto/reglas/) |
+| RBAC | Un rol administrador en el MVP; coordinador como plantilla de permisos | [Roles y permisos](/docs/producto/permisos/) |
+| Riesgos | Riesgo de capacidad con orden de recorte Should definido | [Riesgos](/docs/plan/riesgos/) |
+| Hipótesis económicas | Invariantes como **simuladas** hasta medir en sustentación | [Modelo de negocio](/docs/producto/negocio/) |
+| Capacidad | 12 jornadas · 432 h brutas / 360 efectivas; 128 SP Must vs 15 SP opcionales | [Capacidad](/docs/plan/capacidad/) |
+| Contradicción RIWI (IA) | **Resuelta**: IA obligatoria, proveedor OpenRouter | [Alineación con RIWI](/docs/producto/riwi/) |
+
+Pendientes que **no** bloquean HT-001: nombres PO/SM/PM en Jira, proveedor cloud y región (HT-008), hora exacta de sustentación y retención legal.
+
+**Estado de Sprint 1 tras este cierre:** EDU-8, EDU-9 y EDU-13 (HT-007: planificación, ceremonias, tablero Jira, WIP y registro de bloqueos) quedan listas para Done con la evidencia enlazada en Jira; siguen abiertas EDU-10 (contratos API CRUD) y EDU-11 (prototipo Figma). Sprint 2 se recalculó a **21 actividades / 97 SP** con EDU-35 como Must y orden de recorte Should. EDU-12, de Sprint 2, quedó adelantada y mergeada en el repo de código.
 
 ## Navegación de la sección
 

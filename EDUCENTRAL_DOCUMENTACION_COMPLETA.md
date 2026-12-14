@@ -1,10 +1,8 @@
 # EduCentral · Documentación completa del proyecto
 
-> **Documento maestro consolidado.** Este archivo reúne, en un único lugar, toda la información del portal documental de EduCentral: arranque, producto, ingeniería, plan de trabajo, entrega y decisiones, glosario y documentación oficial.
+> **Documento maestro consolidado.** Reúne todo el portal documental de EduCentral: arranque, producto, ingeniería, plan de trabajo, entrega y decisiones, glosario y documentación oficial.
 >
-> **Identidad de la plataforma:** la plataforma se llama **EduCentral**. La abreviatura **«OS»** ya no se utiliza en ningún aspecto del proyecto ni en los nombres de documentos fuente. Todas las referencias se expresan como **EduCentral**.
->
-> **Corte documental:** 14 de diciembre de 2026. Los enlaces internos conservan el formato del portal (`/docs/...`); para navegarlos, ábrelos desde el sitio publicado. Los datos de estudiantes, calificaciones y expedientes de los ejemplos son sintéticos.
+> **Corte documental:** 14 de diciembre de 2026. Los enlaces internos conservan el formato del portal (`/docs/...`); para seguirlos, ábrelos desde el sitio publicado. Los datos de los ejemplos son sintéticos.
 
 
 ## Índice
@@ -186,11 +184,30 @@ Estas respuestas quedaron registradas como pendientes en el cuestionario y no de
 |---|---|
 | Proveedor cloud definitivo (AWS vs. alternativa) | Pendiente de validación en HT-008. |
 | Región, dominio y presupuesto/cuotas cloud | Por definir. |
-| PO, SM y PM nominales | Respuesta del cuestionario «YO + Subordinación»; se concreta en Planning 1 y Jira. |
+| PO, SM y PM nominales | Sin efecto bloqueante: la asignación es **operativa en Jira** (quien ejerce la función), no un requisito de la documentación. Se registra en el tablero, no en este portal. |
 | Propiedad intelectual en caso de comercialización | RIWI. |
 | Retención legal de datos | Sin plazo verificado; no borrar automáticamente. |
 | Hora exacta de sustentación | **Fecha confirmada: 4 de enero de 2027**; hora exacta por confirmar con RIWI. |
 | Precios en el pitch | No se harán implícitos; habrá una sección de contacto para acordar con la institución. |
+
+### Cierre de HT-001 (EDU-9): alcance, reglas y capacidad
+
+Estado evaluado el 14/12/2026. HT-001 queda **lista para cerrar** con la evidencia enlazada en Jira; sus criterios se resolvieron así en cada módulo:
+
+| Criterio HT-001 | Resolución | Módulo |
+|---|---|---|
+| Problema / Product Goal validados | Sin cambios; tesis y objetivo vigentes | [Discovery](/docs/producto/discovery/), [Visión](/docs/producto/vision/) |
+| MoSCoW | **Congelado v1**; asistente IA como Must (EDU-35) | [Alcance del MVP](/docs/producto/mvp/) |
+| Reglas académicas | **Congeladas v1**: se dan por claras; ajustes solo por nota de cambio | [Reglas de negocio](/docs/producto/reglas/) |
+| RBAC | Un rol administrador en el MVP; coordinador como plantilla de permisos | [Roles y permisos](/docs/producto/permisos/) |
+| Riesgos | Riesgo de capacidad con orden de recorte Should definido | [Riesgos](/docs/plan/riesgos/) |
+| Hipótesis económicas | Invariantes como **simuladas** hasta medir en sustentación | [Modelo de negocio](/docs/producto/negocio/) |
+| Capacidad | 12 jornadas · 432 h brutas / 360 efectivas; 128 SP Must vs 15 SP opcionales | [Capacidad](/docs/plan/capacidad/) |
+| Contradicción RIWI (IA) | **Resuelta**: IA obligatoria, proveedor OpenRouter | [Alineación con RIWI](/docs/producto/riwi/) |
+
+Pendientes que **no** bloquean HT-001: nombres PO/SM/PM en Jira, proveedor cloud y región (HT-008), hora exacta de sustentación y retención legal.
+
+**Estado de Sprint 1 tras este cierre:** EDU-8, EDU-9 y EDU-13 (HT-007: planificación, ceremonias, tablero Jira, WIP y registro de bloqueos) quedan listas para Done con la evidencia enlazada en Jira; siguen abiertas EDU-10 (contratos API CRUD) y EDU-11 (prototipo Figma). Sprint 2 se recalculó a **21 actividades / 97 SP** con EDU-35 como Must y orden de recorte Should. EDU-12, de Sprint 2, quedó adelantada y mergeada en el repo de código.
 
 ### Navegación de la sección
 
@@ -1416,6 +1433,8 @@ Permitir que una institución configure su operación académica, registre asist
 - **Could (C):** demostrable únicamente si sobra capacidad; no prometido.
 - **Won't (W):** fuera de esta entrega, conservado para roadmap.
 
+> **Congelación HT-001 (14/12/2026):** esta priorización queda como **MoSCoW v1** para el MVP. El asistente IA es **Must** (EDU-35 / HU-020, OpenRouter); el resto de Should (importación CSV, horarios/calendario y boletines en lote) es el primer candidato a recorte si la capacidad de Sprint 2 no alcanza. Cambios posteriores requieren nota de cambio del PO.
+
 | Módulo | Entrega académica | Límites |
 |---|---|---|
 | Acceso, usuarios y roles | M | Roles base y CRUD de roles personalizados con permisos predefinidos; sin constructor de reglas arbitrarias |
@@ -1430,7 +1449,7 @@ Permitir que una institución configure su operación académica, registre asist
 | Importación Excel/CSV | S | CSV validado de estudiantes en MVP extendido; XLSX e históricos completos después |
 | Horarios | S | Bloques semanales simples para calcular sesiones esperadas; en Must puede usarse agenda explícita de sesiones |
 | Calendario | S | Vista de periodos y fechas límite; eventos completos después |
-| Asistente IA | S, condicionado a RIWI | Consultas de ayuda o métricas agregadas con límites; sin acceso a datos sensibles |
+| Asistente IA | M (decisión 14/12/2026) | Consultas de ayuda o métricas agregadas con límites; sin acceso a datos sensibles; proveedor OpenRouter |
 | Orientación / observador / convivencia | C/W | No registrar datos sensibles reales en demo; diseño posterior con acceso específico |
 | Certificados | W | Plantillas y validación de certificados después |
 | Acudientes y estudiantes | W | Sin portal propio en primera versión |
@@ -1478,6 +1497,8 @@ flowchart TD
 | Estudiante | Sus propios registros | Futuro, no confirmado como rol necesario |
 
 El cliente seleccionó rector, administrador, docente, orientador, acudiente, director de grupo y soporte; mencionó al coordinador administrativo en las autorizaciones. Se incluye como propuesta explícita para resolver esa diferencia. El operador SaaS se añade como necesidad técnica, no como acceso global a expedientes.
+
+> **Simplificación HT-001 (14/12/2026):** para el MVP basta con **un rol administrador institucional**; el «coordinador administrativo» queda como **plantilla de permisos** (corrección y supervisión delegadas) sobre ese rol, no como rol separado. La matriz §6.2 se mantiene como propuesta v1 de mínimo privilegio; la diferenciación fina queda para una fase posterior y no bloquea el desarrollo.
 
 ### 6.2 Matriz RBAC (propuesta)
 
@@ -1536,11 +1557,13 @@ Las respuestas autorizan exportaciones a docentes, administración, rectoría y 
 | RF13 | Auditoría de lecturas protegidas, cambios sensibles y exportaciones | M |
 | RF14 | Importación CSV de estudiantes con validación, vista previa y errores | S |
 | RF15 | Horarios semanales y calendario académico básico | S |
-| RF16 | Asistente de consultas sobre documentación/indicadores autorizados | S condicionado |
+| RF16 | Asistente de consultas sobre documentación/indicadores autorizados | M (decisión 14/12/2026) |
 | RF17 | Generación masiva de boletines | S |
 | RF18 | Certificados, observador, convivencia y orientación con controles específicos | W |
 | RF19 | Archivo histórico y conjunto analítico desidentificado | W (diseño en esta entrega) |
 | RF20 | Portales externos, integraciones, suscripciones y administración SaaS avanzada | W |
+
+> **Congelación HT-001 (14/12/2026):** las reglas anteriores se dan por **claras y cerradas para el MVP** (escala numérica configurable, ponderaciones que suman 100 %, redondeo solo al final, cierre por institución y periodo, asistencia con estados `present/absent/late/justified`). No se reabren por detalle menor; un cambio futuro se registra con nota de cambio o ADR si afecta datos o seguridad. Las políticas marcadas «a validar con la institución» (tratamiento de justificadas en indicadores y plazos) se mantienen como supuestos documentados, no como bloqueantes.
 
 ### 7.1 Asistencia
 
@@ -1634,7 +1657,7 @@ Cada fila de HU contiene una historia de usuario con rol, necesidad y beneficio,
 | 32 HU-026 | Integraciones | Como administrador, interoperar con herramientas existentes. | API o formato autorizado, mapeo y reintentos, sin duplicados, auditoría. | W | — | Validar proveedor | Comercial |
 | 33 HU-027 | SaaS | Como operador, gestionar suscripciones e instituciones. | Provisionamiento, límites por plan, facturación y soporte; aislamiento comprobado. | W | — | Validación comercial | Comercial |
 
-*HU-020 es **Must** por decisión del cuestionario del 14/12/2026 (la IA dentro del producto es obligatoria). Recalcular los totales de SP en planning; no interpretar como compromiso de entrega ni velocidad probada. Las historias futuras no tienen estimación hasta refinement. El orden de EN no significa esperar al final para documentar.*
+*HU-020 es **Must** por decisión del cuestionario del 14/12/2026 (la IA dentro del producto es obligatoria). Totales recalculados en HT-001: **128 SP obligatorios** (123 + 5 de EDU-35) y **15 SP opcionales** (EDU-33, EDU-34, EDU-36), frente a una capacidad efectiva estimada de 360 horas-persona en 12 jornadas; si el Planning 2 confirma sobrecarga, se recorta Should según la matriz de riesgos. Las historias futuras no tienen estimación hasta refinement. El orden de EN no significa esperar al final para documentar.*
 
 ### 8.2 Ejemplos de criterios Given–When–Then
 
@@ -1957,7 +1980,7 @@ API REST versionada bajo `/api/v1`; OpenAPI generado por FastAPI y revisado con 
 | GET /audit-events | Consultar auditoría filtrada | Auditoría autorizada |
 | POST /imports/students/preview | Validar CSV (S) | Gestión estudiantes |
 | POST /imports/{id}/confirm | Confirmar importación (S) | Gestión estudiantes |
-| POST /assistant/query | Consultar IA (S condicionado) | Autenticado y scope |
+| POST /assistant/query | Consultar IA (M, EDU-35) | Autenticado y scope |
 | GET /health | Estado mínimo para despliegue | Público, sin datos internos sensibles |
 
 DELETE representa desactivación lógica cuando existen referencias o historial; en periodos cerrados y datos confirmados se rechaza eliminación. Listados con paginación y límites (propuesta: 50 por defecto, 100 máximo), filtros permitidos y orden estable. Respuestas estándar: 200/201/204 según acción, 401 sin sesión, 403 sin permiso, 404 para recurso no visible, 409 conflicto de estado o duplicado, 422 entrada inválida, 429 límite y 500 error interno sin traza expuesta.
@@ -2309,15 +2332,16 @@ Zona horaria: America/Bogota (UTC−05:00). Horario propuesto: 08:00–14:00. Se
 | Sprint | Inicio | Fin | Días de trabajo | Horas/persona | Horas-persona brutas | Horas-persona efectivas | Actividades obligatorias | SP |
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | S1 — Planeación y diseño | 2026-12-11 | 2026-12-17 | 5 | 30 | 180 | 150 | 5 | 23 |
-| S2 — Desarrollo e integración | 2026-12-18 | 2026-12-24 | 4 | 24 | 144 | 120 | 20 | 92 |
+| S2 — Desarrollo e integración | 2026-12-18 | 2026-12-24 | 4 | 24 | 144 | 120 | 21 | 97 |
 | S3 — Cierre y sustentación | 2026-12-25 | 2026-12-31 | 3 | 18 | 108 | 90 | 2 | 8 |
-| Total | 2026-12-11 | 2026-12-31 | 12 | 72 | 432 | 360 | 27 | 123 |
+| Total | 2026-12-11 | 2026-12-31 | 12 | 72 | 432 | 360 | 28 | 128 |
 
 - Capacidad bruta diaria: 6 integrantes × 6 horas = 36 horas-persona.
 - Capacidad efectiva diaria estimada: 6 × 5 horas = 30 horas-persona.
 - Reserva operativa total estimada: 432 − 360 = 72 horas-persona.
 - La reserva incluye coordinación, descansos, documentación y contingencia; ceremonias extensas consumen parte de los bloques y pueden reducir el tiempo de implementación.
 - La capacidad ya excluye el 24 y el 31 de diciembre por decisión del 14/12/2026. S2 queda en 4 días y S3 en 3 días; el contenido de S2-D05 y S3-D04 debe absorberse o replanificarse en Planning.
+- **HT-007 (14/12/2026):** Sprint 2 incluye EDU-35 como Must (21 actividades, 97 SP; 75,8 % del obligatorio). La viabilidad se protege así: esas 97 SP se ejecutan en 4 días **solo si** el Planning 2 confirma capacidad; en caso contrario se recorta Should (EDU-33 → EDU-36 → EDU-34) antes que cualquier Must. Las estimaciones son relativas y no implican velocidad probada.
 - Los Story Points son estimaciones relativas, no horas ni una promesa de entrega.
 
 #### 1.1. Hitos principales
@@ -2379,6 +2403,10 @@ Los tres bloques de foco suman 300 minutos. El resto son 60 minutos de reserva p
 **Sprint Goal:** aprobar estándares, alcance, arquitectura, prototipo y planificación del MVP. El primer trabajo obligatorio es EDU-8, documentación inicial y estandarización técnica, antes de desarrollar funcionalidades.
 
 Los entregables de **EDU-8 / HT-000** (estándares, diccionario de datos, matriz de herramientas, ADR y checklist de PR) están en la sección [Arranque del proyecto](/docs/arranque/).
+
+**HT-001 (EDU-9) — alcance y reglas:** evaluada y lista para cerrar el 14/12/2026. MoSCoW v1 congelado con la IA como Must, reglas académicas congeladas v1, RBAC simplificado a un rol administrador en el MVP, capacidad recalculada a 12 jornadas (128 SP Must / 15 opcionales) y orden de recorte Should definido en [Riesgos](/docs/plan/riesgos/). El detalle del cierre está en [Arranque](/docs/arranque/introduccion/).
+
+**HT-007 (EDU-13) — planificación y acuerdos Scrum:** revisada el 14/12/2026 y lista para cerrar con la evidencia en Jira. Sprint Backlog seleccionado por los Developers, tablero Jira único con WIP 1 por persona, bloqueos con etiqueta `Blocked` y registro en actas; calendario relativo con la sustentación confirmada para el 4 de enero de 2027 (hora exacta pendiente de RIWI). Sprint 2 queda en 21 actividades / 97 SP con EDU-35 como Must y orden de recorte Should definido. Detalle en [Ceremonias](/docs/plan/ceremonias/), [Seguimiento](/docs/plan/seguimiento/) y [Capacidad](/docs/plan/capacidad/).
 
 #### S1-D01 — 2026-12-11 — Kickoff
 
@@ -2445,11 +2473,11 @@ Los entregables de **EDU-8 / HT-000** (estándares, diccionario de datos, matriz
 
 *Roadmap v1.0-rag · planificación propuesta del 11/12/2026 · 5*
 
-**ID Jira:** 2. **Ventana:** 2026-12-18 a 2026-12-23. **Capacidad:** 4 días, 144 horas-persona brutas, 120 efectivas estimadas. **Carga:** 20 actividades, 92 SP.
+**ID Jira:** 2. **Ventana:** 2026-12-18 a 2026-12-23. **Capacidad:** 4 días, 144 horas-persona brutas, 120 efectivas estimadas. **Carga:** 21 actividades, 97 SP (incluye EDU-35, asistente IA Must).
 
 **Sprint Goal:** implementar el flujo obligatorio del MVP y desplegarlo en cloud. Riesgo alto de concentración de esfuerzo: aproximadamente 75 % de los SP obligatorios. Validar viabilidad, dependencias y alcance en Planning; no asumir velocidad previa.
 
-> **Ajuste del 14/12/2026:** el 24 de diciembre no se trabaja. El contenido previsto para S2-D05 (integración) debe absorberse en S2-D04 o replanificarse; el hito H2 se adelanta al **23 de diciembre**.
+> **Ajuste del 14/12/2026:** el 24 de diciembre no se trabaja. El contenido previsto para S2-D05 (integración) debe absorberse en S2-D04 o replanificarse; el hito H2 se adelanta al **23 de diciembre**. EDU-35 (asistente IA, 5 SP) entró como Must: si el Planning 2 confirma sobrecarga, se recorta Should (EDU-33, EDU-36, EDU-34) y no ningún Must.
 
 #### S2-D01 — 2026-12-18 — Fundamentos
 
@@ -2597,6 +2625,8 @@ La sustentación quedó confirmada para el **4 de enero de 2027** (hora exacta p
 
 Las duraciones son propuestas. La definición y aceptación del Sprint Backlog corresponde al proceso de planificación del equipo, no al asistente de IA.
 
+**Acuerdos HT-007 (14/12/2026).** El Sprint Backlog lo seleccionan los Developers en el Planning (PO acota valor y alcance; SM facilita capacidad y dependencias). Cada jornada: Daily de 15 min a las 08:00 `America/Bogota` para inspeccionar el Sprint Goal, no para reportar avances individuales. WIP: **una tarea activa por persona**; un bloqueo se marca con la etiqueta `Blocked` en Jira el mismo día y se registra en el acta con responsable y fecha de desbloqueo. Las fechas son **relativas** (día 1, 2, 3… de cada sprint); las oficiales de RIWI quedan pendientes solo en la hora exacta de sustentación (4 de enero de 2027, ya confirmada).
+
 
 ## 8. Riesgos, alcance y restricciones
 
@@ -2604,13 +2634,13 @@ Las duraciones son propuestas. La definición y aceptación del Sprint Backlog c
 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
-| 92 SP en cinco jornadas de S2 | Alto | Validar capacidad en Planning, proteger flujo mínimo, no asumir velocidad |
+| 97 SP en cuatro jornadas de S2 (sin 24/12) | Alto | Decisión HT-001/HT-007: proteger siempre el flujo Must; si el Planning 2 confirma sobrecarga, recortar Should en este orden: importación CSV (EDU-33), boletines en lote (EDU-36), horarios/calendario (EDU-34) |
 | Retraso de arquitectura | Alto | Aprobar contratos y estándares en S1 |
 | Integración frontend/backend | Alto | Integrar a diario y validar contratos |
 | Despliegue | Alto | Preparar el entorno desde el inicio |
 | Documentación tardía | Alto | Recopilar evidencias desde S1 |
 | Festividades | Medio | No se trabaja el 24 ni el 31 (decisión 14/12/2026); planificar entregas evitando esos días |
-| Exceso de alcance | Alto | EDU-33–36 opcionales; EDU-39–44 fuera del MVP |
+| Exceso de alcance | Alto | EDU-35 es Must desde el 14/12/2026; opcionales remanentes: EDU-33, EDU-34 y EDU-36; EDU-39–44 fuera del MVP |
 | IA | Medio | **Resuelto el 14/12/2026:** IA obligatoria en producto; EDU-35 / HU-020 pasa a Must. Riesgo remanente: costo y cuota del proveedor (OpenRouter) |
 
 **Regla de cierre:** último commit al menos dos horas antes del inicio oficial de las sustentaciones generales, según el plan documentado. Si RIWI fija fecha anterior al cierre interno, adelantar la congelación. Confirmar el horario oficial antes de calcular la hora límite.
@@ -2639,6 +2669,19 @@ El benchmark económico será simulado hasta disponer de un piloto real. No decl
 | 4 de enero de 2027 | Sustentación | Fecha confirmada; hora exacta por confirmar con RIWI |
 
 El roadmap v1.0-rag propone estas fechas. Al corte indicado, la ejecución de los tres hitos está pendiente de verificación pública. El 30 de diciembre corresponde al cierre interno. La sustentación quedó confirmada para el **4 de enero de 2027**. [Calendario y capacidad del equipo](/docs/plan/capacidad/).
+
+### Registro Scrum y evidencias (HT-007)
+
+| Elemento | Dónde se registra |
+|---|---|
+| Tablero y estado de historias | Tablero **Jira** (única herramienta): Backlog → Ready → In Progress → Review → Testing → Done |
+| Acuerdos y decisiones | Este portal (`/docs/arranque/`) + comentarios en la historia de Jira |
+| Reuniones | Acta por ceremonia: fecha, participantes, objetivo, acuerdos, impedimentos, acción/responsable/fecha y evidencia |
+| Cambios de alcance | Nota de cambio en la historia (impacto y decisión del PO); ADR si afecta arquitectura, datos o seguridad |
+| Bloqueos | Etiqueta `Blocked` en Jira el mismo día + impedimento en el acta del Daily |
+| Evidencia por historia | PR verde + captura/log sanitizado + caso de prueba (checklist DoD) |
+
+Las fechas oficiales (hora de sustentación y corte RIWI) se registran aquí apenas RIWI las confirme; mientras tanto rigen las relativas de [Calendario y capacidad](/docs/plan/capacidad/).
 
 ### Referencias de trabajo
 
@@ -2685,6 +2728,7 @@ Este índice reproduce la planificación del Product Backlog establecido en la c
 | EDU-30 | HU-016 | Informes y exportaciones CSV autorizadas | 3 |
 | EDU-31 | HU-017 | Boletines individuales PDF con marca institucional | 5 |
 | EDU-32 | HT-004 | E2E, seguridad y despliegue cloud | 5 |
+| EDU-35 | HU-020 | Asistente IA de consultas autorizadas (Must desde 14/12/2026) | 5 |
 
 #### A.3. Actividades obligatorias de Sprint 3
 
@@ -2699,10 +2743,9 @@ Este índice reproduce la planificación del Product Backlog establecido en la c
 |---|---|---|---:|
 | EDU-33 | HU-018 | Importación CSV de estudiantes | 5 |
 | EDU-34 | HU-019 | Horarios y calendario académico | 5 |
-| EDU-35 | HU-020 | Asistente IA de consultas autorizadas (Must desde 14/12/2026) | 5 |
 | EDU-36 | HU-021 | Boletines por grupo en lote | 5 |
 
-Total opcional: 20 SP, pero **EDU-35 (5 SP) se movió a Must** por decisión del 14/12/2026; el opcional remanente es 15 SP y el obligatorio sube a 128 SP (recalcular en planning). No trasladar el resto de elementos al compromiso obligatorio automáticamente.
+Total opcional: **15 SP** (EDU-33, EDU-34 y EDU-36). **EDU-35 (5 SP) es Must desde el 14/12/2026** y pertenece a Sprint 2 (§A.2): el backlog obligatorio total es **128 SP en 28 actividades** y Sprint 2 queda en **21 actividades / 97 SP**. No trasladar el resto de elementos al compromiso obligatorio automáticamente; si Sprint 2 se sobrecarga, se recorta Should según [Riesgos](/docs/plan/riesgos/).
 
 #### A.5. Roadmap comercial posterior — sin sprint ni estimación inicial
 
@@ -2924,6 +2967,8 @@ Las tareas se asignan nominalmente en Sprint Planning; cada issue incluirá acep
 
 Plantilla de acta: fecha | participantes | objetivo | acuerdos | impedimentos | acción/responsable/fecha | evidencia. Plantilla de ADR: ID | contexto | alternativas | decisión | consecuencias | estado.
 
+> **HT-007 (14/12/2026):** esta cadencia queda **congelada como acuerdo del equipo**. El Sprint Backlog lo seleccionan los Developers en el Planning; el tablero es Jira (única herramienta) con WIP de una tarea por persona y bloqueos visibles con la etiqueta `Blocked` el mismo día. Los nombres de PO/SM/PM se asignan de forma operativa en Jira y no bloquean este acuerdo.
+
 
 ## 17. Riesgos, decisiones y preguntas pendientes
 
@@ -2978,7 +3023,7 @@ Probabilidad e impacto: A = alto, M = medio, B = bajo. Evaluación cualitativa p
 | Boletines | ¿Campos, firma, escala, emisión por curso y diseño requerido? | Una plantilla con branding, sin firmas ficticias |
 | Informes | ¿Qué indicadores y decisiones concretas quiere rectoría? | Cumplimiento, asistencia, notas y pendientes |
 | Archivo | ¿Qué conservar, por cuánto tiempo y quién autoriza el acceso histórico? | Preservar expediente; política pendiente |
-| IA | ¿Requisito de producto confirmado y proveedor/cupo aprobado? | Asistente Should condicionado |
+| IA | ¿Requisito de producto confirmado y proveedor/cupo aprobado? | **Resuelto el 14/12/2026:** asistente **Must** (EDU-35), proveedor OpenRouter |
 | Soporte (pregunta 36 indefinida) | ¿Horario, SLA, presupuesto de nube y escalamiento L2? | Sin SLA comercial en demo |
 | Comercial | ¿Precio aceptable, facturación por meses lectivos, propiedad intelectual y piloto? | Hipótesis de sección 4, no tarifa validada |
 | Aceptación | ¿PO, PM, SM y jurado qué decisiones aprueban? | PO valida valor; equipo verifica calidad; RIWI evalúa |
@@ -3142,11 +3187,11 @@ No se desarrollan en el MVP aplicaciones móviles nativas, trabajo offline, QR/b
 | Sprint | Ventana acordada en la planificación | Días de trabajo | Horas-equipo brutas / efectivas | SP obligatorios |
 |---|---|---:|---:|---:|
 | S1 | 11–17 diciembre de 2026 | 5 | 180 / 150 | 23 |
-| S2 | 18–24 diciembre de 2026 (sin 24) | 4 | 144 / 120 | 92 |
+| S2 | 18–24 diciembre de 2026 (sin 24) | 4 | 144 / 120 | 97 |
 | S3 | 25–31 diciembre de 2026 (sin 25 ni 31) | 3 | 108 / 90 | 8 |
-| Total | 12 jornadas efectivas | 12 | 432 / 360 | 123 |
+| Total | 12 jornadas efectivas | 12 | 432 / 360 | 128 |
 
-Seis integrantes, 08:00–14:00 (America/Bogota), seis horas brutas diarias por persona; cinco horas de foco estimadas. No se trabaja fines de semana ni el 25 de diciembre; por decisión del 14/12/2026 tampoco se trabaja el 24 ni el 31 de diciembre. La sustentación quedó confirmada para el 4 de enero de 2027 (hora exacta por confirmar con RIWI). S2 concentra el 74,8 % de los SP obligatorios; la viabilidad debe validarse, pues los SP no son horas ni garantizan velocidad.
+Seis integrantes, 08:00–14:00 (America/Bogota), seis horas brutas diarias por persona; cinco horas de foco estimadas. No se trabaja fines de semana ni el 25 de diciembre; por decisión del 14/12/2026 tampoco se trabaja el 24 ni el 31 de diciembre. La sustentación quedó confirmada para el 4 de enero de 2027 (hora exacta por confirmar con RIWI). S2 concentra el 75,8 % de los SP obligatorios (97 de 128, incluida la IA como Must); la viabilidad se protege recortando Should si hay sobrecarga, pues los SP no son horas ni garantizan velocidad.
 
 
 ## 2. Glosario de negocio y rentabilidad
@@ -3878,7 +3923,7 @@ Los ejemplos son inventados para explicar las reglas. Metas del documento maestr
 
 **¿Qué se debe documentar en HT-000?** Acuerdos de trabajo, estándares de código/datos, herramientas, nomenclatura, módulos, arquitectura, esquema OLTP, ciclo de vida, API, seguridad, Git y pruebas. El glosario ayuda, pero no es el entregable completo de HT-000.
 
-**¿Los 92 SP de Sprint 2 son 92 horas?** No. La capacidad efectiva estimada es 150 horas-persona, pero la velocidad y la relación tamaño/tiempo todavía no están validadas. Ajustar en Planning.
+**¿Los 97 SP de Sprint 2 son 97 horas?** No. La capacidad efectiva estimada de Sprint 2 es 120 horas-persona (4 jornadas, sin el 24 de diciembre), pero la velocidad y la relación tamaño/tiempo todavía no están validadas. Ajustar en Planning; si hay sobrecarga se recorta Should, no Must.
 
 **¿Un prototipo Figma es un MVP?** No. Figma valida diseño y recorridos; el MVP debe ejecutar lógica, persistir datos, respetar permisos y estar desplegado.
 
@@ -3920,7 +3965,7 @@ Adoptar un término por concepto en código, API, base de datos, interfaz y docu
 
 1. `EduCentral_Documento_Maestro_v1.0.md` (10/12/2026): secciones 1–8 (negocio, alcance, roles y reglas); 9–13 (arquitectura, datos, API, UX, IA y seguridad); 14–18 (Scrum, operación, QA y entregables); 19 (roadmap comercial). Documento consultado directamente para construir este glosario.
 2. Enunciado RIWI — Proyecto Integrador Ruta Avanzada 2026 C5 BQA: requisitos de evaluación según la trazabilidad del documento maestro, §2. La interpretación sobre IA y el cronograma de sustentación se mantienen pendientes de confirmación; este glosario no es una nueva auditoría del PDF.
-3. Product Backlog EDU en Jira: 7 épicas y 37 elementos de trabajo registrados y verificados en la planificación previa; 123 SP obligatorios y 20 opcionales, 6 historias futuras sin estimar. Este documento no modifica el tablero.
+3. Product Backlog EDU en Jira: 7 épicas y 37 elementos de trabajo registrados y verificados en la planificación previa; 123 SP obligatorios y 20 opcionales en ese corte, 6 historias futuras sin estimar (tras las decisiones HT-001/HT-007 del 14/12/2026: **128 SP obligatorios y 15 opcionales**, con EDU-35 como Must en Sprint 2). Este documento no modifica el tablero.
 4. Roadmap y planificación Scrum v1.0 en Confluence y EDU-13: fechas propuestas, capacidad de 6 integrantes, horario y organización diaria.
 5. Respuestas del cliente simulado durante discovery. Los términos técnicos generales y explicaciones se añaden como material formativo contextualizado; las propuestas se diferencian de requisitos confirmados.
 
@@ -4112,10 +4157,10 @@ El roadmap del 11 de diciembre concreta la estimación preliminar del maestro. P
 | Sprint propuesto | Objetivo y hito interno | Carga obligatoria |
 |---|---|---|
 | S1, 11–17 dic. | Revisar estándares, alcance, contratos y prototipo. H1 el 17. | 5 actividades, 23 SP |
-| S2, 18–23 dic. | Integrar el flujo del MVP, probarlo y desplegarlo por HTTPS. H2 el 23 (el 24 no se trabaja). | 20 actividades, 92 SP |
+| S2, 18–23 dic. | Integrar el flujo del MVP, probarlo y desplegarlo por HTTPS. H2 el 23 (el 24 no se trabaja). | 21 actividades, 97 SP (incluye EDU-35 Must) |
 | S3, 25–30 dic. | Trabajo efectivo desde el 28. Documentación, evidencias y defensa. H3 el 30 (el 31 no se trabaja). | 2 entregables, 8 SP |
 
-Los 27 elementos obligatorios suman 123 SP. Los 4 opcionales suman 20 SP. Los 6 futuros carecen de estimación inicial. Los SP expresan tamaño relativo. No se trabaja el 24 ni el 31 de diciembre. La sustentación quedó confirmada para el 4 de enero de 2027; la hora exacta y la capacidad de S2 siguen por confirmar. La congelación de commits se calcula con la hora oficial de RIWI.
+Los 28 elementos obligatorios suman 128 SP (incluida EDU-35, asistente IA Must). Los 3 opcionales suman 15 SP (EDU-33, EDU-34, EDU-36). Los 6 futuros carecen de estimación inicial. Los SP expresan tamaño relativo. No se trabaja el 24 ni el 31 de diciembre. La sustentación quedó confirmada para el 4 de enero de 2027; la hora exacta sigue por confirmar. La decisión de capacidad (HT-007) protege los Must y recorta Should si Sprint 2 se sobrecarga. La congelación de commits se calcula con la hora oficial de RIWI.
 
 M1 representa PM/PO y QA funcional, M2 Scrum Master/DevOps y backend, M3 backend/arquitectura y seguridad, M4 frontend/UX, M5 full stack e integración, M6 datos/BD y QA. Son perfiles propuestos. Jira mantiene responsables, estados y sprints. El maestro sugería GitHub Projects antes de que el roadmap documentara Jira y Confluence para seguimiento.
 

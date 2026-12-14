@@ -65,3 +65,5 @@ Las tareas se asignan nominalmente en Sprint Planning; cada issue incluirá acep
 - Cambio de alcance: registrar solicitud, impacto en valor/capacidad/riesgo, decisión PO y ajuste del backlog; nunca comprometer automáticamente trabajo adicional.
 
 Plantilla de acta: fecha | participantes | objetivo | acuerdos | impedimentos | acción/responsable/fecha | evidencia. Plantilla de ADR: ID | contexto | alternativas | decisión | consecuencias | estado.
+
+> **HT-007 (14/12/2026):** esta cadencia queda **congelada como acuerdo del equipo**. El Sprint Backlog lo seleccionan los Developers en el Planning; el tablero es Jira (única herramienta) con WIP de una tarea por persona y bloqueos visibles con la etiqueta `Blocked` el mismo día. Los nombres de PO/SM/PM se asignan de forma operativa en Jira y no bloquean este acuerdo.

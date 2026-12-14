@@ -24,6 +24,19 @@ description: Material disponible del proyecto y próximos hitos de la planificac
 
 El roadmap v1.0-rag propone estas fechas. Al corte indicado, la ejecución de los tres hitos está pendiente de verificación pública. El 30 de diciembre corresponde al cierre interno. La sustentación quedó confirmada para el **4 de enero de 2027**. [Calendario y capacidad del equipo](/docs/plan/capacidad/).
 
+## Registro Scrum y evidencias (HT-007)
+
+| Elemento | Dónde se registra |
+|---|---|
+| Tablero y estado de historias | Tablero **Jira** (única herramienta): Backlog → Ready → In Progress → Review → Testing → Done |
+| Acuerdos y decisiones | Este portal (`/docs/arranque/`) + comentarios en la historia de Jira |
+| Reuniones | Acta por ceremonia: fecha, participantes, objetivo, acuerdos, impedimentos, acción/responsable/fecha y evidencia |
+| Cambios de alcance | Nota de cambio en la historia (impacto y decisión del PO); ADR si afecta arquitectura, datos o seguridad |
+| Bloqueos | Etiqueta `Blocked` en Jira el mismo día + impedimento en el acta del Daily |
+| Evidencia por historia | PR verde + captura/log sanitizado + caso de prueba (checklist DoD) |
+
+Las fechas oficiales (hora de sustentación y corte RIWI) se registran aquí apenas RIWI las confirme; mientras tanto rigen las relativas de [Calendario y capacidad](/docs/plan/capacidad/).
+
 ## Referencias de trabajo
 
 En el [índice de actividades](/docs/plan/actividades/) puedes localizar EDU-8 (estándares), EDU-13 (planificación), EDU-32 (pruebas y despliegue), EDU-37 (documentación bilingüe) y EDU-38 (sustentación).

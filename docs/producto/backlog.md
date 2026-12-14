@@ -49,7 +49,7 @@ Cada fila de HU contiene una historia de usuario con rol, necesidad y beneficio,
 | 32 HU-026 | Integraciones | Como administrador, interoperar con herramientas existentes. | API o formato autorizado, mapeo y reintentos, sin duplicados, auditoría. | W | — | Validar proveedor | Comercial |
 | 33 HU-027 | SaaS | Como operador, gestionar suscripciones e instituciones. | Provisionamiento, límites por plan, facturación y soporte; aislamiento comprobado. | W | — | Validación comercial | Comercial |
 
-*HU-020 es **Must** por decisión del cuestionario del 14/12/2026 (la IA dentro del producto es obligatoria). Recalcular los totales de SP en planning; no interpretar como compromiso de entrega ni velocidad probada. Las historias futuras no tienen estimación hasta refinement. El orden de EN no significa esperar al final para documentar.*
+*HU-020 es **Must** por decisión del cuestionario del 14/12/2026 (la IA dentro del producto es obligatoria). Totales recalculados en HT-001: **128 SP obligatorios** (123 + 5 de EDU-35) y **15 SP opcionales** (EDU-33, EDU-34, EDU-36), frente a una capacidad efectiva estimada de 360 horas-persona en 12 jornadas; si el Planning 2 confirma sobrecarga, se recorta Should según la matriz de riesgos. Las historias futuras no tienen estimación hasta refinement. El orden de EN no significa esperar al final para documentar.*
 
 ## 8.2 Ejemplos de criterios Given–When–Then
 

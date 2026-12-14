@@ -46,10 +46,10 @@ El roadmap del 11 de diciembre concreta la estimación preliminar del maestro. P
 | Sprint propuesto | Objetivo y hito interno | Carga obligatoria |
 |---|---|---|
 | S1, 11–17 dic. | Revisar estándares, alcance, contratos y prototipo. H1 el 17. | 5 actividades, 23 SP |
-| S2, 18–23 dic. | Integrar el flujo del MVP, probarlo y desplegarlo por HTTPS. H2 el 23 (el 24 no se trabaja). | 20 actividades, 92 SP |
+| S2, 18–23 dic. | Integrar el flujo del MVP, probarlo y desplegarlo por HTTPS. H2 el 23 (el 24 no se trabaja). | 21 actividades, 97 SP (incluye EDU-35 Must) |
 | S3, 25–30 dic. | Trabajo efectivo desde el 28. Documentación, evidencias y defensa. H3 el 30 (el 31 no se trabaja). | 2 entregables, 8 SP |
 
-Los 27 elementos obligatorios suman 123 SP. Los 4 opcionales suman 20 SP. Los 6 futuros carecen de estimación inicial. Los SP expresan tamaño relativo. No se trabaja el 24 ni el 31 de diciembre. La sustentación quedó confirmada para el 4 de enero de 2027; la hora exacta y la capacidad de S2 siguen por confirmar. La congelación de commits se calcula con la hora oficial de RIWI.
+Los 28 elementos obligatorios suman 128 SP (incluida EDU-35, asistente IA Must). Los 3 opcionales suman 15 SP (EDU-33, EDU-34, EDU-36). Los 6 futuros carecen de estimación inicial. Los SP expresan tamaño relativo. No se trabaja el 24 ni el 31 de diciembre. La sustentación quedó confirmada para el 4 de enero de 2027; la hora exacta sigue por confirmar. La decisión de capacidad (HT-007) protege los Must y recorta Should si Sprint 2 se sobrecarga. La congelación de commits se calcula con la hora oficial de RIWI.
 
 M1 representa PM/PO y QA funcional, M2 Scrum Master/DevOps y backend, M3 backend/arquitectura y seguridad, M4 frontend/UX, M5 full stack e integración, M6 datos/BD y QA. Son perfiles propuestos. Jira mantiene responsables, estados y sprints. El maestro sugería GitHub Projects antes de que el roadmap documentara Jira y Confluence para seguimiento.
 

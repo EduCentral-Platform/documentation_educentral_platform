@@ -16,6 +16,8 @@ Permitir que una institución configure su operación académica, registre asist
 - **Could (C):** demostrable únicamente si sobra capacidad; no prometido.
 - **Won't (W):** fuera de esta entrega, conservado para roadmap.
 
+> **Congelación HT-001 (14/12/2026):** esta priorización queda como **MoSCoW v1** para el MVP. El asistente IA es **Must** (EDU-35 / HU-020, OpenRouter); el resto de Should (importación CSV, horarios/calendario y boletines en lote) es el primer candidato a recorte si la capacidad de Sprint 2 no alcanza. Cambios posteriores requieren nota de cambio del PO.
+
 | Módulo | Entrega académica | Límites |
 |---|---|---|
 | Acceso, usuarios y roles | M | Roles base y CRUD de roles personalizados con permisos predefinidos; sin constructor de reglas arbitrarias |
@@ -30,7 +32,7 @@ Permitir que una institución configure su operación académica, registre asist
 | Importación Excel/CSV | S | CSV validado de estudiantes en MVP extendido; XLSX e históricos completos después |
 | Horarios | S | Bloques semanales simples para calcular sesiones esperadas; en Must puede usarse agenda explícita de sesiones |
 | Calendario | S | Vista de periodos y fechas límite; eventos completos después |
-| Asistente IA | S, condicionado a RIWI | Consultas de ayuda o métricas agregadas con límites; sin acceso a datos sensibles |
+| Asistente IA | M (decisión 14/12/2026) | Consultas de ayuda o métricas agregadas con límites; sin acceso a datos sensibles; proveedor OpenRouter |
 | Orientación / observador / convivencia | C/W | No registrar datos sensibles reales en demo; diseño posterior con acceso específico |
 | Certificados | W | Plantillas y validación de certificados después |
 | Acudientes y estudiantes | W | Sin portal propio en primera versión |

@@ -52,7 +52,7 @@ API REST versionada bajo `/api/v1`; OpenAPI generado por FastAPI y revisado con 
 | GET /audit-events | Consultar auditoría filtrada | Auditoría autorizada |
 | POST /imports/students/preview | Validar CSV (S) | Gestión estudiantes |
 | POST /imports/{id}/confirm | Confirmar importación (S) | Gestión estudiantes |
-| POST /assistant/query | Consultar IA (S condicionado) | Autenticado y scope |
+| POST /assistant/query | Consultar IA (M, EDU-35) | Autenticado y scope |
 | GET /health | Estado mínimo para despliegue | Público, sin datos internos sensibles |
 
 DELETE representa desactivación lógica cuando existen referencias o historial; en periodos cerrados y datos confirmados se rechaza eliminación. Listados con paginación y límites (propuesta: 50 por defecto, 100 máximo), filtros permitidos y orden estable. Respuestas estándar: 200/201/204 según acción, 401 sin sesión, 403 sin permiso, 404 para recurso no visible, 409 conflicto de estado o duplicado, 422 entrada inválida, 429 límite y 500 error interno sin traza expuesta.

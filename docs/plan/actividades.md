@@ -41,6 +41,7 @@ Este índice reproduce la planificación del Product Backlog establecido en la c
 | EDU-30 | HU-016 | Informes y exportaciones CSV autorizadas | 3 |
 | EDU-31 | HU-017 | Boletines individuales PDF con marca institucional | 5 |
 | EDU-32 | HT-004 | E2E, seguridad y despliegue cloud | 5 |
+| EDU-35 | HU-020 | Asistente IA de consultas autorizadas (Must desde 14/12/2026) | 5 |
 
 ### A.3. Actividades obligatorias de Sprint 3
 
@@ -55,10 +56,9 @@ Este índice reproduce la planificación del Product Backlog establecido en la c
 |---|---|---|---:|
 | EDU-33 | HU-018 | Importación CSV de estudiantes | 5 |
 | EDU-34 | HU-019 | Horarios y calendario académico | 5 |
-| EDU-35 | HU-020 | Asistente IA de consultas autorizadas (Must desde 14/12/2026) | 5 |
 | EDU-36 | HU-021 | Boletines por grupo en lote | 5 |
 
-Total opcional: 20 SP, pero **EDU-35 (5 SP) se movió a Must** por decisión del 14/12/2026; el opcional remanente es 15 SP y el obligatorio sube a 128 SP (recalcular en planning). No trasladar el resto de elementos al compromiso obligatorio automáticamente.
+Total opcional: **15 SP** (EDU-33, EDU-34 y EDU-36). **EDU-35 (5 SP) es Must desde el 14/12/2026** y pertenece a Sprint 2 (§A.2): el backlog obligatorio total es **128 SP en 28 actividades** y Sprint 2 queda en **21 actividades / 97 SP**. No trasladar el resto de elementos al compromiso obligatorio automáticamente; si Sprint 2 se sobrecarga, se recorta Should según [Riesgos](/docs/plan/riesgos/).
 
 ### A.5. Roadmap comercial posterior — sin sprint ni estimación inicial
 

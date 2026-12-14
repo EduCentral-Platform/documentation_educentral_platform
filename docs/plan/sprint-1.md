@@ -11,6 +11,10 @@ sidebar_label: "Sprint 1 · Diseño"
 
 Los entregables de **EDU-8 / HT-000** (estándares, diccionario de datos, matriz de herramientas, ADR y checklist de PR) están en la sección [Arranque del proyecto](/docs/arranque/).
 
+**HT-001 (EDU-9) — alcance y reglas:** evaluada y lista para cerrar el 14/12/2026. MoSCoW v1 congelado con la IA como Must, reglas académicas congeladas v1, RBAC simplificado a un rol administrador en el MVP, capacidad recalculada a 12 jornadas (128 SP Must / 15 opcionales) y orden de recorte Should definido en [Riesgos](/docs/plan/riesgos/). El detalle del cierre está en [Arranque](/docs/arranque/introduccion/).
+
+**HT-007 (EDU-13) — planificación y acuerdos Scrum:** revisada el 14/12/2026 y lista para cerrar con la evidencia en Jira. Sprint Backlog seleccionado por los Developers, tablero Jira único con WIP 1 por persona, bloqueos con etiqueta `Blocked` y registro en actas; calendario relativo con la sustentación confirmada para el 4 de enero de 2027 (hora exacta pendiente de RIWI). Sprint 2 queda en 21 actividades / 97 SP con EDU-35 como Must y orden de recorte Should definido. Detalle en [Ceremonias](/docs/plan/ceremonias/), [Seguimiento](/docs/plan/seguimiento/) y [Capacidad](/docs/plan/capacidad/).
+
 ### S1-D01 — 2026-12-11 — Kickoff
 
 - M1: visión, problema y alcance (EDU-9).

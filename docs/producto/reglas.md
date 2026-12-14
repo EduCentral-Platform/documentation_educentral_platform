@@ -22,11 +22,13 @@ sidebar_label: "Reglas de negocio"
 | RF13 | Auditoría de lecturas protegidas, cambios sensibles y exportaciones | M |
 | RF14 | Importación CSV de estudiantes con validación, vista previa y errores | S |
 | RF15 | Horarios semanales y calendario académico básico | S |
-| RF16 | Asistente de consultas sobre documentación/indicadores autorizados | S condicionado |
+| RF16 | Asistente de consultas sobre documentación/indicadores autorizados | M (decisión 14/12/2026) |
 | RF17 | Generación masiva de boletines | S |
 | RF18 | Certificados, observador, convivencia y orientación con controles específicos | W |
 | RF19 | Archivo histórico y conjunto analítico desidentificado | W (diseño en esta entrega) |
 | RF20 | Portales externos, integraciones, suscripciones y administración SaaS avanzada | W |
+
+> **Congelación HT-001 (14/12/2026):** las reglas anteriores se dan por **claras y cerradas para el MVP** (escala numérica configurable, ponderaciones que suman 100 %, redondeo solo al final, cierre por institución y periodo, asistencia con estados `present/absent/late/justified`). No se reabren por detalle menor; un cambio futuro se registra con nota de cambio o ADR si afecta datos o seguridad. Las políticas marcadas «a validar con la institución» (tratamiento de justificadas en indicadores y plazos) se mantienen como supuestos documentados, no como bloqueantes.
 
 ## 7.1 Asistencia
 

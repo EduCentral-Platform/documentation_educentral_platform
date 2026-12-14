@@ -54,7 +54,7 @@ Probabilidad e impacto: A = alto, M = medio, B = bajo. Evaluación cualitativa p
 | Boletines | ¿Campos, firma, escala, emisión por curso y diseño requerido? | Una plantilla con branding, sin firmas ficticias |
 | Informes | ¿Qué indicadores y decisiones concretas quiere rectoría? | Cumplimiento, asistencia, notas y pendientes |
 | Archivo | ¿Qué conservar, por cuánto tiempo y quién autoriza el acceso histórico? | Preservar expediente; política pendiente |
-| IA | ¿Requisito de producto confirmado y proveedor/cupo aprobado? | Asistente Should condicionado |
+| IA | ¿Requisito de producto confirmado y proveedor/cupo aprobado? | **Resuelto el 14/12/2026:** asistente **Must** (EDU-35), proveedor OpenRouter |
 | Soporte (pregunta 36 indefinida) | ¿Horario, SLA, presupuesto de nube y escalamiento L2? | Sin SLA comercial en demo |
 | Comercial | ¿Precio aceptable, facturación por meses lectivos, propiedad intelectual y piloto? | Hipótesis de sección 4, no tarifa validada |
 | Aceptación | ¿PO, PM, SM y jurado qué decisiones aprueban? | PO valida valor; equipo verifica calidad; RIWI evalúa |
