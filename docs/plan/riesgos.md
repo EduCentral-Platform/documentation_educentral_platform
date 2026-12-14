@@ -12,9 +12,9 @@ sidebar_label: "Riesgos del plan"
 | Integración frontend/backend | Alto | Integrar a diario y validar contratos |
 | Despliegue | Alto | Preparar el entorno desde el inicio |
 | Documentación tardía | Alto | Recopilar evidencias desde S1 |
-| Festividades | Alto | Confirmar disponibilidad del 24 y 31 |
+| Festividades | Medio | No se trabaja el 24 ni el 31 (decisión 14/12/2026); planificar entregas evitando esos días |
 | Exceso de alcance | Alto | EDU-33–36 opcionales; EDU-39–44 fuera del MVP |
-| IA | Medio | Confirmar con Team Leader la contradicción del enunciado; repriorizar EDU-35 si resulta obligatorio |
+| IA | Medio | **Resuelto el 14/12/2026:** IA obligatoria en producto; EDU-35 / HU-020 pasa a Must. Riesgo remanente: costo y cuota del proveedor (OpenRouter) |
 
 **Regla de cierre:** último commit al menos dos horas antes del inicio oficial de las sustentaciones generales, según el plan documentado. Si RIWI fija fecha anterior al cierre interno, adelantar la congelación. Confirmar el horario oficial antes de calcular la hora límite.
 

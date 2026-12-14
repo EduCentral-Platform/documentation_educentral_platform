@@ -9,6 +9,8 @@ sidebar_label: "Sprint 1 · Diseño"
 
 **Sprint Goal:** aprobar estándares, alcance, arquitectura, prototipo y planificación del MVP. El primer trabajo obligatorio es EDU-8, documentación inicial y estandarización técnica, antes de desarrollar funcionalidades.
 
+Los entregables de **EDU-8 / HT-000** (estándares, diccionario de datos, matriz de herramientas, ADR y checklist de PR) están en la sección [Arranque del proyecto](/docs/arranque/).
+
 ### S1-D01 — 2026-12-11 — Kickoff
 
 - M1: visión, problema y alcance (EDU-9).

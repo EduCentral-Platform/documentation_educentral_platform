@@ -5,9 +5,11 @@ sidebar_label: "Sprint 2 · Integración"
 
 *Roadmap v1.0-rag · planificación propuesta del 11/12/2026 · 5*
 
-**ID Jira:** 2. **Ventana:** 2026-12-18 a 2026-12-24. **Capacidad:** 5 días, 180 horas-persona brutas, 150 efectivas estimadas. **Carga:** 20 actividades, 92 SP.
+**ID Jira:** 2. **Ventana:** 2026-12-18 a 2026-12-23. **Capacidad:** 4 días, 144 horas-persona brutas, 120 efectivas estimadas. **Carga:** 20 actividades, 92 SP.
 
 **Sprint Goal:** implementar el flujo obligatorio del MVP y desplegarlo en cloud. Riesgo alto de concentración de esfuerzo: aproximadamente 75 % de los SP obligatorios. Validar viabilidad, dependencias y alcance en Planning; no asumir velocidad previa.
+
+> **Ajuste del 14/12/2026:** el 24 de diciembre no se trabaja. El contenido previsto para S2-D05 (integración) debe absorberse en S2-D04 o replanificarse; el hito H2 se adelanta al **23 de diciembre**.
 
 ### S2-D01 — 2026-12-18 — Fundamentos
 
@@ -49,7 +51,7 @@ sidebar_label: "Sprint 2 · Integración"
 - M6: SQL, KPI y QA.
 - Entregable: dashboard, informes y boletines.
 
-### S2-D05 — 2026-12-24 — Integración
+### S2-D05 — Integración (absorbida en la jornada del 23)
 
 - M1: aceptación E2E.
 - M2: cloud y CI (EDU-32).
@@ -59,7 +61,7 @@ sidebar_label: "Sprint 2 · Integración"
 - M6: regresión y evidencias.
 - Entregable: MVP HTTPS desplegado.
 
-### S2 — Checklist del hito H2 (2026-12-24)
+### S2 — Checklist del hito H2 (2026-12-23)
 
 - [ ] Autenticación y RBAC.
 - [ ] Instituciones, sedes y jornadas.

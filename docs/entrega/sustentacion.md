@@ -5,6 +5,8 @@ sidebar_label: "Entregables y defensa"
 
 *Documento maestro v1.0 · propuesta del 10/12/2026 · 18*
 
+> **Fecha confirmada (14/12/2026):** la sustentación se realizará el **4 de enero de 2027**; la hora exacta está por confirmar con RIWI. El **30 de diciembre de 2026** es el cierre interno. No se trabaja el 24 ni el 31 de diciembre. El último commit debe quedar al menos **2 horas antes** del inicio oficial.
+
 ## 18.1 Checklist de entrega oficial
 
 - [ ] Formación y acuerdos del equipo verificados.

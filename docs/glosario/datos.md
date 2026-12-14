@@ -27,7 +27,7 @@ sidebar_label: "Datos y analítica"
 | **PK (Primary Key)** | Clave primaria que identifica inequívocamente una fila. |
 | **FK (Foreign Key)** | Clave foránea que exige una referencia válida a otra entidad. |
 | **Clave compuesta** | Clave formada por varios campos; `session_id + enrollment_id` puede identificar una asistencia única. |
-| **UUID** | Identificador de 128 bits, usado como ID público propuesto. No sustituye autorización. |
+| **UUID v4** | Identificador de 128 bits en su versión 4 (generación aleatoria), usado como ID público. Decisión del 14/12/2026. No sustituye autorización. |
 | **Clave natural / identificador externo** | Valor de negocio originado fuera del sistema, por ejemplo identificador de importación. En estudiantes se propone unicidad por institución. |
 | **Normalización** | Organización de relaciones para reducir redundancia y anomalías. |
 | **1FN** | Valores atómicos dentro del diseño relacional y filas distinguibles; no guardar listas de materias en una única celda. |

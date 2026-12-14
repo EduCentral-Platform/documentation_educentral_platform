@@ -42,7 +42,7 @@ sidebar_label: "Mapa por sprint y Jira"
 | EDU-31 · HU-017 — Boletín PDF | ReportLab, marca, revisión, checksum, descarga privada | 3, 6, 7, 10 |
 | EDU-32 · HT-004 — Pruebas y cloud | CI/CD, PaaS, HTTPS, E2E, backup/restore, smoke test | 10–12 |
 
-## Sprint 3 — Cierre y sustentación (25–31 diciembre)
+## Sprint 3 — Cierre (25–31 diciembre) y sustentación (4 de enero de 2027)
 
 | Actividad | Conceptos principales | Secciones |
 |---|---|---|
@@ -55,7 +55,7 @@ sidebar_label: "Mapa por sprint y Jira"
 |---|---|---|
 | EDU-33 — Importación CSV | Migración, deduplicación, validación, atomicidad | Should |
 | EDU-34 — Horarios y calendario | Bloques, conflictos, agenda de sesiones | Should |
-| EDU-35 — Asistente IA | LLM, grounding, cuotas, permisos, fallback | Should condicionado |
+| EDU-35 — Asistente IA | LLM, grounding, cuotas, permisos, fallback | Must (14/12/2026) |
 | EDU-36 — Boletines lote | PDF, lotes, revisión, descarga | Should |
 | EDU-39 — Convivencia y orientación | Datos sensibles, finalidad, seguimiento | Futuro |
 | EDU-40 — Certificados | Folio, verificación, autorización | Futuro |

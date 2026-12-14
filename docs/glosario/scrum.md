@@ -45,7 +45,7 @@ sidebar_label: "Scrum"
 | **Dependencia** | Trabajo o condición necesaria para otro resultado. Ej.: boletín oficial depende del cierre de periodo. |
 | **Ruta crítica** | Secuencia de actividades dependientes que condiciona el plazo de entrega en un plan. Identificarla requiere estimaciones temporales y dependencias válidas. |
 | **Roadmap** | Plan de fases, objetivos, hitos y ventanas temporales. No es lo mismo que Sprint Backlog. |
-| **Hito (milestone)** | Resultado significativo que permite comprobar progreso; ej.: MVP HTTPS desplegado el 24 de diciembre como meta interna. |
+| **Hito (milestone)** | Resultado significativo que permite comprobar progreso; ej.: MVP HTTPS desplegado el 23 de diciembre como meta interna. |
 | **Riesgo** | Evento incierto con impacto en objetivos. Debe tener responsable, mitigación y seguimiento. |
 | **Control de alcance** | Revisar qué entra, sale o cambia del compromiso de entrega con trazabilidad. |
 | **Scope creep** | Crecimiento no controlado del alcance; ej.: añadir facturación y portales sin renegociar capacidad. |

@@ -48,20 +48,20 @@ La auditoría, autorización y seguridad atraviesan todo el flujo. Los informes 
 
 | Clasificación | Incluye |
 |---|---|
-| Must — obligatorio | Autenticación, CRUD de roles y usuarios, configuración institucional, sedes y jornadas, estudiantes y matrículas, estructura académica, asignaciones, sesiones, asistencia y confirmación, notas y ponderaciones, cierre/reapertura, dashboard, informes CSV, boletines PDF individuales, seguridad, auditoría, pruebas y despliegue. |
-| Should — opcional | Importación CSV de estudiantes, horarios/calendario simple, asistente IA acotado y boletines en lote. |
+| Must — obligatorio | Autenticación, CRUD de roles y usuarios, configuración institucional, sedes y jornadas, estudiantes y matrículas, estructura académica, asignaciones, sesiones, asistencia y confirmación, notas y ponderaciones, cierre/reapertura, dashboard, informes CSV, boletines PDF individuales, **asistente IA (EDU-35 / HU-020)**, seguridad, auditoría, pruebas y despliegue. |
+| Should — opcional | Importación CSV de estudiantes, horarios/calendario simple y boletines en lote. |
 | Won't — posterior | Convivencia y orientación confidencial, certificados verificables, migración histórica y almacén analítico, portal de acudientes, integraciones externas y suscripciones SaaS automatizadas. |
 
-No se desarrollan en el MVP aplicaciones móviles nativas, trabajo offline, QR/biometría, LMS de tareas y entregas, ni facturación real. El sistema podrá convivir con herramientas actuales sin conectarlas directamente. El asistente de IA debe confirmarse con RIWI: el documento maestro identifica una diferencia entre las menciones de IA en el enunciado. Si se exige como funcionalidad, el PO y el equipo deben repriorizar formalmente EDU-35.
+No se desarrollan en el MVP aplicaciones móviles nativas, trabajo offline, QR/biometría, LMS de tareas y entregas, ni facturación real. El sistema podrá convivir con herramientas actuales sin conectarlas directamente. **La IA dentro del producto es obligatoria** por decisión del cuestionario del 14/12/2026; EDU-35 / HU-020 pasa a **Must** y el proveedor aprobado es **OpenRouter**. Ver [Estándares y acuerdos de trabajo](/docs/arranque/estandares/).
 
 ## 1.5 Calendario de referencia
 
 | Sprint | Ventana acordada en la planificación | Días de trabajo | Horas-equipo brutas / efectivas | SP obligatorios |
 |---|---|---:|---:|---:|
 | S1 | 11–17 diciembre de 2026 | 5 | 180 / 150 | 23 |
-| S2 | 18–24 diciembre de 2026 | 5 | 180 / 150 | 92 |
-| S3 | 25–31 diciembre de 2026 | 4 | 144 / 120 | 8 |
-| Total | 14 jornadas | 14 | 504 / 420 | 123 |
+| S2 | 18–24 diciembre de 2026 (sin 24) | 4 | 144 / 120 | 92 |
+| S3 | 25–31 diciembre de 2026 (sin 25 ni 31) | 3 | 108 / 90 | 8 |
+| Total | 12 jornadas efectivas | 12 | 432 / 360 | 123 |
 
-Seis integrantes, 08:00–14:00 (America/Bogota), seis horas brutas diarias por persona; cinco horas de foco estimadas. No se trabaja fines de semana ni el 25 de diciembre. Disponibilidad del 24 y 31 por confirmar. El cierre del 31 es interno, no fecha oficial de sustentación. S2 concentra el 74,8 % de los SP obligatorios; la viabilidad debe validarse, pues los SP no son horas ni garantizan velocidad.
+Seis integrantes, 08:00–14:00 (America/Bogota), seis horas brutas diarias por persona; cinco horas de foco estimadas. No se trabaja fines de semana ni el 25 de diciembre; por decisión del 14/12/2026 tampoco se trabaja el 24 ni el 31 de diciembre. La sustentación quedó confirmada para el 4 de enero de 2027 (hora exacta por confirmar con RIWI). S2 concentra el 74,8 % de los SP obligatorios; la viabilidad debe validarse, pues los SP no son horas ni garantizan velocidad.
 

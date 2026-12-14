@@ -39,7 +39,7 @@ sidebar_label: "Preguntas y convenciones"
 
 **¿Cuándo se puede marcar una tarea como Listo?** Al cumplir criterios de aceptación y DoD acordada; código escrito sin pruebas o PR revisado no basta.
 
-**¿Cuál es la fecha oficial de sustentación?** No está confirmada aquí. El 31 de diciembre es cierre interno propuesto. Verificar fecha y hora RIWI para cumplir el corte de commits.
+**¿Cuál es la fecha oficial de sustentación?** Confirmada para el **4 de enero de 2027** (decisión del 14/12/2026). La hora exacta está por confirmar con RIWI. El **30 de diciembre** es el cierre interno; el último commit debe quedar al menos dos horas antes del inicio oficial.
 
 ## Convenciones de términos (propuestas para HT-000)
 

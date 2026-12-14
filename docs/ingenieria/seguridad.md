@@ -11,7 +11,7 @@ Son objetivos propuestos para la demo; no SLA comercial probado.
 |---|---|---|
 | RNF01 | Responsive | Flujos críticos utilizables a 360 px, tablet y escritorio; sin scroll horizontal en asistencia |
 | RNF02 | Rendimiento | Objetivo p95 ≤1,5 s en consultas comunes y ≤5 s PDF individual, con dataset demo de 500 estudiantes/institución, 10 usuarios concurrentes; medir y documentar ambiente |
-| RNF03 | Aislamiento multiinstitucional | Pruebas de API, exportación y PDF cruzados con dos instituciones; cero accesos indebidos |
+| RNF03 | Aislamiento multiinstitucional | RLS habilitado como defensa en profundidad; pruebas de API, exportación y PDF cruzados con dos instituciones; cero accesos indebidos |
 | RNF04 | Autenticación | Hash Argon2id, sesiones con expiración y revocación, cookies HttpOnly/Secure/SameSite, CSRF en escrituras y rate limit de login |
 | RNF05 | Autorización | Denegación por defecto, RBAC y scope de asignación aplicados en servidor |
 | RNF06 | Integridad | FK, UNIQUE, CHECK, transacciones y validación de reglas de dominio |

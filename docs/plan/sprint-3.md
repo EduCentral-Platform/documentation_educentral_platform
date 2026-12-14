@@ -5,9 +5,11 @@ sidebar_label: "Sprint 3 · Cierre"
 
 *Roadmap v1.0-rag · planificación propuesta del 11/12/2026 · 6*
 
-**ID Jira:** 3. **Ventana:** 2026-12-25 a 2026-12-31. Trabajo efectivo desde 2026-12-28. **Capacidad:** 4 días, 144 horas-persona brutas, 120 efectivas estimadas. **Carga:** 2 entregables principales, 8 SP; además validación transversal y correcciones según necesidad.
+**ID Jira:** 3. **Ventana:** 2026-12-25 a 2026-12-30. Trabajo efectivo desde 2026-12-28. **Capacidad:** 3 días, 108 horas-persona brutas, 90 efectivas estimadas. **Carga:** 2 entregables principales, 8 SP; además validación transversal y correcciones según necesidad.
 
 **Sprint Goal:** validar el producto, completar documentación bilingüe y preparar la defensa. La evidencia se recoge desde S1; no se debe posponer toda la documentación hasta esta semana.
+
+La sustentación quedó confirmada para el **4 de enero de 2027** (hora exacta por confirmar con RIWI); el **31 de diciembre** es no laborable y el cierre interno se adelanta al **30 de diciembre**.
 
 ### S3-D01 — 2026-12-28 — Estabilización
 
@@ -39,7 +41,7 @@ sidebar_label: "Sprint 3 · Cierre"
 - M6: preguntas y respuestas de datos y QA.
 - Entregable: retroalimentación del ensayo.
 
-### S3-D04 — 2026-12-31 — Cierre interno
+### S3-D04 — 2026-12-30 — Cierre interno
 
 - M1: aprobación final.
 - M2: congelación interna y checklist.
@@ -49,7 +51,7 @@ sidebar_label: "Sprint 3 · Cierre"
 - M6: evidencias.
 - Entregable: proyecto listo para sustentación.
 
-### S3 — Checklist del hito H3 (2026-12-31)
+### S3 — Checklist del hito H3 (2026-12-30)
 
 - [ ] Repositorio, README e instalación.
 - [ ] PDF técnico en español.

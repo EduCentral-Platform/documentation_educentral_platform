@@ -71,10 +71,10 @@ propuestas, decisiones aprobadas y datos operativos vigentes.
 |---|---|
 | ¿Qué debe hacer M6 el 15 de diciembre? | S1-D03: datos sintéticos e indicadores, más criterios de EDU-8/10 si se requieren |
 | ¿Qué debe entregar M5 el 23 de diciembre? | S2-D04: boletines PDF, EDU-31; consultar los criterios completos de Jira |
-| ¿Cuándo debe estar disponible el MVP? | H2: 2026-12-24, fecha propuesta sujeta a capacidad y disponibilidad |
+| ¿Cuándo debe estar disponible el MVP? | H2: 2026-12-23, antes del día no laborable del 24; fecha propuesta sujeta a capacidad |
 | ¿Puedo implementar OLAP esta semana? | Fuera del MVP; EDU-41; consultar estándares y decisiones aprobadas |
 | ¿Cuántas horas de foco hay en Sprint 2? | 150 horas-persona efectivas estimadas; no equivalen a 92 horas/SP |
-| ¿Es obligatorio el asistente IA del producto? | EDU-35 es opcional en el plan actual, pendiente de confirmación con Team Leader |
+| ¿Es obligatorio el asistente IA del producto? | **Sí.** EDU-35 / HU-020 es **Must** desde el 14/12/2026; proveedor aprobado: OpenRouter. |
 | ¿Quién es el responsable de EDU-23? | El perfil M5 aparece en la propuesta diaria; responsable nominal debe verificarse en Jira |
 | ¿Ya pasó la prueba E2E? | El roadmap no prueba ejecución; recuperar evidencia y estado actual de EDU-32 |
 

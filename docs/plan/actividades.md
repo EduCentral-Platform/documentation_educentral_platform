@@ -55,10 +55,10 @@ Este índice reproduce la planificación del Product Backlog establecido en la c
 |---|---|---|---:|
 | EDU-33 | HU-018 | Importación CSV de estudiantes | 5 |
 | EDU-34 | HU-019 | Horarios y calendario académico | 5 |
-| EDU-35 | HU-020 | Asistente IA de consultas autorizadas | 5 |
+| EDU-35 | HU-020 | Asistente IA de consultas autorizadas (Must desde 14/12/2026) | 5 |
 | EDU-36 | HU-021 | Boletines por grupo en lote | 5 |
 
-Total opcional: 20 SP. EDU-35 requiere decisión sobre obligatoriedad del enunciado RIWI. No trasladar estos elementos al compromiso obligatorio automáticamente.
+Total opcional: 20 SP, pero **EDU-35 (5 SP) se movió a Must** por decisión del 14/12/2026; el opcional remanente es 15 SP y el obligatorio sube a 128 SP (recalcular en planning). No trasladar el resto de elementos al compromiso obligatorio automáticamente.
 
 ### A.5. Roadmap comercial posterior — sin sprint ni estimación inicial
 

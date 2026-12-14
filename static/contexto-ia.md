@@ -41,15 +41,15 @@ Las decisiones ADR-001 a ADR-008 del maestro figuran por aprobar. Los nombres de
 
 ## Plan de ejecución y evidencias
 
-El roadmap del 11 de diciembre concreta la estimación preliminar del maestro. Planifica seis perfiles, 14 jornadas de seis horas en America/Bogota, 504 horas-persona brutas y 420 de foco estimadas. S1 prioriza EDU-8 (estándares); EDU-10 cubre modelo, contratos y arquitectura. Los identificadores EDU corresponden a Jira. HU identifica historias funcionales, HT tareas técnicas, EN entregables y CP casos de prueba.
+El roadmap del 11 de diciembre concreta la estimación preliminar del maestro. Planifica seis perfiles, 12 jornadas efectivas de seis horas en America/Bogota (sin 24 ni 31 de diciembre), 432 horas-persona brutas y 360 de foco estimadas. S1 prioriza EDU-8 (estándares); EDU-10 cubre modelo, contratos y arquitectura. Los identificadores EDU corresponden a Jira. HU identifica historias funcionales, HT tareas técnicas, EN entregables y CP casos de prueba.
 
 | Sprint propuesto | Objetivo y hito interno | Carga obligatoria |
 |---|---|---|
 | S1, 11–17 dic. | Revisar estándares, alcance, contratos y prototipo. H1 el 17. | 5 actividades, 23 SP |
-| S2, 18–24 dic. | Integrar el flujo del MVP, probarlo y desplegarlo por HTTPS. H2 el 24. | 20 actividades, 92 SP |
-| S3, 25–31 dic. | Trabajo efectivo desde el 28. Documentación, evidencias y defensa. H3 el 31. | 2 entregables, 8 SP |
+| S2, 18–23 dic. | Integrar el flujo del MVP, probarlo y desplegarlo por HTTPS. H2 el 23 (el 24 no se trabaja). | 20 actividades, 92 SP |
+| S3, 25–30 dic. | Trabajo efectivo desde el 28. Documentación, evidencias y defensa. H3 el 30 (el 31 no se trabaja). | 2 entregables, 8 SP |
 
-Los 27 elementos obligatorios suman 123 SP. Los 4 opcionales suman 20 SP. Los 6 futuros carecen de estimación inicial. Los SP expresan tamaño relativo. Confirmar disponibilidad del 24 y 31, capacidad de S2 y fecha oficial de sustentación. La congelación de commits se calcula con la hora oficial de RIWI.
+Los 27 elementos obligatorios suman 123 SP. Los 4 opcionales suman 20 SP. Los 6 futuros carecen de estimación inicial. Los SP expresan tamaño relativo. No se trabaja el 24 ni el 31 de diciembre. La sustentación quedó confirmada para el 4 de enero de 2027; la hora exacta y la capacidad de S2 siguen por confirmar. La congelación de commits se calcula con la hora oficial de RIWI.
 
 M1 representa PM/PO y QA funcional, M2 Scrum Master/DevOps y backend, M3 backend/arquitectura y seguridad, M4 frontend/UX, M5 full stack e integración, M6 datos/BD y QA. Son perfiles propuestos. Jira mantiene responsables, estados y sprints. El maestro sugería GitHub Projects antes de que el roadmap documentara Jira y Confluence para seguimiento.
 

@@ -19,8 +19,8 @@ Fuente principal: *Enunciado Proyecto Integrador Ruta Avanzada 2026 C5 BQA*, 20 
 | R06 | Frontend funcional, responsive, formularios y estados | SPA React, navegación por permisos, loading/empty/error | Frontend | 9–10 |
 | R07 | Persistencia, relaciones y CRUD; 3FN cuando aplique | PostgreSQL, modelo ER, migraciones, restricciones y consultas | Backend | 10 |
 | R08 | MVP priorizado, flujo de extremo a extremo | Historias Must y escenario de demostración; evidencia de aceptación | PO + equipo | 10 |
-| R09 | IA/automatización responsable en desarrollo | Registro de uso, revisión humana y capacidad de explicación; asistente de producto acotado si procede | Equipo | 6, 11 |
-| R10 | Scrum, Product/Sprint Backlog y criterios de aceptación | Tablero GitHub Projects, sprints, actas y DoD | PO / SM | 11–12 |
+| R09 | IA/automatización responsable en desarrollo | Registro de uso, revisión humana y capacidad de explicación; **asistente de producto obligatorio (EDU-35 / HU-020 Must)** | Equipo | 6, 11 |
+| R10 | Scrum, Product/Sprint Backlog y criterios de aceptación | Tablero **Jira**, sprints, actas y DoD | PO / SM | 11–12 |
 | R11 | Git, commits propios, ramas, PR y flujo definido | GitHub Flow documentado, revisiones y trazabilidad por HU | Equipo | 12 |
 | R12 | Casos de prueba, evidencias y defectos | Matriz de pruebas, CI, registro de bugs y evidencias de corrección | QA compartido | 12 |
 | R13 | Repositorio y README | Código, instrucciones, variables, arquitectura, estrategia de ramas | Equipo | 13 |
@@ -34,6 +34,6 @@ Fuente principal: *Enunciado Proyecto Integrador Ruta Avanzada 2026 C5 BQA*, 20 
 | R21 | No limitarse a CRUD; herramienta de seguimiento | Cierre y reapertura de periodos, cálculo de notas, boletines, cumplimiento y permisos | PO + equipo | 18 |
 | R22 | Profesionalismo y originalidad | Acuerdos, decisiones justificadas, comunicación y evidencia propia | Equipo | 7, 17–19 |
 
-**Ambigüedad del enunciado:** p. 6 incluye IA dentro de la solución; p. 11 señala que las funcionalidades de IA en producto son valor agregado, no obligatorio, y que el uso de IA o automatización durante el desarrollo sí es obligatorio. Consultar al Team Leader en semana 1. Si exige IA integrada, HU-020 pasa a Must, reduciendo otras historias no esenciales. No se debe presentar un buscador convencional como IA.
+**Contradicción resuelta (cuestionario del 14/12/2026):** la IA dentro del producto es **obligatoria**. Por decisión del equipo, **HU-020 / EDU-35 pasa a Must**, sin presentar un buscador convencional como IA. El asistente del producto se apoya en el manual y en indicadores agregados autorizados, sin SQL libre ni escrituras. El proveedor de LLM es **OpenRouter**. El uso de IA durante el desarrollo también es obligatorio y se registra con revisión humana; ver [Estándares y acuerdos de trabajo](/docs/arranque/estandares/).
 
 **Restricciones adicionales:** la p. 16 contiene una inconsistencia textual en el margen de espera ("cinco (2) minutos"); se debe confirmar con RIWI y llegar antes del turno. El cronograma exacto, fechas de sustentación y rúbrica detallada no aparecen en el material facilitado.

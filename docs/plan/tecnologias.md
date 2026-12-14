@@ -18,6 +18,6 @@ Estos acuerdos se desprenden del Documento Maestro y la planificación previa; r
 | Calidad | Ruff, ESLint, Prettier |
 | Entornos y entrega | Docker Compose, GitHub, GitHub Actions, cloud PaaS por definir |
 | Gestión y documentación | Jira, Confluence, Markdown en repositorio |
-| IA opcional dentro del producto | API LLM con consultas autorizadas, proveedor por definir |
+| IA del producto (obligatoria, EDU-35) | API LLM con consultas autorizadas; proveedor aprobado: OpenRouter |
 
-No confundir el RAG de apoyo interno al equipo (objetivo de este archivo) con el asistente IA del producto EDU-35 (opcional y condicionado). Tampoco confundir PostgreSQL OLTP del MVP con OLAP o un data warehouse futuro. Los contratos API, convenciones, modelo ER y reglas RBAC aprobados en S1 deben guiar el código posterior. Usar datos sintéticos para desarrollo, pruebas y demostraciones; no introducir información real de estudiantes, credenciales ni secretos en el RAG o en prompts.
+No confundir el RAG de apoyo interno al equipo (objetivo de este archivo) con el asistente IA del producto EDU-35, que es **obligatorio (Must)** desde el 14/12/2026 y usa **OpenRouter**. Tampoco confundir PostgreSQL OLTP del MVP con OLAP o un data warehouse futuro. Los contratos API, convenciones, modelo ER y reglas RBAC aprobados en S1 deben guiar el código posterior. Usar datos sintéticos para desarrollo, pruebas y demostraciones; no introducir información real de estudiantes, credenciales ni secretos en el RAG o en prompts.

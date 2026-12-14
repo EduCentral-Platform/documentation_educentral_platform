@@ -2,6 +2,26 @@
   "manual": [
     {
       "type": "category",
+      "label": "Arranque (Día 0)",
+      "link": {
+        "type": "generated-index",
+        "title": "Arranque del proyecto",
+        "slug": "/arranque",
+        "description": "HT-000 (EDU-8): estándares, reglas, diccionario de datos, matriz de herramientas y ADR aprobados antes de desarrollar funcionalidades."
+      },
+      "items": [
+        "arranque/introduccion",
+        "arranque/estandares",
+        "arranque/diccionario-datos",
+        "arranque/matriz-herramientas",
+        "arranque/adr-001-arquitectura",
+        "arranque/adr-002-base-datos",
+        "arranque/checklist-dod-pr",
+        "arranque/glosario-arranque"
+      ]
+    },
+    {
+      "type": "category",
       "label": "Producto",
       "link": {
         "type": "generated-index",

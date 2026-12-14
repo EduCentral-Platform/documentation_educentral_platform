@@ -34,6 +34,7 @@ module.exports = {
       logo: { alt: '', src: 'img/educentral.jpg' },
       items: [
         { type: 'docSidebar', sidebarId: 'oficial', label: 'Documentación oficial', position: 'left' },
+        { to: '/docs/arranque/', label: 'Arranque', position: 'left' },
         { to: '/docs/producto/', label: 'Producto', position: 'left' },
         { to: '/docs/ingenieria/', label: 'Ingeniería', position: 'left' },
         { to: '/docs/plan/', label: 'Plan de trabajo', position: 'left' },

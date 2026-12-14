@@ -38,7 +38,7 @@ npm run lint
 npm run build
 ```
 
-Variables propuestas: `DATABASE_URL`, `APP_ENV`, `SESSION_SECRET` (si la implementación lo utiliza), `SESSION_TTL_MINUTES`, `ALLOWED_ORIGINS` (si aplica), `MAX_UPLOAD_BYTES`, `AI_API_KEY` y `AI_MODEL` opcionales. Validar valores obligatorios al iniciar. No hay código, comandos de aprovisionamiento ni secretos reales en este documento.
+Variables propuestas: `DATABASE_URL`, `APP_ENV`, `SESSION_SECRET` (si la implementación lo utiliza), `SESSION_TTL_MINUTES`, `ALLOWED_ORIGINS` (si aplica), `MAX_UPLOAD_BYTES`, y `AI_API_KEY`, `AI_MODEL` y `AI_PROVIDER` **obligatorios para el asistente** (OpenRouter). Validar valores obligatorios al iniciar. No hay código, comandos de aprovisionamiento ni secretos reales en este documento.
 
 ## 15.3 Despliegue cloud
 

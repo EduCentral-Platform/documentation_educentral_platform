@@ -38,7 +38,7 @@ Cada fila de HU contiene una historia de usuario con rol, necesidad y beneficio,
 | 21 HT-004 | Validación | Como equipo, desplegar y probar el flujo completo para demostrar estabilidad. | URL cloud HTTPS; CI y matriz de pruebas Must; dos instituciones y cuentas demo; bugs críticos resueltos; recuperación ensayada. | M | 5 | HT-002, historias M | S2/S3 |
 | 22 HU-018 | Migración | Como administrador, importar CSV para agilizar el alta inicial. | Plantilla; vista previa; errores por fila; duplicados/conflictos detectados; importación atómica. | S | 5 | HU-006 | S2 si capacidad |
 | 23 HU-019 | Agenda | Como administrador, consultar horarios y calendario para organizar fechas. | Horario semanal simple y fechas de periodo visibles; detectar conflicto de docente/grupo; sin optimizador. | S | 5 | HU-005, HU-008 | S2 si capacidad |
-| 24 HU-020 | IA | Como usuario autorizado, consultar ayuda o métricas agregadas para resolver dudas rápidamente. | Responde desde documentación o métricas permitidas; cita referencia; reconoce falta de datos; sin PII ni ejecución de acciones; fallback manual. | S* | 5 | HU-015, HT-003 | S2 si capacidad |
+| 24 HU-020 | IA | Como usuario autorizado, consultar ayuda o métricas agregadas para resolver dudas rápidamente. | Responde desde documentación o métricas permitidas; cita referencia; reconoce falta de datos; sin PII ni ejecución de acciones; fallback manual. | M | 5 | HU-015, HT-003 | S2 |
 | 25 HU-021 | Boletines | Como administrador, generar boletines de un grupo para reducir tiempo. | Solo periodo cerrado; selección de grupo; ZIP protegido o lote limitado; fallos parciales reportados. | S | 5 | HU-017 | Posterior si no cabe |
 | 26 EN-001 | Entregables | Como equipo, entregar documentación y evidencia para sustentar decisiones. | README, ADR, ER, mockups, actas, casos, evidencias, PDF ES/EN separados; documentación de IA. | M | 5 | HT-001, HT-004 | S1–S3 |
 | 27 EN-002 | Sustentación | Como equipo, defender valor y técnica ante el jurado. | Pitch comercial EN ≤10 min y técnico ES ≤20 min incluyendo Q&A; participación y ensayo; congelación y demo verificadas. | M | 3 | EN-001, HT-004 | S3 |
@@ -49,7 +49,7 @@ Cada fila de HU contiene una historia de usuario con rol, necesidad y beneficio,
 | 32 HU-026 | Integraciones | Como administrador, interoperar con herramientas existentes. | API o formato autorizado, mapeo y reintentos, sin duplicados, auditoría. | W | — | Validar proveedor | Comercial |
 | 33 HU-027 | SaaS | Como operador, gestionar suscripciones e instituciones. | Provisionamiento, límites por plan, facturación y soporte; aislamiento comprobado. | W | — | Validación comercial | Comercial |
 
-*HU-020 se vuelve Must si RIWI lo confirma; no sacrificar seguridad, pruebas o flujo principal. Las historias futuras no tienen estimación hasta refinement. Total inicial: 105 SP Must y 20 SP Should (recalcular en planning); no interpretar como compromiso de entrega ni velocidad probada. El orden de EN no significa esperar al final para documentar.*
+*HU-020 es **Must** por decisión del cuestionario del 14/12/2026 (la IA dentro del producto es obligatoria). Recalcular los totales de SP en planning; no interpretar como compromiso de entrega ni velocidad probada. Las historias futuras no tienen estimación hasta refinement. El orden de EN no significa esperar al final para documentar.*
 
 ## 8.2 Ejemplos de criterios Given–When–Then
 

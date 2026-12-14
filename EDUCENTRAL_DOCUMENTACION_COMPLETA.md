@@ -1,14 +1,23 @@
 # EduCentral · Documentación completa del proyecto
 
-> **Documento maestro consolidado.** Este archivo reúne, en un único lugar, toda la información del portal documental de EduCentral: producto, ingeniería, plan de trabajo, entrega y decisiones, glosario y documentación oficial.
+> **Documento maestro consolidado.** Este archivo reúne, en un único lugar, toda la información del portal documental de EduCentral: arranque, producto, ingeniería, plan de trabajo, entrega y decisiones, glosario y documentación oficial.
 >
 > **Identidad de la plataforma:** la plataforma se llama **EduCentral**. La abreviatura **«OS»** ya no se utiliza en ningún aspecto del proyecto ni en los nombres de documentos fuente. Todas las referencias se expresan como **EduCentral**.
 >
-> **Corte documental:** 13 de diciembre de 2026. Los enlaces internos conservan el formato del portal (`/docs/...`); para navegarlos, ábrelos desde el sitio publicado. Los datos de estudiantes, calificaciones y expedientes de los ejemplos son sintéticos.
+> **Corte documental:** 14 de diciembre de 2026. Los enlaces internos conservan el formato del portal (`/docs/...`); para navegarlos, ábrelos desde el sitio publicado. Los datos de estudiantes, calificaciones y expedientes de los ejemplos son sintéticos.
 
 
 ## Índice
 
+- **Arranque (Día 0)**
+  - [HT-000 · Arranque del proyecto](#ht-000-arranque-del-proyecto)
+  - [Estándares y acuerdos de trabajo](#estandares-y-acuerdos-de-trabajo)
+  - [Diccionario de datos y modelo OLTP](#diccionario-de-datos-y-modelo-oltp)
+  - [Matriz de herramientas, módulos y responsables](#matriz-de-herramientas-modulos-y-responsables)
+  - [ADR-001 · Arquitectura layered modular](#adr-001-arquitectura-layered-modular)
+  - [ADR-002 · Base de datos OLTP y analítica](#adr-002-base-de-datos-oltp-y-analitica)
+  - [Checklist DoD y plantilla de PR](#checklist-dod-y-plantilla-de-pr)
+  - [Glosario del arranque](#glosario-del-arranque)
 - **Producto**
   - [1. Resumen ejecutivo](#1-resumen-ejecutivo)
   - [2. Alineación con RIWI](#2-alineacion-con-riwi)
@@ -70,6 +79,1123 @@
 
 ---
 
+# Arranque (Día 0)
+
+
+## HT-000 · Arranque del proyecto
+
+*Cuestionario maestro de arranque · corte del 14/12/2026 · Sprint 1 · base: Documento Maestro v1.0, Glosario v1.0, Roadmap v1.0-rag y RIWI.*
+
+Esta sección reúne los entregables de **HT-000 (EDU-8)**: los estándares, acuerdos, diccionario de datos, matriz de herramientas y ADR que deben aprobarse **antes de desarrollar funcionalidades**. Es la puerta de entrada técnica del proyecto.
+
+### Ficha de la historia técnica
+
+| Campo | Valor |
+|---|---|
+| Clave | HT-000 (Jira EDU-8) |
+| Sprint | Sprint 1 |
+| Estimación provisional | 5 SP |
+| Perfil sugerido | Todos, con PO y SM coordinando. Sin asignación nominal. |
+| Dependencias | Ninguna |
+| Ventana | 2026-12-11 a 2026-12-17 (Sprint 1) |
+| Hito | H1 — 2026-12-17 |
+| Fuentes | Documento Maestro v1.0, Glosario v1.0, Roadmap v1.0-rag, RIWI y Cuestionario maestro de arranque (14 dic. 2026) |
+
+### Control de versión y aprobación
+
+| Campo | Valor |
+|---|---|
+| Versión | **1.0** |
+| Fecha de aprobación | **14/12/2026** |
+| Aprobado por | Equipo del proyecto (PO, SM y Developers) |
+| PR / evidencia | Pendiente de enlazar en EDU-8 |
+| Decisiones cerradas | UUID v4 · RLS habilitado · Sustentación desde el 4 de enero de 2027 |
+| Cambios futuros | ADR si afectan arquitectura, datos o seguridad; nota de cambio en el resto |
+
+### Objetivo y alcance
+
+Aprobar y dejar versionados los acuerdos que gobiernan el desarrollo:
+
+- Reglas de trabajo, **DoR/DoD**, flujo **Git**, **PR** y revisión.
+- **Nomenclatura** de ramas, commits, base de datos y API.
+- Calidad de código con **Ruff, ESLint y Prettier**.
+- **Herramientas y versiones** fijadas.
+- **Catálogo de módulos** con responsables.
+- Contratos **REST/JSON/OpenAPI**.
+- Formato de **errores**, **fechas ISO 8601** y **zona horaria**.
+- **Identificadores**, **nulos**, **estados**, **tipos y restricciones**.
+- **Diccionario de datos**.
+- **PostgreSQL OLTP en 3FN**, claves, aislamiento, ciclo de vida y **OLAP futuro**.
+- **Seguridad**, manejo de **secretos**, **pruebas** y **despliegue**.
+
+### Criterios de aceptación
+
+La HT se considera aceptada cuando existe evidencia de todos estos puntos:
+
+- [ ] Documento de estándares **versionado y aprobado**.
+- [ ] **Diccionario de datos** con campo, tipo, restricción y ejemplo.
+- [ ] **Matriz de herramientas y módulos** con responsables.
+- [ ] **ADR de arquitectura** (ADR-001) y **ADR de base de datos** (ADR-002).
+- [ ] Reglas **reproducibles** (lint, formato, ramas, commits y CI).
+- [ ] Aprobado **antes de desarrollar funcionalidades**.
+
+### Plan
+
+- **Sprint:** Sprint 1.
+- **Estimación provisional:** 5 SP.
+- **Perfil sugerido:** Todos; PO y SM coordinan. Sin asignación nominal.
+- **Dependencias:** ninguna.
+- **Cierre de decisiones bloqueantes:** antes del Sprint Planning 2 (18 dic. 2026).
+- **Orden recomendado:** primero lo que bloquea S2 (IA, fecha de corte, roles, stack y nube); después reglas académicas, arquitectura, datos y API; y antes de S2, Git, DoR/DoD, seguridad, pruebas y despliegue.
+
+### Definition of Done
+
+- Entregable **revisado**.
+- **PR o evidencia enlazados**.
+- **Criterios verificados**.
+- **Documentación actualizada** (incluido este portal Docusaurus).
+- Fuente: Documento Maestro v1.0 y RIWI.
+
+### Decisiones aprobadas en el cuestionario (14 dic. 2026)
+
+| Área | Decisión aprobada |
+|---|---|
+| Arquitectura | **Layered Architecture**, monolito modular (roadmap y ADR-001). Capas con límites tipo clean architecture. |
+| Frontend | **React, TypeScript, Vite, Tailwind CSS, TanStack Query, React Hook Form + Zod y Recharts**. |
+| Backend | **Python con `uv`** como gestor de paquetes, **FastAPI, Pydantic, SQLAlchemy y Alembic**. |
+| Datos | **PostgreSQL** como OLTP en **3FN** y **Snowflake** como almacén analítico futuro (HT-009; requiere ADR). JSON de la API en **`snake_case`**. |
+| Identificadores | **UUID v4** en claves primarias; el UUID no sustituye la autorización. |
+| Aislamiento | **RLS habilitado** en PostgreSQL como defensa en profundidad, además de `institution_id` y claves foráneas compuestas. |
+| Contratos | **OpenAPI/Swagger**; mocks con una herramienta compatible con OpenAPI. |
+| Diseño | **Figma** y **Google Stitch**. |
+| Nube | Servicios de **AWS** con cuenta trial, pendiente de validación (HT-008). |
+| Calendario | **No se trabaja el 24 ni el 31 de diciembre**. Sustentación a partir del **4 de enero de 2027**; último commit al menos **2 h antes** del inicio oficial. |
+| IA | El asistente dentro del producto es **obligatorio** (HU-020 / EDU-35 pasa a **Must**). Proveedor de LLM: **OpenRouter**. |
+
+### Entregables adicionales de este HT
+
+- **Checklist DoD** para la plantilla de PR (ver [Checklist DoD y plantilla de PR](/docs/arranque/checklist-dod-pr/)).
+- **Definiciones nuevas para el glosario**: `uv`, Swagger/OpenAPI, Snowflake, AWS, Google Stitch y OpenRouter (ver [Glosario del arranque](/docs/arranque/glosario-arranque/)).
+- **PDFs técnicos** (español e inglés) **también publicados en el portal Docusaurus**.
+
+### Decisiones aún abiertas o por confirmar
+
+Estas respuestas quedaron registradas como pendientes en el cuestionario y no deben darse por cerradas:
+
+| Tema | Estado |
+|---|---|
+| Proveedor cloud definitivo (AWS vs. alternativa) | Pendiente de validación en HT-008. |
+| Región, dominio y presupuesto/cuotas cloud | Por definir. |
+| PO, SM y PM nominales | Respuesta del cuestionario «YO + Subordinación»; se concreta en Planning 1 y Jira. |
+| Propiedad intelectual en caso de comercialización | RIWI. |
+| Retención legal de datos | Sin plazo verificado; no borrar automáticamente. |
+| Hora exacta de sustentación | **Fecha confirmada: 4 de enero de 2027**; hora exacta por confirmar con RIWI. |
+| Precios en el pitch | No se harán implícitos; habrá una sección de contacto para acordar con la institución. |
+
+### Navegación de la sección
+
+- [Estándares y acuerdos de trabajo](/docs/arranque/estandares/)
+- [Diccionario de datos y modelo OLTP](/docs/arranque/diccionario-datos/)
+- [Matriz de herramientas, módulos y responsables](/docs/arranque/matriz-herramientas/)
+- [ADR-001 · Arquitectura](/docs/arranque/adr-001-arquitectura/)
+- [ADR-002 · Base de datos](/docs/arranque/adr-002-base-datos/)
+- [Checklist DoD y plantilla de PR](/docs/arranque/checklist-dod-pr/)
+- [Glosario del arranque](/docs/arranque/glosario-arranque/)
+
+
+## Estándares y acuerdos de trabajo
+
+*HT-000 (EDU-8) · aprobado en el cuestionario de arranque del 14/12/2026 · Sprint 1.*
+
+Documento normativo del proyecto. Toda historia debe respetar estas reglas. Si una historia necesita una excepción, se registra la alternativa y se decide en Daily o Planning; los cambios que afectan arquitectura, datos o seguridad requieren **ADR**.
+
+### 1. Gobernanza y aprobación
+
+| Regla | Acuerdo |
+|---|---|
+| Voto | PO decide valor y alcance; Developers deciden técnica; SM facilita. |
+| Registro oficial | Este documento + ADR en el repositorio + comentario en EDU-8. |
+| Preguntas bloqueantes | Cerradas antes del Sprint Planning 2 (18 dic. 2026). |
+| Desacuerdos | Se registra la alternativa y se decide en Daily o Planning; el PO desempata en valor y el equipo en técnica. |
+| Cambios posteriores | ADR si afecta arquitectura, datos o seguridad; nota de cambio en el resto. |
+| Cambios de alcance | Solo el PO, con registro de impacto y revisión de requisitos RIWI. |
+
+### 2. Reglas de equipo y Scrum
+
+- **Horario:** 08:00–14:00, lunes a viernes, `America/Bogota`, sujeto a disponibilidad del equipo.
+- **No se trabaja** el 24 ni el 31 de diciembre.
+- **Ceremonias:** según el roadmap (Daily 08:00, 15 min).
+- **Flujo Jira:** Backlog → Ready → In Progress → Review → Testing → Done.
+- **WIP:** una tarea activa por persona.
+- **Etiquetas y campos:** `must`, `should`, `frontend`, `backend`, `qa`, `risk`, `needs-refinement`; SP, sprint y responsable.
+- **Actas:** plantilla en Confluence.
+- **Herramienta:** solo **Jira**; no se usa GitHub Projects.
+- **Continuidad:** cada módulo tiene dueño secundario y revisión cruzada.
+- **Glosario y contexto IA:** cada integrante aporta; el SM coordina.
+
+### 3. Definition of Ready (DoR)
+
+Una historia entra a un sprint cuando cumple:
+
+- [ ] Valor de negocio y actor identificados.
+- [ ] Alcance delimitado.
+- [ ] Criterios de aceptación **comprobables**.
+- [ ] Dependencias conocidas.
+- [ ] Datos de prueba (sintéticos) definidos.
+- [ ] Diseño y contrato de API acordados.
+- [ ] Estimada en SP.
+- [ ] Para historias críticas: criterios **Given–When–Then** (HU-009, HU-014, HU-017).
+
+### 4. Definition of Done (DoD)
+
+Una historia se cierra cuando:
+
+- [ ] Criterios de aceptación verificados.
+- [ ] Integración frontend + backend funcionando.
+- [ ] Permisos y errores probados.
+- [ ] PR revisado y aprobado.
+- [ ] CI en verde (lint, pruebas y build).
+- [ ] Documentación y migración al día.
+- [ ] Probado en ambiente compartido.
+- [ ] Evidencia enlazada: **PR + captura/log sanitizado + caso de prueba**.
+- [ ] Aceptada por el PO.
+
+### 5. Git, ramas, commits y PR
+
+| Tema | Regla |
+|---|---|
+| Repositorio | Organización **EduCentral-Platform**; repositorio del proyecto ya creado. |
+| Estructura | **Monorepo**. |
+| Flujo | **GitHub Flow** con `main` protegida y ramas cortas. |
+| Ramas | `feat/EDU-23-attendance`, `fix/BUG-001`, `docs/ADR-001`. |
+| Commits | **Conventional Commits** con clave EDU; en inglés. |
+| PR | Descripción en español. |
+| Aprobaciones | **1 aprobación de otra persona**. |
+| Merge | Preservando la autoría individual (sin squash que la borre). |
+| Revisión de migraciones/seguridad | Backend/arquitectura y datos. |
+| Autoría | Cada persona commitea lo suyo; revisión cruzada. |
+| Tags | `v0.1.0-demo`, con SHA registrado. |
+| Congelación | El día anterior al corte, con **auto-deploy desactivado**. |
+
+Plantilla de PR y checklist DoD: [Checklist DoD y plantilla de PR](/docs/arranque/checklist-dod-pr/).
+
+### 6. Nomenclatura
+
+| Ámbito | Convención |
+|---|---|
+| Ramas | `feat/EDU-<id>-<slug>`, `fix/BUG-<id>`, `docs/<slug>`. |
+| Commits | `tipo(EDU-<id>): descripción` en inglés (Conventional Commits). |
+| Tablas y columnas SQL | `snake_case`, tablas en **plural**, en inglés. |
+| JSON de la API | **`snake_case`**. |
+| Identificadores de dominio | `institution_id`, `student_id`, `enrollment_id`, etc. |
+| Archivos de código | `snake_case` en Python; componentes React en `PascalCase`. |
+| Estados | Texto en minúsculas con `CHECK` o enum (por ejemplo `present`, `absent`). |
+
+### 7. Calidad de código
+
+| Lenguaje | Herramienta | Regla |
+|---|---|---|
+| Python | **Ruff** | Lint y formato; CI falla ante errores. |
+| TypeScript/React | **ESLint + Prettier** | Lint y formato; CI falla ante errores. |
+| Estilo general | **`.editorconfig`** | Configuración compartida de editor. |
+| Longitud de línea | **100 caracteres**. |
+| Hooks | `pre-commit` opcional (lint y formato). |
+| CI | **GitHub Actions** ejecuta lint, pruebas y build. |
+
+Las reglas de lint son **estrictas desde el día 1**.
+
+### 8. Herramientas y versiones
+
+Las versiones exactas se **fijan en lockfiles** (`uv.lock`, `package-lock.json`) y se documentan en el README. No se usa una versión distinta a la fijada sin actualizar el lockfile y el README.
+
+| Capa | Herramientas aprobadas |
+|---|---|
+| Frontend | React, TypeScript, Vite, Tailwind CSS, TanStack Query, React Hook Form, Zod, Recharts. |
+| Backend | Python, `uv`, FastAPI, Pydantic, SQLAlchemy, Alembic. |
+| Datos | PostgreSQL (OLTP), Snowflake (analítico futuro). |
+| Contratos | OpenAPI/Swagger; mocks compatibles con OpenAPI. |
+| Archivos | ReportLab (PDF) y módulo `csv`. |
+| Pruebas | pytest, Vitest, Playwright. |
+| Calidad | Ruff, ESLint, Prettier. |
+| Entorno | Docker y Docker Compose. |
+| CI | GitHub Actions. |
+| Diseño | Figma y Google Stitch. |
+| Nube | AWS (cuenta trial, pendiente HT-008). |
+| IA | OpenRouter. |
+
+Matriz detallada con responsables: [Matriz de herramientas, módulos y responsables](/docs/arranque/matriz-herramientas/).
+
+### 9. Catálogo de módulos
+
+| Módulo | Responsabilidad |
+|---|---|
+| Identidad y autenticación | Login, sesión, contraseñas, CSRF. |
+| Institución y branding | Institución, sedes, jornadas, logo y color. |
+| Usuarios, roles y permisos | Membresías, RBAC y delegación. |
+| Estudiantes y matrículas | Estudiantes y vigencias. |
+| Estructura académica | Grados, grupos, materias y periodos. |
+| Asignaciones y sesiones | Docente–grupo–materia y sesiones de clase. |
+| Asistencia | Registro, confirmación y corrección auditada. |
+| Calificaciones | Componentes, pesos, notas y redondeo. |
+| Cierre y reapertura | Cierre por institución y periodo, revisiones. |
+| Dashboard e indicadores | Cumplimiento y pendientes por responsable. |
+| Informes CSV | Exportaciones autorizadas y auditadas. |
+| Boletines PDF | Emisión versionada e idempotente. |
+| Auditoría | Registro append-only de cambios sensibles. |
+| Asistente IA (Eddi) | Consultas sobre el manual y métricas agregadas autorizadas. |
+| Seguridad transversal | Autorización, aislamiento, secretos y logs. |
+| Despliegue y operación | CI/CD, ambientes, respaldo y runbook. |
+
+### 10. Arquitectura y capas
+
+- **Layered Architecture**, monolito modular (ADR-001).
+- Capas: **routers, servicios, dominio, repositorios y modelos**.
+- Las **reglas de cálculo y autorización** viven en servicios y dominio, **nunca** en routers ni en React.
+- La **SPA se sirve desde el mismo origen** que la API para simplificar cookies y HTTPS.
+- Tipos compartidos vía **contratos OpenAPI** (Swagger); generar tipos TS si el tiempo lo permite.
+- **No** hay microservicios, colas ni Kubernetes en el MVP.
+
+### 11. API y contratos
+
+| Regla | Acuerdo |
+|---|---|
+| Estilo y versión | **REST JSON** bajo `/api/v1`, documentado con **OpenAPI**. |
+| Formato JSON | **`snake_case`**. |
+| Formato de error | `{code, message, details, request_id}`. |
+| Códigos HTTP | 200/201/204, 401, 403, 404, 409, 422, 429, 500. |
+| Mensajes de error | Español, con **códigos estables**. |
+| Paginación | 50 por defecto, 100 máximo, orden estable. | 
+| Estrategia de paginación | **Offset**. |
+| Contratos | Backend propone, frontend revisa; **aprobados al cierre de S1**. |
+| Mocks | Sí, controlados y generados desde **OpenAPI/Swagger**. |
+| `institution_id` | **Nunca** se confía en el navegador: se deriva de la sesión. |
+| Rate limit | Login y asistente. |
+| Idempotencia | Lotes de asistencia y emisión de boletines. |
+| Healthcheck | `/health`, sin datos sensibles. |
+
+Ejemplo de error:
+
+```json
+{
+  "code": "ATTENDANCE_ALREADY_CONFIRMED",
+  "message": "La asistencia ya fue confirmada para esta sesión.",
+  "details": { "session_id": "018f..." },
+  "request_id": "req_01HZX..."
+}
+```
+
+### 12. Fechas, zona horaria, identificadores, nulos, estados y tipos
+
+| Tema | Regla |
+|---|---|
+| Fechas y horas | **ISO 8601**; almacenamiento en **UTC** (`TIMESTAMPTZ`); visualización en `America/Bogota`. |
+| Fechas de calendario | Tipo `date` (sin hora). |
+| Zona horaria institucional | `America/Bogota` por defecto; editable por institución. |
+| Identificadores | **UUID v4**. El UUID no sustituye la autorización. |
+| Identificador de estudiante | Identificador externo **único por institución**. |
+| Nulos | `NULL` = dato desconocido. Una nota faltante es `NULL`, **nunca cero implícito**. |
+| Asistencia sin registro | «Sin registro» **no** es «ausente». |
+| Tipos numéricos | **`NUMERIC`** para notas y pesos (por ejemplo `NUMERIC(4,2)` y `NUMERIC(5,2)`). |
+| Pesos | Deben sumar **100 %** por periodo y asignación. |
+| Redondeo | Solo al final, con `NUMERIC`. |
+| Estados | Texto con `CHECK` o enum de PostgreSQL. |
+| Eliminación | **Desactivación lógica** con historial; no borrar notas ni asistencia confirmadas. |
+| Auditoría | Tabla **append-only**, sin secretos. |
+
+### 13. Seguridad y secretos
+
+- **Autenticación:** Argon2id + **sesión opaca en servidor**.
+- **Cookies:** `HttpOnly`, `Secure`, `SameSite`; **sin tokens en `localStorage`**.
+- **CSRF:** token en **todas** las escrituras.
+- **Sesión:** se revoca al desactivar la cuenta o cambiar privilegios.
+- **Contraseñas:** mínimos razonables y rate limit de login.
+- **Secretos:** nunca en Git; `.env.example` sin valores; secretos en la nube y CI.
+- **Administración de credenciales y rotación:** SM/DevOps.
+- **Subida de logo:** PNG/JPEG validado, máximo 2 MB, recodificado; **sin SVG**.
+- **CSV injection:** neutralizar fórmulas en exportaciones.
+- **CORS:** restrictivo; **mismo origen** en el MVP.
+- **Datos reales:** **prohibidos** en demo, pruebas y prompts de IA.
+- **Descarga de PDF:** autenticada y autorizada; **sin URL pública permanente**.
+- **Logs:** con `request_id`; sin contraseñas, tokens ni datos personales innecesarios.
+- **Revisión jurídica (Ley 1581 de 2012):** antes de cualquier piloto real; **no realizada** todavía.
+- **IDOR y cruces entre instituciones:** pruebas negativas A contra B, **100 % aprobadas**.
+- **RLS:** habilitado en PostgreSQL como defensa en profundidad; **no sustituye** la autorización de aplicación.
+
+### 14. Pruebas y calidad
+
+| Regla | Acuerdo |
+|---|---|
+| Estrategia | Unitarias, integración con PostgreSQL real, E2E, seguridad y rendimiento. |
+| Matriz de casos | **CP01–CP34** como base. |
+| Cobertura | Escenarios **Must** al 100 %; definir cobertura de código. |
+| QA | Compartido, con responsables por flujo. |
+| Defectos | Plantilla **BUG-ID** con severidad y PR de corrección. |
+| Rendimiento | p95 ≤ 1,5 s en consultas y ≤ 5 s en PDF individual, con 500 estudiantes y 10 usuarios. |
+| Concurrencia | Pruebas de cierre y edición de notas. |
+| Salida de release | Must aprobados, cero críticos/altos abiertos, aislamiento y cloud verificados. |
+| Smoke test | Login, permisos, registro, informe y boletín tras desplegar. |
+
+Severidad de defectos:
+
+- **Crítico:** fuga de datos, corrupción o flujo principal bloqueado.
+- **Alto:** historia Must inutilizable.
+- **Medio / Bajo:** degradación sin bloquear el flujo principal.
+
+### 15. Despliegue y operación
+
+- **Nube:** AWS con cuenta trial, pendiente de validación en **HT-008**. Alternativa admitida: PaaS de contenedores con PostgreSQL gestionado.
+- **Presupuesto y cuotas:** confirmar costos y suspensión por inactividad.
+- **Región y dominio:** por definir.
+- **Ambientes:** local, pruebas y demo, **separados**.
+- **Imagen:** Docker multi-stage con frontend compilado.
+- **Despliegue:** manual desde `main` revisada; **auto-deploy apagado** tras el corte.
+- **Respaldo:** copia del dataset sintético y prueba de restauración.
+- **Runbook:** despliegue, migraciones, restauración y escalamiento.
+- **Requisito RIWI:** URL pública en cloud, **sin túneles a local**.
+- **Sustentación:** el equipo opera la demo, con acceso de respaldo.
+
+### 16. IA y automatización
+
+- **Uso de IA en desarrollo:** herramientas declaradas; API keys y proveedores disponibles.
+- **Prohibido pegar:** secretos, credenciales o datos reales.
+- **Registro de uso:** fecha, integrante, herramienta, tarea, aporte, revisión humana y evidencia (PR).
+- **Revisión cruzada:** cada integrante debe poder explicar su código.
+- **Asistente en el producto (EDU-35):** **obligatorio**; solo manual e indicadores agregados autorizados, sin SQL libre ni escrituras.
+- **Proveedor LLM:** **OpenRouter**.
+- **Fallback sin IA:** FAQ o dashboard claramente identificado.
+- **Contexto del equipo (RAG):** corpus versionado; Jira como fuente de estado.
+- **Decisión humana:** cálculos, permisos, cierres y estados son **reglas deterministas**.
+
+### Referencias
+
+- [HT-000 · Resumen de arranque](/docs/arranque/introduccion/)
+- [Diccionario de datos y modelo OLTP](/docs/arranque/diccionario-datos/)
+- [ADR-001 · Arquitectura](/docs/arranque/adr-001-arquitectura/)
+- [ADR-002 · Base de datos](/docs/arranque/adr-002-base-datos/)
+- [Requisitos de RIWI](/docs/producto/riwi/)
+- [Sprint 1 · Planeación y diseño](/docs/plan/sprint-1/)
+
+
+## Diccionario de datos y modelo OLTP
+
+*HT-000 (EDU-8) · versión inicial del 14/12/2026 · Sprint 1 · sujeto a revisión cruzada y a ADR-002.*
+
+Este diccionario es el contrato de datos del MVP. Cada entidad se implementa con **Alembic**, se prueba desde una base vacía y se valida contra las reglas de negocio. Los datos de ejemplo son **sintéticos**.
+
+### Principios
+
+- **PostgreSQL OLTP en 3FN**.
+- **`snake_case`**, tablas en **plural** y en inglés.
+- **UUID v4** como clave primaria.
+- **ISO 8601 + UTC** en almacenamiento; `America/Bogota` en pantalla.
+- **`NUMERIC`** para notas y pesos; **`NULL`** significa desconocido.
+- **Desactivación lógica** con historial; no se borran notas ni asistencia confirmadas.
+- **Auditoría append-only** para cambios sensibles.
+- **Aislamiento multiinstitucional** por `institution_id` y claves foráneas compuestas.
+
+> Todas las tablas institucionales incluyen `institution_id UUID NOT NULL`, `created_at TIMESTAMPTZ NOT NULL DEFAULT now()` y `updated_at TIMESTAMPTZ NOT NULL DEFAULT now()`. Se omiten de las tablas siguientes para no repetir, salvo donde aportan una regla.
+
+### Entidades núcleo
+
+#### `institutions`
+
+| Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
+|---|---|---|---|---|
+| `id` | UUID | PK | `018f3c...` | — |
+| `name` | VARCHAR(160) | NOT NULL | `Colegio San Rafael` | Pública |
+| `legal_name` | VARCHAR(200) | NULL | `Colegio San Rafael S.A.S.` | Pública |
+| `nit` | VARCHAR(20) | NULL, UNIQUE por país si aplica | `900123456-7` | Negocio |
+| `timezone` | VARCHAR(64) | NOT NULL, DEFAULT `America/Bogota` | `America/Bogota` | Pública |
+| `primary_color` | VARCHAR(7) | NULL, CHECK `#RRGGBB` | `#1F2937` | Pública |
+| `logo_ref` | TEXT | NULL (referencia a objeto privado) | `logos/inst_01.png` | Pública |
+| `grade_scale_id` | UUID | FK `grade_scales(id)`, NULL | `018f...` | Pública |
+| `status` | VARCHAR(20) | NOT NULL, CHECK (`active`,`inactive`) | `active` | Pública |
+
+#### `campuses` (sedes)
+
+| Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
+|---|---|---|---|---|
+| `id` | UUID | PK | `018f...` | — |
+| `institution_id` | UUID | FK `institutions(id)` | `018f...` | — |
+| `name` | VARCHAR(120) | NOT NULL | `Sede Norte` | Pública |
+| `address` | VARCHAR(200) | NULL | `Calle 10 # 5-20` | Negocio |
+| `status` | VARCHAR(20) | NOT NULL, CHECK (`active`,`inactive`) | `active` | Pública |
+
+**UNIQUE:** (`institution_id`, `name`).
+
+#### `shifts` (jornadas)
+
+| Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
+|---|---|---|---|---|
+| `id` | UUID | PK | `018f...` | — |
+| `campus_id` | UUID | FK `campuses(id)` | `018f...` | — |
+| `name` | VARCHAR(60) | NOT NULL | `Mañana` | Pública |
+| `start_time` | TIME | NOT NULL | `06:30` | Pública |
+| `end_time` | TIME | NOT NULL, CHECK `end_time > start_time` | `12:30` | Pública |
+| `status` | VARCHAR(20) | NOT NULL, CHECK (`active`,`inactive`) | `active` | Pública |
+
+**UNIQUE:** (`institution_id`, `campus_id`, `name`).
+
+#### `academic_years` y `academic_periods`
+
+| Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
+|---|---|---|---|---|
+| `academic_years.id` | UUID | PK | `018f...` | — |
+| `academic_years.year` | SMALLINT | NOT NULL, UNIQUE por institución | `2027` | Pública |
+| `academic_periods.id` | UUID | PK | `018f...` | — |
+| `academic_periods.academic_year_id` | UUID | FK `academic_years(id)` | `018f...` | — |
+| `academic_periods.name` | VARCHAR(60) | NOT NULL | `Periodo 1` | Pública |
+| `academic_periods.start_date` | DATE | NOT NULL | `2027-01-20` | Pública |
+| `academic_periods.end_date` | DATE | NOT NULL, CHECK `end_date >= start_date` | `2027-04-15` | Pública |
+| `academic_periods.weight_percent` | NUMERIC(5,2) | NOT NULL, CHECK 0–100 | `25.00` | Pública |
+| `academic_periods.status` | VARCHAR(20) | NOT NULL, CHECK (`planned`,`open`,`closed`) | `open` | Pública |
+
+**UNIQUE:** (`institution_id`, `academic_year_id`, `name`). La suma de pesos de los periodos de un año debe ser **100 %**.
+
+#### `grade_levels`, `groups` y `subjects`
+
+| Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
+|---|---|---|---|---|
+| `grade_levels.name` | VARCHAR(60) | NOT NULL | `Sexto` | Pública |
+| `grade_levels.order_index` | SMALLINT | NOT NULL | `6` | Pública |
+| `groups.name` | VARCHAR(40) | NOT NULL | `6-A` | Pública |
+| `groups.grade_level_id` | UUID | FK `grade_levels(id)` | `018f...` | — |
+| `groups.campus_id` | UUID | FK `campuses(id)` | `018f...` | — |
+| `groups.shift_id` | UUID | FK `shifts(id)` | `018f...` | — |
+| `groups.academic_year_id` | UUID | FK `academic_years(id)` | `018f...` | — |
+| `subjects.name` | VARCHAR(120) | NOT NULL | `Matemáticas` | Pública |
+| `subjects.code` | VARCHAR(40) | NOT NULL | `MAT-01` | Pública |
+
+**UNIQUE:** (`institution_id`, `grade_levels.name`), (`institution_id`, `academic_year_id`, `campus_id`, `shift_id`, `groups.name`), (`institution_id`, `subjects.code`).
+
+#### `users`, `roles`, `permissions` y `memberships`
+
+| Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
+|---|---|---|---|---|
+| `users.id` | UUID | PK | `018f...` | — |
+| `users.email` | CITEXT | NOT NULL, UNIQUE | `docente@demo.edu` | PII |
+| `users.password_hash` | TEXT | NOT NULL (Argon2id) | `$argon2id$...` | **Secreto** |
+| `users.full_name` | VARCHAR(160) | NOT NULL | `Ana Pérez` | PII |
+| `users.status` | VARCHAR(20) | NOT NULL, CHECK (`active`,`inactive`,`locked`) | `active` | PII |
+| `roles.id` | UUID | PK | `018f...` | — |
+| `roles.institution_id` | UUID | NULL = rol global | `018f...` | — |
+| `roles.name` | VARCHAR(80) | NOT NULL | `docente` | Pública |
+| `roles.scope` | VARCHAR(20) | NOT NULL, CHECK (`global`,`institution`) | `institution` | Pública |
+| `roles.is_system` | BOOLEAN | NOT NULL, DEFAULT false | `true` | Pública |
+| `permissions.code` | VARCHAR(80) | NOT NULL, UNIQUE | `attendance.confirm` | Pública |
+| `memberships.id` | UUID | PK | `018f...` | — |
+| `memberships.user_id` | UUID | FK `users(id)` | `018f...` | PII |
+| `memberships.institution_id` | UUID | FK `institutions(id)` | `018f...` | — |
+| `memberships.status` | VARCHAR(20) | NOT NULL, CHECK (`active`,`inactive`) | `active` | PII |
+
+**UNIQUE:** (`memberships.user_id`, `memberships.institution_id`). Un usuario puede pertenecer a **varias instituciones** vía membresías. `role_permissions` y `membership_roles` usan claves compuestas.
+
+#### `students` y `enrollments`
+
+| Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
+|---|---|---|---|---|
+| `students.id` | UUID | PK | `018f...` | — |
+| `students.external_id` | VARCHAR(60) | NOT NULL | `EST-2027-0001` | PII |
+| `students.first_name` | VARCHAR(80) | NOT NULL | `María` | PII |
+| `students.last_name` | VARCHAR(80) | NOT NULL | `Gómez` | PII |
+| `students.birth_date` | DATE | NULL | `2014-05-12` | PII |
+| `students.status` | VARCHAR(20) | NOT NULL, CHECK (`active`,`inactive`,`graduated`) | `active` | PII |
+| `enrollments.id` | UUID | PK | `018f...` | — |
+| `enrollments.student_id` | UUID | FK `students(id)` | `018f...` | PII |
+| `enrollments.group_id` | UUID | FK `groups(id)` | `018f...` | PII |
+| `enrollments.academic_year_id` | UUID | FK `academic_years(id)` | `018f...` | — |
+| `enrollments.start_date` | DATE | NOT NULL | `2027-01-20` | PII |
+| `enrollments.end_date` | DATE | NULL, CHECK `end_date >= start_date` | `NULL` | PII |
+| `enrollments.status` | VARCHAR(20) | NOT NULL, CHECK (`active`,`withdrawn`,`completed`) | `active` | PII |
+
+**UNIQUE:** (`institution_id`, `students.external_id`) y (`student_id`, `group_id`, `academic_year_id`). Los cambios de grupo a mitad de periodo se soportan por **vigencia**; los registros confirmados no cambian.
+
+#### `teaching_assignments` y `class_sessions`
+
+| Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
+|---|---|---|---|---|
+| `teaching_assignments.id` | UUID | PK | `018f...` | — |
+| `teaching_assignments.teacher_membership_id` | UUID | FK `memberships(id)` | `018f...` | PII |
+| `teaching_assignments.group_id` | UUID | FK `groups(id)` | `018f...` | — |
+| `teaching_assignments.subject_id` | UUID | FK `subjects(id)` | `018f...` | — |
+| `teaching_assignments.academic_year_id` | UUID | FK `academic_years(id)` | `018f...` | — |
+| `teaching_assignments.start_date` | DATE | NOT NULL | `2027-01-20` | — |
+| `teaching_assignments.end_date` | DATE | NULL | `NULL` | — |
+| `teaching_assignments.status` | VARCHAR(20) | NOT NULL, CHECK (`active`,`inactive`) | `active` | — |
+| `class_sessions.id` | UUID | PK | `018f...` | — |
+| `class_sessions.assignment_id` | UUID | FK `teaching_assignments(id)` | `018f...` | — |
+| `class_sessions.session_date` | DATE | NOT NULL | `2027-02-03` | — |
+| `class_sessions.block` | SMALLINT | NOT NULL, CHECK `block > 0` | `2` | — |
+| `class_sessions.status` | VARCHAR(20) | NOT NULL, CHECK (`scheduled`,`cancelled`,`completed`) | `scheduled` | — |
+| `class_sessions.deadline_at` | TIMESTAMPTZ | NULL | `2027-02-03T23:59:59-05:00` | — |
+| `class_sessions.cancelled_reason` | TEXT | NULL | `Suspensión por paro` | Negocio |
+
+**UNIQUE:** (`assignment_id`, `session_date`, `block`). Se admiten varias sesiones de la misma materia por día por **bloque**. Una sesión cancelada **se excluye** del cumplimiento.
+
+#### `attendance_records`
+
+| Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
+|---|---|---|---|---|
+| `id` | UUID | PK | `018f...` | — |
+| `session_id` | UUID | FK `class_sessions(id)` | `018f...` | — |
+| `enrollment_id` | UUID | FK `enrollments(id)` | `018f...` | PII |
+| `status` | VARCHAR(20) | NOT NULL, CHECK (`present`,`absent`,`late`,`justified`) | `present` | Académico |
+| `note` | TEXT | NULL | `Llegó 10 min tarde` | Académico |
+| `confirmed_at` | TIMESTAMPTZ | NULL | `2027-02-03T13:05:00Z` | Auditoría |
+| `confirmed_by` | UUID | FK `users(id)`, NULL | `018f...` | Auditoría |
+
+**UNIQUE:** (`session_id`, `enrollment_id`). «Sin registro» no es «ausente». Confirmar exige estado para **todos** los elegibles; reintentar el mismo lote no duplica filas.
+
+#### `grade_scales`, `grading_components` y `grade_records`
+
+| Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
+|---|---|---|---|---|
+| `grade_scales.id` | UUID | PK | `018f...` | — |
+| `grade_scales.type` | VARCHAR(20) | NOT NULL, CHECK (`numeric`,`letter`) | `numeric` | Pública |
+| `grade_scales.min_value` | NUMERIC(5,2) | NULL si `letter` | `1.00` | Pública |
+| `grade_scales.max_value` | NUMERIC(5,2) | NULL si `letter` | `5.00` | Pública |
+| `grade_scales.threshold` | NUMERIC(5,2) | NULL si `letter` | `3.00` | Pública |
+| `grade_scales.precision` | SMALLINT | NOT NULL, DEFAULT 1 | `1` | Pública |
+| `grading_components.id` | UUID | PK | `018f...` | — |
+| `grading_components.assignment_id` | UUID | FK `teaching_assignments(id)` | `018f...` | — |
+| `grading_components.name` | VARCHAR(80) | NOT NULL | `Examen final` | Pública |
+| `grading_components.weight` | NUMERIC(5,2) | NOT NULL, CHECK 0 < weight ≤ 100 | `40.00` | Pública |
+| `grading_components.position` | SMALLINT | NOT NULL | `3` | Pública |
+| `grade_records.id` | UUID | PK | `018f...` | — |
+| `grade_records.component_id` | UUID | FK `grading_components(id)` | `018f...` | — |
+| `grade_records.enrollment_id` | UUID | FK `enrollments(id)` | `018f...` | PII |
+| `grade_records.value` | NUMERIC(4,2) | NULL | `4.20` | Académico |
+| `grade_records.label` | VARCHAR(8) | NULL | `B` | Académico |
+| `grade_records.updated_by` | UUID | FK `users(id)` | `018f...` | Auditoría |
+
+**UNIQUE:** (`grading_components.assignment_id`, `grading_components.name`) y (`grade_records.component_id`, `grade_records.enrollment_id`). Los pesos de los componentes de una asignación deben sumar **100 %**. Una nota faltante queda `NULL`; nunca se asume cero. La escala puede ser numérica (por ejemplo 1,0–5,0 o 1–100) o cualitativa (A–F) según la institución.
+
+#### `period_closures`, `report_card_revisions` y `report_cards`
+
+| Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
+|---|---|---|---|---|
+| `period_closures.id` | UUID | PK | `018f...` | — |
+| `period_closures.academic_period_id` | UUID | FK `academic_periods(id)` | `018f...` | — |
+| `period_closures.status` | VARCHAR(20) | NOT NULL, CHECK (`open`,`closed`,`reopened`) | `closed` | Auditoría |
+| `period_closures.version` | INTEGER | NOT NULL, CHECK `version > 0` | `1` | Auditoría |
+| `period_closures.closed_by` | UUID | FK `users(id)`, NULL | `018f...` | Auditoría |
+| `period_closures.closed_at` | TIMESTAMPTZ | NULL | `2027-04-16T15:00:00Z` | Auditoría |
+| `period_closures.reason` | TEXT | NULL | `Reapertura por corrección` | Auditoría |
+| `report_card_revisions.id` | UUID | PK | `018f...` | — |
+| `report_card_revisions.version` | INTEGER | NOT NULL | `1` | Auditoría |
+| `report_card_revisions.status` | VARCHAR(20) | NOT NULL, CHECK (`draft`,`published`,`void`) | `published` | Auditoría |
+| `report_cards.id` | UUID | PK | `018f...` | — |
+| `report_cards.revision_id` | UUID | FK `report_card_revisions(id)` | `018f...` | — |
+| `report_cards.enrollment_id` | UUID | FK `enrollments(id)` | `018f...` | PII |
+| `report_cards.file_ref` | TEXT | NOT NULL (objeto privado) | `reports/2027/...pdf` | PII |
+| `report_cards.checksum` | CHAR(64) | NOT NULL | `9f2c...` | Auditoría |
+| `report_cards.generated_at` | TIMESTAMPTZ | NOT NULL | `2027-04-16T15:10:00Z` | Auditoría |
+
+**UNIQUE:** (`institution_id`, `academic_period_id`, `version`) en cierres y revisiones; (`revision_id`, `enrollment_id`) en boletines. El cierre es **por institución y periodo**. La reapertura exige motivo y auditoría. Reemitir un boletín para la misma combinación debe ser **idempotente** y conservar la revisión anterior.
+
+#### `audit_log`
+
+| Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
+|---|---|---|---|---|
+| `id` | UUID | PK | `018f...` | — |
+| `institution_id` | UUID | NULL (acciones globales) | `018f...` | Auditoría |
+| `actor_user_id` | UUID | FK `users(id)`, NULL | `018f...` | Auditoría |
+| `action` | VARCHAR(80) | NOT NULL | `attendance.confirm` | Auditoría |
+| `entity` | VARCHAR(80) | NOT NULL | `attendance_records` | Auditoría |
+| `entity_id` | UUID | NULL | `018f...` | Auditoría |
+| `result` | VARCHAR(20) | NOT NULL, CHECK (`success`,`denied`,`error`) | `success` | Auditoría |
+| `request_id` | VARCHAR(64) | NOT NULL | `req_01HZX...` | Auditoría |
+| `metadata` | JSONB | NULL, **sin secretos** | `{"count":32}` | Auditoría |
+| `created_at` | TIMESTAMPTZ | NOT NULL, DEFAULT now() | `2027-02-03T13:05:00Z` | Auditoría |
+
+La tabla es **append-only** a nivel de aplicación: no se actualiza ni se elimina.
+
+### Claves y restricciones UNIQUE
+
+| Regla | Tabla | Restricción |
+|---|---|---|
+| Una asistencia por sesión y matrícula | `attendance_records` | UNIQUE (`session_id`, `enrollment_id`) |
+| Un componente por asignación y nombre | `grading_components` | UNIQUE (`assignment_id`, `name`) |
+| Una nota por componente y matrícula | `grade_records` | UNIQUE (`component_id`, `enrollment_id`) |
+| Una revisión por periodo y versión | `report_card_revisions` | UNIQUE (`institution_id`, `academic_period_id`, `version`) |
+| Un boletín por revisión y matrícula | `report_cards` | UNIQUE (`revision_id`, `enrollment_id`) |
+| Una sesión por asignación, fecha y bloque | `class_sessions` | UNIQUE (`assignment_id`, `session_date`, `block`) |
+| Matrícula única por estudiante, grupo y año | `enrollments` | UNIQUE (`student_id`, `group_id`, `academic_year_id`) |
+
+### Aislamiento multiinstitucional
+
+- Toda tabla institucional lleva `institution_id NOT NULL`.
+- Las claves foráneas son **compuestas** con `institution_id`, de modo que un registro no pueda apuntar a un padre de otra institución.
+- El `institution_id` de cada operación se **deriva de la sesión**, nunca del navegador.
+- Se ejecutan **pruebas negativas A contra B** para cada endpoint, descarga y PDF.
+- **RLS (Row Level Security):** **habilitado** como defensa en profundidad; **no sustituye** la autorización de aplicación.
+
+### Estados
+
+| Entidad | Estados |
+|---|---|
+| Institución / sede / jornada | `active`, `inactive` |
+| Usuario | `active`, `inactive`, `locked` |
+| Membresía | `active`, `inactive` |
+| Estudiante | `active`, `inactive`, `graduated` |
+| Matrícula | `active`, `withdrawn`, `completed` |
+| Asignación docente | `active`, `inactive` |
+| Sesión de clase | `scheduled`, `cancelled`, `completed` |
+| Asistencia | `present`, `absent`, `late`, `justified` |
+| Periodo | `planned`, `open`, `closed` |
+| Cierre | `open`, `closed`, `reopened` |
+| Revisión de boletín | `draft`, `published`, `void` |
+
+Se implementan como texto con `CHECK` o enum de PostgreSQL. El texto con `CHECK` facilita migraciones y evita bloquear valores futuros.
+
+### Ciclo de vida del dato
+
+1. **Captura:** formularios y cargas controladas; datos sintéticos en demo.
+2. **Validación:** reglas de dominio, tipos, restricciones y permisos.
+3. **Operación:** consulta, corrección auditada y cierre.
+4. **Consumo:** dashboard, informes CSV y boletines PDF.
+5. **Archivo:** revisiones de boletines y registros históricos.
+6. **Eliminación autorizada:** desactivación lógica; nunca borrado físico de notas o asistencia confirmadas.
+
+### OLAP y ETL futuro
+
+- **Snowflake** se documenta como almacén analítico futuro (**HT-009 / EDU-41**); **no** forma parte del MVP.
+- El ETL se diseña después de estabilizar el OLTP.
+- La analítica del MVP usa **agregaciones SQL** sobre PostgreSQL.
+- Cualquier adopción de Snowflake requiere **ADR** y validación de costos.
+
+### Migraciones, seed y almacenamiento
+
+- **Alembic**, una migración por release, probada desde una **base vacía**.
+- **Seed sintético e idempotente**, con comando explícito.
+- Los PDF de boletines se guardan en **objeto privado** o en base con tamaño limitado; **nunca** en disco efímero.
+- **Concurrencia:** transacciones y control de versión en notas, asistencia y cierre.
+- **Índices:** se diseñan según las consultas reales del dashboard y los listados.
+- **Retención:** no hay plazo legal verificado; **no** se borra automáticamente.
+
+### Referencias
+
+- [Estándares y acuerdos de trabajo](/docs/arranque/estandares/)
+- [ADR-002 · Base de datos](/docs/arranque/adr-002-base-datos/)
+- [Modelo de datos y ciclo de vida](/docs/ingenieria/datos/)
+- [Seguridad y privacidad](/docs/ingenieria/seguridad/)
+
+
+## Matriz de herramientas, módulos y responsables
+
+*HT-000 (EDU-8) · entregable del 14/12/2026 · Sprint 1.*
+
+### 1. Matriz de herramientas y versiones
+
+Las versiones exactas se fijan en **`uv.lock`** (Python) y **`package-lock.json`** (Node) y se documentan en el README. Esta matriz registra la herramienta, su uso y el responsable de mantenerla.
+
+| Capa | Herramienta | Uso | Versión | Responsable |
+|---|---|---|---|---|
+| Frontend | React | Interfaz SPA | Fijada en lockfile | Alfredo / Dilan |
+| Frontend | TypeScript | Tipado | Fijada en lockfile | Alfredo / Dilan |
+| Frontend | Vite | Build y dev server | Fijada en lockfile | Alfredo / Dilan |
+| Frontend | Tailwind CSS | Estilos | Fijada en lockfile | Alfredo / Dilan |
+| Frontend | TanStack Query | Estado de servidor | Fijada en lockfile | Alfredo / Dilan |
+| Frontend | React Hook Form | Formularios | Fijada en lockfile | Alfredo / Dilan |
+| Frontend | Zod | Validación de esquemas | Fijada en lockfile | Alfredo / Dilan |
+| Frontend | Recharts | Gráficas del dashboard | Fijada en lockfile | Alfredo / Dilan |
+| Backend | Python | Lenguaje | Fijada en `uv.lock` | Andrés / Esteban |
+| Backend | uv | Gestor de paquetes | Fijada en `uv.lock` | Andrés / Esteban |
+| Backend | FastAPI | API REST | Fijada en `uv.lock` | Andrés / Esteban |
+| Backend | Pydantic | Validación | Fijada en `uv.lock` | Andrés / Esteban |
+| Backend | SQLAlchemy | ORM y repositorios | Fijada en `uv.lock` | Andrés / Esteban |
+| Backend | Alembic | Migraciones | Fijada en `uv.lock` | Andrés / Esteban |
+| Datos | PostgreSQL | OLTP 3FN | Fijada en Docker | Camila / Daniel |
+| Datos | Snowflake | Analítico futuro (HT-009) | Pendiente ADR | Camila / Daniel |
+| Contratos | OpenAPI / Swagger | Contrato REST | Fijada en `uv.lock` | Andrés / Esteban |
+| Contratos | Mock compatible OpenAPI | Mocks de frontend | Fijada en lockfile | Alfredo / Dilan |
+| Archivos | ReportLab | PDF de boletines | Fijada en `uv.lock` | Andrés / Esteban |
+| Archivos | Módulo `csv` | Informes CSV | Biblioteca estándar | Andrés / Esteban |
+| Calidad | Ruff | Lint y formato Python | Fijada en `uv.lock` | Andrés / Esteban |
+| Calidad | ESLint | Lint TypeScript/React | Fijada en lockfile | Alfredo / Dilan |
+| Calidad | Prettier | Formato TS/React | Fijada en lockfile | Alfredo / Dilan |
+| Pruebas | pytest | Pruebas backend | Fijada en `uv.lock` | Equipo |
+| Pruebas | Vitest | Pruebas frontend | Fijada en lockfile | Equipo |
+| Pruebas | Playwright | E2E | Fijada en lockfile | Equipo |
+| Entorno | Docker + Docker Compose | Entorno local | Fijada en Compose | SM / DevOps |
+| CI | GitHub Actions | Integración continua | Configurable | SM / DevOps |
+| Diseño | Figma | Wireframes y prototipo | — | Alfredo / Dilan |
+| Diseño | Google Stitch | Exploración de UI | — | Alfredo / Dilan |
+| Nube | AWS (cuenta trial) | Despliegue (HT-008) | Por validar | SM / DevOps |
+| IA | OpenRouter | Proveedor del asistente | — | Equipo |
+| Documentación | Docusaurus | Portal documental | 3.10.2 | PO / SM |
+
+### 2. Catálogo de módulos y responsables
+
+Los responsables son por **perfil**, no una asignación nominal definitiva. El dueño primario y el secundario se confirman en Jira (Jira mantiene responsables y sprints).
+
+| Módulo | Frontend | Backend | Datos / QA | Prioridad |
+|---|---|---|---|---|
+| Identidad y autenticación | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Institución y branding | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Usuarios, roles y permisos | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Estudiantes y matrículas | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Estructura académica | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Asignaciones y sesiones | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Asistencia | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Calificaciones | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Cierre y reapertura | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Dashboard e indicadores | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Informes CSV | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Boletines PDF | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Auditoría | — | Andrés / Esteban | Camila / Daniel | Must |
+| Asistente IA (Eddi) | Alfredo / Dilan | Andrés / Esteban | Camila / Daniel | Must |
+| Seguridad transversal | — | Andrés / Esteban | Camila / Daniel | Must |
+| Despliegue y operación | — | Andrés / Esteban | SM / DevOps | Must |
+
+### 3. Roles del equipo
+
+| Perfil | Integrantes |
+|---|---|
+| Frontend | Alfredo y Dilan |
+| Backend | Andrés y Esteban |
+| Base de datos y estrategia comercial | Camila y Daniel *(confirmar nombre en Jira)* |
+| PO / SM / PM | Por confirmar en Planning 1 (respuesta del cuestionario: «YO + Subordinación») |
+
+**Reglas de continuidad:** cada módulo tiene un **dueño secundario** y **revisión cruzada**. Nadie aprueba su propio PR.
+
+### 4. Política de versiones
+
+- Toda dependencia se fija en **lockfile**; no se instala una versión distinta sin actualizar el lockfile y el README.
+- El CI valida lint, pruebas y build con las versiones fijadas.
+- Las actualizaciones de versión se registran en el PR y, si afectan arquitectura, datos o seguridad, requieren **ADR**.
+- Python se gestiona con **`uv`**; Node con el gestor que fije el repositorio (documentado en el README).
+
+### Referencias
+
+- [Estándares y acuerdos de trabajo](/docs/arranque/estandares/)
+- [ADR-001 · Arquitectura](/docs/arranque/adr-001-arquitectura/)
+- [ADR-002 · Base de datos](/docs/arranque/adr-002-base-datos/)
+- [Tecnologías propuestas](/docs/plan/tecnologias/)
+
+
+## ADR-001 · Arquitectura layered modular
+
+- **Estado:** Aprobado.
+- **Fecha:** 14 de diciembre de 2026.
+- **Decisores:** PO, SM y equipo técnico (HT-000 / EDU-8).
+- **Fuentes:** Cuestionario maestro de arranque (Q11.1–Q11.9), Documento Maestro v1.0 §9, Roadmap v1.0-rag.
+
+### Contexto
+
+El MVP debe entregarse en tres semanas, con un equipo de seis personas y un alcance funcional amplio (asistencia, notas, cierre, informes y boletines). RIWI exige una arquitectura **Clean, Hexagonal o Layered**. El equipo necesita una estructura comprensible, testeable y que permita separar reglas de negocio de la infraestructura sin añadir la complejidad operativa de microservicios.
+
+### Decisión
+
+Se adopta **Layered Architecture** en un **monolito modular**, con límites inspirados en clean architecture:
+
+- **Routers:** exponen HTTP, validan entrada y delegan.
+- **Servicios de aplicación:** orquestan casos de uso y transacciones.
+- **Dominio:** reglas de cálculo, autorización y estados.
+- **Repositorios:** acceso a datos mediante SQLAlchemy.
+- **Modelos:** entidades y esquemas de persistencia.
+
+Reglas adicionales:
+
+- Las reglas de cálculo y autorización viven en **servicios y dominio**, nunca en routers ni en React.
+- La **SPA se sirve desde el mismo origen** que la API, para simplificar cookies y HTTPS.
+- Los tipos se comparten mediante **contratos OpenAPI/Swagger**; si el tiempo lo permite, se generan tipos TypeScript.
+- **No** se usan microservicios, colas ni Kubernetes en el MVP.
+- El frontend es una SPA con React, TypeScript y Vite; el backend es Python con FastAPI, Pydantic, SQLAlchemy y Alembic.
+
+> Nota de consolidación: el cuestionario registró «clean architecture» en Q11.1 y la ficha de HT-000 exige «Layered Architecture, monolito modular». Esta ADR reconcilia ambas respuestas: **layered modular monolith con límites de clean architecture**.
+
+### Consecuencias
+
+**Positivas**
+
+- Estructura conocida y rápida de implementar.
+- Separación clara de responsabilidades y pruebas por capa.
+- Menor costo operativo que microservicios.
+- Facilita la revisión cruzada y la incorporación de nuevos integrantes.
+
+**Negativas / riesgos**
+
+- Un monolito mal modularizado puede acoplar módulos; se mitiga con límites explícitos y revisión de PR.
+- La generación de tipos compartidos depende del tiempo disponible; si no se hace, hay riesgo de desalineación entre contrato y frontend.
+
+### Alternativas consideradas
+
+| Alternativa | Motivo de descarte |
+|---|---|
+| Clean architecture estricta con múltiples capas adicionales | Mayor curva y tiempo para un MVP de tres semanas. |
+| Microservicios | Complejidad operativa y de despliegue innecesaria para el alcance. |
+| Monolito sin capas | Dificulta pruebas, autorización y mantenibilidad. |
+
+### Referencias
+
+- [Estándares y acuerdos de trabajo](/docs/arranque/estandares/)
+- [Matriz de herramientas, módulos y responsables](/docs/arranque/matriz-herramientas/)
+- [Arquitectura y tecnologías](/docs/ingenieria/arquitectura/)
+
+
+## ADR-002 · Base de datos OLTP y analítica
+
+- **Estado:** Aprobado. Actualizado el 14/12/2026: **UUID v4** y **RLS habilitado**.
+- **Fecha:** 14 de diciembre de 2026.
+- **Decisores:** PO, SM y equipo técnico (HT-000 / EDU-8), con revisión del responsable de datos.
+- **Fuentes:** Cuestionario maestro de arranque (Q12, Q13), Documento Maestro v1.0 §10, Glosario v1.0.
+
+### Contexto
+
+El producto gestiona registros académicos con relaciones fuertes: instituciones, sedes, jornadas, grupos, matrículas, asignaciones, sesiones, asistencia, notas, cierres y boletines. Se requiere integridad, aislamiento multiinstitucional y consultas agregadas para el dashboard. Además, el roadmap prevé un almacén analítico futuro para EDU-41.
+
+### Decisión
+
+- **OLTP:** **PostgreSQL** en **3FN**.
+- **Analítica:** **Snowflake** como almacén futuro (**HT-009 / EDU-41**), fuera del MVP y sujeto a ADR específico y validación de costos.
+- **Contratos JSON:** **`snake_case`**.
+- **Identificadores:** **UUID v4** en claves primarias; no sustituye la autorización. Se elige v4 por simplicidad y soporte de bibliotecas; no es ordenable por tiempo, por lo que puede fragmentar índices a gran escala. Es aceptable para el MVP y revisable si el volumen crece.
+- **Fechas:** **ISO 8601**; almacenamiento en **UTC**; visualización en `America/Bogota`; fechas de calendario como `date`.
+- **Números:** `NUMERIC` para notas y pesos.
+- **Nulos:** `NULL` significa desconocido; una nota faltante nunca es cero.
+- **Estados:** texto con `CHECK` o enum de PostgreSQL.
+- **Eliminación:** lógica con historial; no se borran notas ni asistencia confirmadas.
+- **Auditoría:** tabla **append-only**.
+- **Aislamiento:** `institution_id` + **claves foráneas compuestas**; el `institution_id` se deriva de la sesión. **RLS habilitado** como defensa en profundidad: las políticas usan el `institution_id` de la sesión (`SET LOCAL app.institution_id`) y se prueban A/B; RLS no reemplaza la autorización de aplicación.
+- **Migraciones:** **Alembic**, una por release, probadas desde base vacía.
+- **Seed:** sintético e idempotente.
+- **PDF de boletines:** objeto privado o base con tamaño limitado; nunca disco efímero.
+
+### Consecuencias
+
+**Positivas**
+
+- Integridad referencial y reglas de negocio verificables en la base.
+- Aislamiento multiinstitucional verificable con pruebas negativas.
+- Camino claro hacia analítica sin comprometer el OLTP.
+- Diccionario y migraciones reproducibles.
+
+**Negativas / riesgos**
+
+- 3FN puede requerir consultas con `JOIN` para el dashboard; se mitiga con índices según consultas reales.
+- Snowflake añade costo y complejidad operativa; por eso queda fuera del MVP.
+
+### Alternativas consideradas
+
+| Alternativa | Motivo de descarte |
+|---|---|
+| MySQL / MariaDB | Menor afinidad con el stack y con las restricciones propuestas. |
+| MongoDB | Relaciones y reglas de integridad críticas para notas, asistencia y cierre. |
+| Una sola base para OLTP y OLAP | Mezcla cargas y dificulta el rendimiento y la evolución. |
+| Snowflake desde el MVP | Costo y tiempo no justificados para la demo. |
+
+### Puntos pendientes de esta ADR
+
+| Punto | Decisión requerida |
+|---|---|
+| Retención legal | Sin plazo verificado; no borrar automáticamente. |
+| Región y proveedor cloud | HT-008. |
+| Snowflake (HT-009) | ADR específica con costos y alcance. |
+
+### Referencias
+
+- [Diccionario de datos y modelo OLTP](/docs/arranque/diccionario-datos/)
+- [Estándares y acuerdos de trabajo](/docs/arranque/estandares/)
+- [Modelo de datos y ciclo de vida](/docs/ingenieria/datos/)
+
+
+## Checklist DoD y plantilla de PR
+
+*HT-000 (EDU-8) · entregable del 14/12/2026 · Sprint 1.*
+
+### 1. Plantilla de pull request
+
+Copia este bloque en la descripción de cada PR.
+
+```markdown
+## Objetivo
+<!-- Qué resuelve este PR y por qué. Una o dos frases. -->
+
+## Historia
+- Clave Jira: EDU-<id>
+- Tipo: feat | fix | docs | refactor | test | chore
+
+## Cambios
+- <!-- Lista breve de cambios funcionales y técnicos -->
+
+## Pruebas
+- [ ] Unitarias
+- [ ] Integración
+- [ ] E2E (si aplica)
+- [ ] Prueba manual descrita: <!-- pasos -->
+
+## Evidencia
+- Captura o log sanitizado: <!-- enlace o descripción -->
+- Caso de prueba: <!-- CPxx o enlace -->
+
+## Seguridad
+- [ ] Sin secretos ni credenciales
+- [ ] Autorización y aislamiento verificados (si aplica)
+- [ ] Sin datos reales
+- [ ] Logs sin datos personales innecesarios
+
+## Base de datos
+- [ ] Sin migraciones
+- [ ] Migración incluida y probada desde base vacía
+- [ ] Seed actualizado (si aplica)
+
+## Checklist DoD
+- [ ] Criterios de aceptación verificados
+- [ ] Integración frontend + backend
+- [ ] Permisos y errores probados
+- [ ] CI en verde
+- [ ] Documentación actualizada
+- [ ] Probado en ambiente compartido
+```
+
+### 2. Definition of Done (checklist)
+
+Una historia solo pasa a **Done** cuando se cumplen todos los puntos:
+
+- [ ] Criterios de aceptación verificados y evidenciados.
+- [ ] Integración frontend + backend funcionando.
+- [ ] Permisos, errores y casos negativos probados.
+- [ ] PR revisado por **otra persona** y aprobado.
+- [ ] CI en verde: **Ruff, ESLint, Prettier, pruebas y build**.
+- [ ] Documentación actualizada (incluido el portal Docusaurus).
+- [ ] Migración y seed al día (si aplica).
+- [ ] Probado en el **ambiente compartido**.
+- [ ] Evidencia enlazada: **PR + captura/log sanitizado + caso de prueba**.
+- [ ] Aceptada por el **PO**.
+
+### 3. Reglas de revisión
+
+- **1 aprobación** de otra persona; nadie aprueba su propio PR.
+- Cambios de **migraciones o seguridad** los revisan backend/arquitectura y datos.
+- El PR debe describirse en **español**; los commits van en **inglés** con clave EDU.
+- El merge preserva la **autoría individual**.
+- No se hace merge con CI en rojo ni con conflictos sin resolver.
+
+### 4. Evidencia mínima por historia
+
+| Evidencia | Contenido |
+|---|---|
+| PR | Enlace al pull request con la plantilla completa. |
+| Captura o log | Sanitizado: sin secretos, tokens ni datos personales innecesarios. |
+| Caso de prueba | CP01–CP34 o prueba específica documentada. |
+| Demo | Enlace o pasos reproducibles en el ambiente compartido. |
+
+### 5. Severidad de defectos
+
+| Severidad | Definición | Respuesta |
+|---|---|---|
+| Crítico | Fuga de datos, corrupción o flujo principal bloqueado. | Atención inmediata; bloquea release. |
+| Alto | Historia **Must** inutilizable. | Se corrige antes del cierre del sprint. |
+| Medio | Degradación con solución temporal. | Se planifica en el sprint. |
+| Bajo | Detalle cosmético o menor. | Se agenda según capacidad. |
+
+Cada defecto se registra con **BUG-ID**, severidad y PR de corrección.
+
+### 6. Criterios de salida de la release
+
+- Must aprobados.
+- Cero defectos **críticos** o **altos** abiertos.
+- Aislamiento multiinstitucional verificado.
+- Despliegue cloud y smoke test aprobados.
+- Documentación y evidencias actualizadas.
+
+### Referencias
+
+- [Estándares y acuerdos de trabajo](/docs/arranque/estandares/)
+- [Pruebas y aceptación](/docs/ingenieria/pruebas/)
+- [Sprint 1 · Planeación y diseño](/docs/plan/sprint-1/)
+
+
+## Glosario del arranque
+
+*HT-000 (EDU-8) · entregable del 14/12/2026 · complementa el glosario general del proyecto.*
+
+### 1. Definiciones nuevas aprobadas
+
+| Término | Definición | Uso en EduCentral |
+|---|---|---|
+| **uv** | Gestor de paquetes y entornos de Python, escrito en Rust, que reemplaza a pip/poetry con resolución y bloqueo de dependencias. | Gestiona las dependencias del backend y fija versiones en `uv.lock`. |
+| **Swagger / OpenAPI** | OpenAPI es el estándar para describir APIs REST; Swagger es el conjunto de herramientas que lo visualiza y prueba. | Documenta el contrato `/api/v1`, habilita mocks y permite generar tipos. |
+| **Snowflake** | Plataforma de datos en la nube orientada a almacén analítico (OLAP), separada del OLTP. | Almacén analítico futuro (HT-009 / EDU-41); **no** en el MVP. |
+| **AWS** | Amazon Web Services, proveedor de nube con cómputo, base de datos, almacenamiento y red. | Despliegue del MVP con cuenta trial, pendiente de validación (HT-008). |
+| **Google Stitch** | Herramienta de Google para explorar y generar interfaces de usuario a partir de descripciones. | Exploración de UI complementaria a Figma. |
+| **OpenRouter** | Plataforma que expone múltiples modelos de lenguaje mediante una API compatible con Chat Completions. | Proveedor del asistente IA del producto (EDU-35) y del chat del manual. |
+
+### 2. Stack y herramientas
+
+| Término | Definición |
+|---|---|
+| **React** | Biblioteca de JavaScript para construir interfaces por componentes. |
+| **TypeScript** | Superconjunto de JavaScript con tipado estático. |
+| **Vite** | Herramienta de desarrollo y empaquetado rápida para frontend. |
+| **Tailwind CSS** | Framework de utilidades CSS para construir interfaces. |
+| **TanStack Query** | Biblioteca para manejar estado de servidor, caché y sincronización de datos. |
+| **React Hook Form** | Biblioteca de formularios con validación y bajo reprocesamiento. |
+| **Zod** | Biblioteca de validación y esquemas tipados en TypeScript. |
+| **Recharts** | Biblioteca de gráficas para React. |
+| **FastAPI** | Framework de Python para APIs REST con validación y OpenAPI automático. |
+| **Pydantic** | Biblioteca de validación de datos y modelos en Python. |
+| **SQLAlchemy** | ORM y kit de acceso a bases de datos para Python. |
+| **Alembic** | Herramienta de migraciones de esquema para SQLAlchemy. |
+| **PostgreSQL** | Base de datos relacional usada como OLTP. |
+| **ReportLab** | Biblioteca de Python para generar PDF. |
+| **Ruff** | Linter y formateador rápido para Python. |
+| **ESLint** | Linter para JavaScript/TypeScript. |
+| **Prettier** | Formateador de código para frontend. |
+| **pytest** | Framework de pruebas para Python. |
+| **Vitest** | Framework de pruebas para frontend. |
+| **Playwright** | Herramienta de pruebas E2E en navegador. |
+| **Docker / Docker Compose** | Contenedores y orquestación local de servicios. |
+| **GitHub Actions** | Servicio de CI/CD de GitHub. |
+| **Figma** | Herramienta de diseño de interfaces y prototipos. |
+
+### 3. Conceptos de arquitectura y datos
+
+| Término | Definición |
+|---|---|
+| **Layered Architecture** | Arquitectura por capas (routers, servicios, dominio, repositorios, modelos). |
+| **Monolito modular** | Una sola aplicación desplegable, organizada en módulos con límites claros. |
+| **ADR** | Architecture Decision Record: registro de una decisión de arquitectura con contexto y consecuencias. |
+| **OLTP** | Procesamiento transaccional en línea; base operativa del producto. |
+| **OLAP** | Procesamiento analítico en línea; consultas agregadas sobre un almacén. |
+| **3FN** | Tercera forma normal: reduce redundancia y anomalías en el modelo relacional. |
+| **PK / FK** | Clave primaria / clave foránea. |
+| **UNIQUE** | Restricción que impide duplicados en una combinación de columnas. |
+| **RLS** | Row Level Security de PostgreSQL: control de acceso por fila. **Habilitado** como defensa en profundidad (14/12/2026); no sustituye la autorización de aplicación. |
+| **UUID** | Identificador único universal; alternativa a las claves autoincrementales. |
+| **ISO 8601** | Estándar de representación de fechas y horas. |
+| **UTC** | Tiempo universal coordinado; base de almacenamiento de fechas. |
+| **`snake_case`** | Convención de nombres con minúsculas y guiones bajos. |
+| **Idempotencia** | Propiedad por la que repetir una operación no duplica su efecto. |
+| **Seed** | Carga inicial de datos sintéticos para demo y pruebas. |
+
+### 4. Proceso y seguridad
+
+| Término | Definición |
+|---|---|
+| **DoR** | Definition of Ready: condiciones para que una historia entre a un sprint. |
+| **DoD** | Definition of Done: condiciones para cerrar una historia. |
+| **WIP** | Work In Progress: límite de tareas activas por persona. |
+| **Given–When–Then** | Formato de criterios de aceptación (dado–cuando–entonces). |
+| **SP** | Story Points: unidad relativa de estimación. |
+| **Conventional Commits** | Convención de mensajes de commit con tipo y alcance. |
+| **GitHub Flow** | Flujo de ramas cortas sobre `main` protegida. |
+| **Argon2id** | Algoritmo de hash de contraseñas recomendado. |
+| **CSRF** | Cross-Site Request Forgery: ataque que se mitiga con token en escrituras. |
+| **CORS** | Política de intercambio de recursos entre orígenes. |
+| **IDOR** | Insecure Direct Object Reference: acceso indebido a recursos por identificador. |
+| **CSV injection** | Inyección de fórmulas en exportaciones CSV. |
+
+### Referencias
+
+- [Estándares y acuerdos de trabajo](/docs/arranque/estandares/)
+- [Glosario del proyecto](/docs/glosario/contexto/)
+- [Documentación oficial](/docs/oficial/)
+
+
+---
+
 # Producto
 
 
@@ -114,8 +1240,8 @@ Fuente principal: *Enunciado Proyecto Integrador Ruta Avanzada 2026 C5 BQA*, 20 
 | R06 | Frontend funcional, responsive, formularios y estados | SPA React, navegación por permisos, loading/empty/error | Frontend | 9–10 |
 | R07 | Persistencia, relaciones y CRUD; 3FN cuando aplique | PostgreSQL, modelo ER, migraciones, restricciones y consultas | Backend | 10 |
 | R08 | MVP priorizado, flujo de extremo a extremo | Historias Must y escenario de demostración; evidencia de aceptación | PO + equipo | 10 |
-| R09 | IA/automatización responsable en desarrollo | Registro de uso, revisión humana y capacidad de explicación; asistente de producto acotado si procede | Equipo | 6, 11 |
-| R10 | Scrum, Product/Sprint Backlog y criterios de aceptación | Tablero GitHub Projects, sprints, actas y DoD | PO / SM | 11–12 |
+| R09 | IA/automatización responsable en desarrollo | Registro de uso, revisión humana y capacidad de explicación; **asistente de producto obligatorio (EDU-35 / HU-020 Must)** | Equipo | 6, 11 |
+| R10 | Scrum, Product/Sprint Backlog y criterios de aceptación | Tablero **Jira**, sprints, actas y DoD | PO / SM | 11–12 |
 | R11 | Git, commits propios, ramas, PR y flujo definido | GitHub Flow documentado, revisiones y trazabilidad por HU | Equipo | 12 |
 | R12 | Casos de prueba, evidencias y defectos | Matriz de pruebas, CI, registro de bugs y evidencias de corrección | QA compartido | 12 |
 | R13 | Repositorio y README | Código, instrucciones, variables, arquitectura, estrategia de ramas | Equipo | 13 |
@@ -129,7 +1255,7 @@ Fuente principal: *Enunciado Proyecto Integrador Ruta Avanzada 2026 C5 BQA*, 20 
 | R21 | No limitarse a CRUD; herramienta de seguimiento | Cierre y reapertura de periodos, cálculo de notas, boletines, cumplimiento y permisos | PO + equipo | 18 |
 | R22 | Profesionalismo y originalidad | Acuerdos, decisiones justificadas, comunicación y evidencia propia | Equipo | 7, 17–19 |
 
-**Ambigüedad del enunciado:** p. 6 incluye IA dentro de la solución; p. 11 señala que las funcionalidades de IA en producto son valor agregado, no obligatorio, y que el uso de IA o automatización durante el desarrollo sí es obligatorio. Consultar al Team Leader en semana 1. Si exige IA integrada, HU-020 pasa a Must, reduciendo otras historias no esenciales. No se debe presentar un buscador convencional como IA.
+**Contradicción resuelta (cuestionario del 14/12/2026):** la IA dentro del producto es **obligatoria**. Por decisión del equipo, **HU-020 / EDU-35 pasa a Must**, sin presentar un buscador convencional como IA. El asistente del producto se apoya en el manual y en indicadores agregados autorizados, sin SQL libre ni escrituras. El proveedor de LLM es **OpenRouter**. El uso de IA durante el desarrollo también es obligatorio y se registra con revisión humana; ver [Estándares y acuerdos de trabajo](/docs/arranque/estandares/).
 
 **Restricciones adicionales:** la p. 16 contiene una inconsistencia textual en el margen de espera ("cinco (2) minutos"); se debe confirmar con RIWI y llegar antes del turno. El cronograma exacto, fechas de sustentación y rúbrica detallada no aparecen en el material facilitado.
 
@@ -497,7 +1623,7 @@ Cada fila de HU contiene una historia de usuario con rol, necesidad y beneficio,
 | 21 HT-004 | Validación | Como equipo, desplegar y probar el flujo completo para demostrar estabilidad. | URL cloud HTTPS; CI y matriz de pruebas Must; dos instituciones y cuentas demo; bugs críticos resueltos; recuperación ensayada. | M | 5 | HT-002, historias M | S2/S3 |
 | 22 HU-018 | Migración | Como administrador, importar CSV para agilizar el alta inicial. | Plantilla; vista previa; errores por fila; duplicados/conflictos detectados; importación atómica. | S | 5 | HU-006 | S2 si capacidad |
 | 23 HU-019 | Agenda | Como administrador, consultar horarios y calendario para organizar fechas. | Horario semanal simple y fechas de periodo visibles; detectar conflicto de docente/grupo; sin optimizador. | S | 5 | HU-005, HU-008 | S2 si capacidad |
-| 24 HU-020 | IA | Como usuario autorizado, consultar ayuda o métricas agregadas para resolver dudas rápidamente. | Responde desde documentación o métricas permitidas; cita referencia; reconoce falta de datos; sin PII ni ejecución de acciones; fallback manual. | S* | 5 | HU-015, HT-003 | S2 si capacidad |
+| 24 HU-020 | IA | Como usuario autorizado, consultar ayuda o métricas agregadas para resolver dudas rápidamente. | Responde desde documentación o métricas permitidas; cita referencia; reconoce falta de datos; sin PII ni ejecución de acciones; fallback manual. | M | 5 | HU-015, HT-003 | S2 |
 | 25 HU-021 | Boletines | Como administrador, generar boletines de un grupo para reducir tiempo. | Solo periodo cerrado; selección de grupo; ZIP protegido o lote limitado; fallos parciales reportados. | S | 5 | HU-017 | Posterior si no cabe |
 | 26 EN-001 | Entregables | Como equipo, entregar documentación y evidencia para sustentar decisiones. | README, ADR, ER, mockups, actas, casos, evidencias, PDF ES/EN separados; documentación de IA. | M | 5 | HT-001, HT-004 | S1–S3 |
 | 27 EN-002 | Sustentación | Como equipo, defender valor y técnica ante el jurado. | Pitch comercial EN ≤10 min y técnico ES ≤20 min incluyendo Q&A; participación y ensayo; congelación y demo verificadas. | M | 3 | EN-001, HT-004 | S3 |
@@ -508,7 +1634,7 @@ Cada fila de HU contiene una historia de usuario con rol, necesidad y beneficio,
 | 32 HU-026 | Integraciones | Como administrador, interoperar con herramientas existentes. | API o formato autorizado, mapeo y reintentos, sin duplicados, auditoría. | W | — | Validar proveedor | Comercial |
 | 33 HU-027 | SaaS | Como operador, gestionar suscripciones e instituciones. | Provisionamiento, límites por plan, facturación y soporte; aislamiento comprobado. | W | — | Validación comercial | Comercial |
 
-*HU-020 se vuelve Must si RIWI lo confirma; no sacrificar seguridad, pruebas o flujo principal. Las historias futuras no tienen estimación hasta refinement. Total inicial: 105 SP Must y 20 SP Should (recalcular en planning); no interpretar como compromiso de entrega ni velocidad probada. El orden de EN no significa esperar al final para documentar.*
+*HU-020 es **Must** por decisión del cuestionario del 14/12/2026 (la IA dentro del producto es obligatoria). Recalcular los totales de SP en planning; no interpretar como compromiso de entrega ni velocidad probada. Las historias futuras no tienen estimación hasta refinement. El orden de EN no significa esperar al final para documentar.*
 
 ### 8.2 Ejemplos de criterios Given–When–Then
 
@@ -616,7 +1742,7 @@ flowchart TB
     S --> B[Generador PDF y CSV]
     S --> L[Auditoría]
     L --> P
-    S -. módulo opcional .-> I[Adaptador IA con datos permitidos]
+    S -. módulo IA .-> I[Adaptador IA con datos permitidos]
 ```
 
 ### 9.2 Stack recomendado
@@ -636,7 +1762,7 @@ flowchart TB
 | Identidad | Argon2id para hash de contraseñas; sesión opaca server-side | Revocación inmediata y permisos actualizados | Proveedor OIDC si ya se domina |
 | PDF | ReportLab | Generación server-side sin navegador pesado | WeasyPrint según dependencias |
 | CSV | Módulo csv de Python | Importación/exportación sin dependencia innecesaria | pandas para procesamiento posterior |
-| IA opcional | API LLM mediante interfaz de proveedor | Consultas acotadas con contexto autorizado | Otro proveedor aprobado, o ayuda sin IA claramente etiquetada |
+| IA del producto (obligatoria) | API LLM mediante interfaz de proveedor | Consultas acotadas con contexto autorizado | Otro proveedor aprobado, o ayuda sin IA claramente etiquetada |
 | Testing | pytest, Vitest, Playwright | Pruebas de dominio, API, UI y extremo a extremo | Herramientas equivalentes dominadas |
 | Calidad | Ruff, ESLint, Prettier | Estilo y controles reproducibles | Configuración equivalente |
 | Contenedores | Docker y Docker Compose local | Entorno reproducible | Instalación directa documentada |
@@ -663,7 +1789,7 @@ educentral/
 │   │   ├── repositories/  # acceso a datos con scope
 │   │   ├── models/        # modelos ORM
 │   │   ├── db/            # conexión y sesión
-│   │   └── integrations/  # PDF, CSV, IA opcional
+│   │   └── integrations/  # PDF, CSV, IA
 │   ├── migrations/
 │   ├── tests/
 │   └── pyproject.toml
@@ -700,7 +1826,7 @@ Los routers no contienen reglas de cálculo o autorización complejas. Servicios
 
 ### 10.1 Entidades principales (modelo lógico)
 
-Todas las entidades institucionales tienen `institution_id` salvo catálogos globales e identidad de cuenta. Las relaciones incluyen claves foráneas y, cuando aplique, referencias compuestas por institución e ID para impedir cruces entre tenants. UUID para identificadores públicos no sustituye autorización. Fechas con zona horaria coherente (almacenar UTC, mostrar America/Bogota).
+Todas las entidades institucionales tienen `institution_id` salvo catálogos globales e identidad de cuenta. Las relaciones incluyen claves foráneas y, cuando aplique, referencias compuestas por institución e ID para impedir cruces entre tenants. Se usa **UUID v4** para identificadores públicos y **RLS habilitado** como defensa en profundidad; el UUID no sustituye autorización. Fechas con zona horaria coherente (almacenar UTC, mostrar America/Bogota).
 
 | Entidad | Atributos relevantes | Restricciones principales |
 |---|---|---|
@@ -994,7 +2120,7 @@ Son objetivos propuestos para la demo; no SLA comercial probado.
 |---|---|---|
 | RNF01 | Responsive | Flujos críticos utilizables a 360 px, tablet y escritorio; sin scroll horizontal en asistencia |
 | RNF02 | Rendimiento | Objetivo p95 ≤1,5 s en consultas comunes y ≤5 s PDF individual, con dataset demo de 500 estudiantes/institución, 10 usuarios concurrentes; medir y documentar ambiente |
-| RNF03 | Aislamiento multiinstitucional | Pruebas de API, exportación y PDF cruzados con dos instituciones; cero accesos indebidos |
+| RNF03 | Aislamiento multiinstitucional | RLS habilitado como defensa en profundidad; pruebas de API, exportación y PDF cruzados con dos instituciones; cero accesos indebidos |
 | RNF04 | Autenticación | Hash Argon2id, sesiones con expiración y revocación, cookies HttpOnly/Secure/SameSite, CSRF en escrituras y rate limit de login |
 | RNF05 | Autorización | Denegación por defecto, RBAC y scope de asignación aplicados en servidor |
 | RNF06 | Integridad | FK, UNIQUE, CHECK, transacciones y validación de reglas de dominio |
@@ -1061,7 +2187,7 @@ npm run lint
 npm run build
 ```
 
-Variables propuestas: `DATABASE_URL`, `APP_ENV`, `SESSION_SECRET` (si la implementación lo utiliza), `SESSION_TTL_MINUTES`, `ALLOWED_ORIGINS` (si aplica), `MAX_UPLOAD_BYTES`, `AI_API_KEY` y `AI_MODEL` opcionales. Validar valores obligatorios al iniciar. No hay código, comandos de aprovisionamiento ni secretos reales en este documento.
+Variables propuestas: `DATABASE_URL`, `APP_ENV`, `SESSION_SECRET` (si la implementación lo utiliza), `SESSION_TTL_MINUTES`, `ALLOWED_ORIGINS` (si aplica), `MAX_UPLOAD_BYTES`, y `AI_API_KEY`, `AI_MODEL` y `AI_PROVIDER` **obligatorios para el asistente** (OpenRouter). Validar valores obligatorios al iniciar. No hay código, comandos de aprovisionamiento ni secretos reales en este documento.
 
 ### 15.3 Despliegue cloud
 
@@ -1151,7 +2277,7 @@ Plantilla de defecto: BUG-ID | HU/CP | entorno | pasos | esperado | observado | 
 
 **Fuente primaria del plan:** Roadmap de Confluence, consultado el 11 de diciembre de 2026. Las fechas se recuperaron de la representación HTML (la exportación Markdown de Confluence omitía sus elementos de calendario) y se contrastaron con los tres sprints de Jira. Se conservan las actividades, capacidad, hitos, perfiles y restricciones de la fuente. Se añaden contexto de negocio de la conversación, identificadores de consulta y recomendaciones RAG en secciones diferenciadas.
 
-**Estado:** planificación propuesta. Al verificar Jira el 2026-12-11 los tres sprints figuraban como futuros. Este documento no acredita trabajo ejecutado, aprobación del equipo ni una fecha oficial de sustentación. Consultar Jira para el estado operativo vigente.
+**Estado:** planificación propuesta. Al verificar Jira el 2026-12-11 los tres sprints figuraban como futuros. Este documento no acredita trabajo ejecutado. El 14/12/2026 el equipo confirmó la sustentación para el **4 de enero de 2027**, cerró **UUID v4** y **RLS habilitado**, y aprobó el asistente IA como Must. Consultar Jira para el estado operativo vigente y la sección [Arranque](/docs/arranque/) para las decisiones aprobadas.
 
 ### Producto y alcance
 
@@ -1178,20 +2304,20 @@ El core del negocio es convertir registros académicos confiables en informació
 
 *Roadmap v1.0-rag · planificación propuesta del 11/12/2026 · 1*
 
-Zona horaria: America/Bogota (UTC−05:00). Horario propuesto: 08:00–14:00. Se excluyen sábados, domingos y el 25 de diciembre. El 24 y el 31 se consideran laborables, pendientes de confirmación. La fecha de cierre interno propuesta no equivale a una fecha oficial de RIWI.
+Zona horaria: America/Bogota (UTC−05:00). Horario propuesto: 08:00–14:00. Se excluyen sábados, domingos y el 25 de diciembre. Por decisión del 14/12/2026 **no se trabaja el 24 ni el 31 de diciembre**. El 30 es el cierre interno; la sustentación quedó confirmada para el **4 de enero de 2027**, con hora exacta por confirmar con RIWI.
 
 | Sprint | Inicio | Fin | Días de trabajo | Horas/persona | Horas-persona brutas | Horas-persona efectivas | Actividades obligatorias | SP |
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | S1 — Planeación y diseño | 2026-12-11 | 2026-12-17 | 5 | 30 | 180 | 150 | 5 | 23 |
-| S2 — Desarrollo e integración | 2026-12-18 | 2026-12-24 | 5 | 30 | 180 | 150 | 20 | 92 |
-| S3 — Cierre y sustentación | 2026-12-25 | 2026-12-31 | 4 | 24 | 144 | 120 | 2 | 8 |
-| Total | 2026-12-11 | 2026-12-31 | 14 | 84 | 504 | 420 | 27 | 123 |
+| S2 — Desarrollo e integración | 2026-12-18 | 2026-12-24 | 4 | 24 | 144 | 120 | 20 | 92 |
+| S3 — Cierre y sustentación | 2026-12-25 | 2026-12-31 | 3 | 18 | 108 | 90 | 2 | 8 |
+| Total | 2026-12-11 | 2026-12-31 | 12 | 72 | 432 | 360 | 27 | 123 |
 
 - Capacidad bruta diaria: 6 integrantes × 6 horas = 36 horas-persona.
 - Capacidad efectiva diaria estimada: 6 × 5 horas = 30 horas-persona.
-- Reserva operativa total estimada: 504 − 420 = 84 horas-persona.
+- Reserva operativa total estimada: 432 − 360 = 72 horas-persona.
 - La reserva incluye coordinación, descansos, documentación y contingencia; ceremonias extensas consumen parte de los bloques y pueden reducir el tiempo de implementación.
-- Si el equipo no dispone del 24 y 31, la capacidad se reduce a 432 horas-persona brutas y 360 efectivas estimadas (12 días). Este escenario alternativo es un cálculo, no un cambio aprobado del calendario.
+- La capacidad ya excluye el 24 y el 31 de diciembre por decisión del 14/12/2026. S2 queda en 4 días y S3 en 3 días; el contenido de S2-D05 y S3-D04 debe absorberse o replanificarse en Planning.
 - Los Story Points son estimaciones relativas, no horas ni una promesa de entrega.
 
 #### 1.1. Hitos principales
@@ -1199,15 +2325,15 @@ Zona horaria: America/Bogota (UTC−05:00). Horario propuesto: 08:00–14:00. Se
 | ID | Fecha objetivo | Entregable |
 |---|---|---|
 | H1 | 2026-12-17 | Estándares, alcance, contratos API, arquitectura y prototipos revisados y aprobados |
-| H2 | 2026-12-24 | MVP funcional integrado, probado y desplegado por HTTPS |
-| H3 | 2026-12-31 | Cierre interno: documentación bilingüe, evidencias y defensa preparadas |
+| H2 | 2026-12-23 | MVP funcional integrado, probado y desplegado por HTTPS (antes del día no laborable del 24) |
+| H3 | 2026-12-30 | Cierre interno: documentación bilingüe, evidencias y defensa preparadas |
 
 #### 1.2. Calendario de jornadas
 
 - S1: viernes 11, lunes 14, martes 15, miércoles 16 y jueves 17 de diciembre.
-- S2: viernes 18, lunes 21, martes 22, miércoles 23 y jueves 24 de diciembre.
-- S3: lunes 28, martes 29, miércoles 30 y jueves 31 de diciembre.
-- No laborables: 12, 13, 19, 20, 25, 26 y 27 de diciembre de 2026.
+- S2: viernes 18, lunes 21, martes 22 y miércoles 23 de diciembre.
+- S3: lunes 28, martes 29 y miércoles 30 de diciembre.
+- No laborables: 12, 13, 19, 20, **24**, 25, 26, 27, **31** de diciembre de 2026 y 1 de enero de 2027.
 
 
 ## 2. Distribución de roles del equipo
@@ -1251,6 +2377,8 @@ Los tres bloques de foco suman 300 minutos. El resto son 60 minutos de reserva p
 **ID Jira:** 1. **Ventana:** 2026-12-11 a 2026-12-17. **Capacidad:** 5 días, 180 horas-persona brutas, 150 efectivas estimadas. **Carga:** 5 actividades, 23 SP.
 
 **Sprint Goal:** aprobar estándares, alcance, arquitectura, prototipo y planificación del MVP. El primer trabajo obligatorio es EDU-8, documentación inicial y estandarización técnica, antes de desarrollar funcionalidades.
+
+Los entregables de **EDU-8 / HT-000** (estándares, diccionario de datos, matriz de herramientas, ADR y checklist de PR) están en la sección [Arranque del proyecto](/docs/arranque/).
 
 #### S1-D01 — 2026-12-11 — Kickoff
 
@@ -1317,9 +2445,11 @@ Los tres bloques de foco suman 300 minutos. El resto son 60 minutos de reserva p
 
 *Roadmap v1.0-rag · planificación propuesta del 11/12/2026 · 5*
 
-**ID Jira:** 2. **Ventana:** 2026-12-18 a 2026-12-24. **Capacidad:** 5 días, 180 horas-persona brutas, 150 efectivas estimadas. **Carga:** 20 actividades, 92 SP.
+**ID Jira:** 2. **Ventana:** 2026-12-18 a 2026-12-23. **Capacidad:** 4 días, 144 horas-persona brutas, 120 efectivas estimadas. **Carga:** 20 actividades, 92 SP.
 
 **Sprint Goal:** implementar el flujo obligatorio del MVP y desplegarlo en cloud. Riesgo alto de concentración de esfuerzo: aproximadamente 75 % de los SP obligatorios. Validar viabilidad, dependencias y alcance en Planning; no asumir velocidad previa.
+
+> **Ajuste del 14/12/2026:** el 24 de diciembre no se trabaja. El contenido previsto para S2-D05 (integración) debe absorberse en S2-D04 o replanificarse; el hito H2 se adelanta al **23 de diciembre**.
 
 #### S2-D01 — 2026-12-18 — Fundamentos
 
@@ -1361,7 +2491,7 @@ Los tres bloques de foco suman 300 minutos. El resto son 60 minutos de reserva p
 - M6: SQL, KPI y QA.
 - Entregable: dashboard, informes y boletines.
 
-#### S2-D05 — 2026-12-24 — Integración
+#### S2-D05 — Integración (absorbida en la jornada del 23)
 
 - M1: aceptación E2E.
 - M2: cloud y CI (EDU-32).
@@ -1371,7 +2501,7 @@ Los tres bloques de foco suman 300 minutos. El resto son 60 minutos de reserva p
 - M6: regresión y evidencias.
 - Entregable: MVP HTTPS desplegado.
 
-#### S2 — Checklist del hito H2 (2026-12-24)
+#### S2 — Checklist del hito H2 (2026-12-23)
 
 - [ ] Autenticación y RBAC.
 - [ ] Instituciones, sedes y jornadas.
@@ -1389,9 +2519,11 @@ Los tres bloques de foco suman 300 minutos. El resto son 60 minutos de reserva p
 
 *Roadmap v1.0-rag · planificación propuesta del 11/12/2026 · 6*
 
-**ID Jira:** 3. **Ventana:** 2026-12-25 a 2026-12-31. Trabajo efectivo desde 2026-12-28. **Capacidad:** 4 días, 144 horas-persona brutas, 120 efectivas estimadas. **Carga:** 2 entregables principales, 8 SP; además validación transversal y correcciones según necesidad.
+**ID Jira:** 3. **Ventana:** 2026-12-25 a 2026-12-30. Trabajo efectivo desde 2026-12-28. **Capacidad:** 3 días, 108 horas-persona brutas, 90 efectivas estimadas. **Carga:** 2 entregables principales, 8 SP; además validación transversal y correcciones según necesidad.
 
 **Sprint Goal:** validar el producto, completar documentación bilingüe y preparar la defensa. La evidencia se recoge desde S1; no se debe posponer toda la documentación hasta esta semana.
+
+La sustentación quedó confirmada para el **4 de enero de 2027** (hora exacta por confirmar con RIWI); el **31 de diciembre** es no laborable y el cierre interno se adelanta al **30 de diciembre**.
 
 #### S3-D01 — 2026-12-28 — Estabilización
 
@@ -1423,7 +2555,7 @@ Los tres bloques de foco suman 300 minutos. El resto son 60 minutos de reserva p
 - M6: preguntas y respuestas de datos y QA.
 - Entregable: retroalimentación del ensayo.
 
-#### S3-D04 — 2026-12-31 — Cierre interno
+#### S3-D04 — 2026-12-30 — Cierre interno
 
 - M1: aprobación final.
 - M2: congelación interna y checklist.
@@ -1433,7 +2565,7 @@ Los tres bloques de foco suman 300 minutos. El resto son 60 minutos de reserva p
 - M6: evidencias.
 - Entregable: proyecto listo para sustentación.
 
-#### S3 — Checklist del hito H3 (2026-12-31)
+#### S3 — Checklist del hito H3 (2026-12-30)
 
 - [ ] Repositorio, README e instalación.
 - [ ] PDF técnico en español.
@@ -1457,11 +2589,11 @@ Los tres bloques de foco suman 300 minutos. El resto son 60 minutos de reserva p
 | 2026-12-17 | Sprint Review 1 | 45 min |
 | 2026-12-17 | Retrospective 1 | 30 min |
 | 2026-12-18 | Sprint Planning 2 | 60 min |
-| 2026-12-24 | Sprint Review 2 | 45 min |
-| 2026-12-24 | Retrospective 2 | 30 min |
+| 2026-12-23 | Sprint Review 2 | 45 min |
+| 2026-12-23 | Retrospective 2 | 30 min |
 | 2026-12-28 | Sprint Planning 3 | 30 min |
-| 2026-12-31 | Sprint Review 3 | 60 min |
-| 2026-12-31 | Retrospective final | 30 min |
+| 2026-12-30 | Sprint Review 3 | 60 min |
+| 2026-12-30 | Retrospective final | 30 min |
 
 Las duraciones son propuestas. La definición y aceptación del Sprint Backlog corresponde al proceso de planificación del equipo, no al asistente de IA.
 
@@ -1477,9 +2609,9 @@ Las duraciones son propuestas. La definición y aceptación del Sprint Backlog c
 | Integración frontend/backend | Alto | Integrar a diario y validar contratos |
 | Despliegue | Alto | Preparar el entorno desde el inicio |
 | Documentación tardía | Alto | Recopilar evidencias desde S1 |
-| Festividades | Alto | Confirmar disponibilidad del 24 y 31 |
+| Festividades | Medio | No se trabaja el 24 ni el 31 (decisión 14/12/2026); planificar entregas evitando esos días |
 | Exceso de alcance | Alto | EDU-33–36 opcionales; EDU-39–44 fuera del MVP |
-| IA | Medio | Confirmar con Team Leader la contradicción del enunciado; repriorizar EDU-35 si resulta obligatorio |
+| IA | Medio | **Resuelto el 14/12/2026:** IA obligatoria en producto; EDU-35 / HU-020 pasa a Must. Riesgo remanente: costo y cuota del proveedor (OpenRouter) |
 
 **Regla de cierre:** último commit al menos dos horas antes del inicio oficial de las sustentaciones generales, según el plan documentado. Si RIWI fija fecha anterior al cierre interno, adelantar la congelación. Confirmar el horario oficial antes de calcular la hora límite.
 
@@ -1502,10 +2634,11 @@ El benchmark económico será simulado hasta disponer de un piloto real. No decl
 | Fecha objetivo | Hito | Detalle |
 |---|---|---|
 | 17 de diciembre de 2026 | Revisión de alcance, diseño y estándares | [Sprint 1](/docs/plan/sprint-1/) |
-| 24 de diciembre de 2026 | MVP integrado, probado y desplegado | [Sprint 2](/docs/plan/sprint-2/) |
-| 31 de diciembre de 2026 | Cierre interno y preparación de la sustentación | [Sprint 3](/docs/plan/sprint-3/) |
+| 23 de diciembre de 2026 | MVP integrado, probado y desplegado | [Sprint 2](/docs/plan/sprint-2/) |
+| 30 de diciembre de 2026 | Cierre interno y preparación de la sustentación | [Sprint 3](/docs/plan/sprint-3/) |
+| 4 de enero de 2027 | Sustentación | Fecha confirmada; hora exacta por confirmar con RIWI |
 
-El roadmap v1.0-rag propone estas fechas. Al corte indicado, la ejecución de los tres hitos está pendiente de verificación pública. El 31 de diciembre corresponde al cierre interno propuesto. La fecha oficial de sustentación sigue por confirmar. [Calendario y capacidad del equipo](/docs/plan/capacidad/).
+El roadmap v1.0-rag propone estas fechas. Al corte indicado, la ejecución de los tres hitos está pendiente de verificación pública. El 30 de diciembre corresponde al cierre interno. La sustentación quedó confirmada para el **4 de enero de 2027**. [Calendario y capacidad del equipo](/docs/plan/capacidad/).
 
 ### Referencias de trabajo
 
@@ -1566,10 +2699,10 @@ Este índice reproduce la planificación del Product Backlog establecido en la c
 |---|---|---|---:|
 | EDU-33 | HU-018 | Importación CSV de estudiantes | 5 |
 | EDU-34 | HU-019 | Horarios y calendario académico | 5 |
-| EDU-35 | HU-020 | Asistente IA de consultas autorizadas | 5 |
+| EDU-35 | HU-020 | Asistente IA de consultas autorizadas (Must desde 14/12/2026) | 5 |
 | EDU-36 | HU-021 | Boletines por grupo en lote | 5 |
 
-Total opcional: 20 SP. EDU-35 requiere decisión sobre obligatoriedad del enunciado RIWI. No trasladar estos elementos al compromiso obligatorio automáticamente.
+Total opcional: 20 SP, pero **EDU-35 (5 SP) se movió a Must** por decisión del 14/12/2026; el opcional remanente es 15 SP y el obligatorio sube a 128 SP (recalcular en planning). No trasladar el resto de elementos al compromiso obligatorio automáticamente.
 
 #### A.5. Roadmap comercial posterior — sin sprint ni estimación inicial
 
@@ -1602,9 +2735,9 @@ Estos acuerdos se desprenden del Documento Maestro y la planificación previa; r
 | Calidad | Ruff, ESLint, Prettier |
 | Entornos y entrega | Docker Compose, GitHub, GitHub Actions, cloud PaaS por definir |
 | Gestión y documentación | Jira, Confluence, Markdown en repositorio |
-| IA opcional dentro del producto | API LLM con consultas autorizadas, proveedor por definir |
+| IA del producto (obligatoria, EDU-35) | API LLM con consultas autorizadas; proveedor aprobado: OpenRouter |
 
-No confundir el RAG de apoyo interno al equipo (objetivo de este archivo) con el asistente IA del producto EDU-35 (opcional y condicionado). Tampoco confundir PostgreSQL OLTP del MVP con OLAP o un data warehouse futuro. Los contratos API, convenciones, modelo ER y reglas RBAC aprobados en S1 deben guiar el código posterior. Usar datos sintéticos para desarrollo, pruebas y demostraciones; no introducir información real de estudiantes, credenciales ni secretos en el RAG o en prompts.
+No confundir el RAG de apoyo interno al equipo (objetivo de este archivo) con el asistente IA del producto EDU-35, que es **obligatorio (Must)** desde el 14/12/2026 y usa **OpenRouter**. Tampoco confundir PostgreSQL OLTP del MVP con OLAP o un data warehouse futuro. Los contratos API, convenciones, modelo ER y reglas RBAC aprobados en S1 deben guiar el código posterior. Usar datos sintéticos para desarrollo, pruebas y demostraciones; no introducir información real de estudiantes, credenciales ni secretos en el RAG o en prompts.
 
 
 ## Anexo C. Guía de uso con IA y RAG — recomendación añadida
@@ -1677,10 +2810,10 @@ propuestas, decisiones aprobadas y datos operativos vigentes.
 |---|---|
 | ¿Qué debe hacer M6 el 15 de diciembre? | S1-D03: datos sintéticos e indicadores, más criterios de EDU-8/10 si se requieren |
 | ¿Qué debe entregar M5 el 23 de diciembre? | S2-D04: boletines PDF, EDU-31; consultar los criterios completos de Jira |
-| ¿Cuándo debe estar disponible el MVP? | H2: 2026-12-24, fecha propuesta sujeta a capacidad y disponibilidad |
+| ¿Cuándo debe estar disponible el MVP? | H2: 2026-12-23, antes del día no laborable del 24; fecha propuesta sujeta a capacidad |
 | ¿Puedo implementar OLAP esta semana? | Fuera del MVP; EDU-41; consultar estándares y decisiones aprobadas |
 | ¿Cuántas horas de foco hay en Sprint 2? | 150 horas-persona efectivas estimadas; no equivalen a 92 horas/SP |
-| ¿Es obligatorio el asistente IA del producto? | EDU-35 es opcional en el plan actual, pendiente de confirmación con Team Leader |
+| ¿Es obligatorio el asistente IA del producto? | **Sí.** EDU-35 / HU-020 es **Must** desde el 14/12/2026; proveedor aprobado: OpenRouter. |
 | ¿Quién es el responsable de EDU-23? | El perfil M5 aparece en la propuesta diaria; responsable nominal debe verificarse en Jira |
 | ¿Ya pasó la prueba E2E? | El roadmap no prueba ejecución; recuperar evidencia y estado actual de EDU-32 |
 
@@ -1857,6 +2990,8 @@ Registrar respuestas y modificar versión del backlog en lugar de prometer funci
 
 *Documento maestro v1.0 · propuesta del 10/12/2026 · 18*
 
+> **Fecha confirmada (14/12/2026):** la sustentación se realizará el **4 de enero de 2027**; la hora exacta está por confirmar con RIWI. El **30 de diciembre de 2026** es el cierre interno. No se trabaja el 24 ni el 31 de diciembre. El último commit debe quedar al menos **2 horas antes** del inicio oficial.
+
 ### 18.1 Checklist de entrega oficial
 
 - [ ] Formación y acuerdos del equipo verificados.
@@ -1996,22 +3131,22 @@ La auditoría, autorización y seguridad atraviesan todo el flujo. Los informes 
 
 | Clasificación | Incluye |
 |---|---|
-| Must — obligatorio | Autenticación, CRUD de roles y usuarios, configuración institucional, sedes y jornadas, estudiantes y matrículas, estructura académica, asignaciones, sesiones, asistencia y confirmación, notas y ponderaciones, cierre/reapertura, dashboard, informes CSV, boletines PDF individuales, seguridad, auditoría, pruebas y despliegue. |
-| Should — opcional | Importación CSV de estudiantes, horarios/calendario simple, asistente IA acotado y boletines en lote. |
+| Must — obligatorio | Autenticación, CRUD de roles y usuarios, configuración institucional, sedes y jornadas, estudiantes y matrículas, estructura académica, asignaciones, sesiones, asistencia y confirmación, notas y ponderaciones, cierre/reapertura, dashboard, informes CSV, boletines PDF individuales, **asistente IA (EDU-35 / HU-020)**, seguridad, auditoría, pruebas y despliegue. |
+| Should — opcional | Importación CSV de estudiantes, horarios/calendario simple y boletines en lote. |
 | Won't — posterior | Convivencia y orientación confidencial, certificados verificables, migración histórica y almacén analítico, portal de acudientes, integraciones externas y suscripciones SaaS automatizadas. |
 
-No se desarrollan en el MVP aplicaciones móviles nativas, trabajo offline, QR/biometría, LMS de tareas y entregas, ni facturación real. El sistema podrá convivir con herramientas actuales sin conectarlas directamente. El asistente de IA debe confirmarse con RIWI: el documento maestro identifica una diferencia entre las menciones de IA en el enunciado. Si se exige como funcionalidad, el PO y el equipo deben repriorizar formalmente EDU-35.
+No se desarrollan en el MVP aplicaciones móviles nativas, trabajo offline, QR/biometría, LMS de tareas y entregas, ni facturación real. El sistema podrá convivir con herramientas actuales sin conectarlas directamente. **La IA dentro del producto es obligatoria** por decisión del cuestionario del 14/12/2026; EDU-35 / HU-020 pasa a **Must** y el proveedor aprobado es **OpenRouter**. Ver [Estándares y acuerdos de trabajo](/docs/arranque/estandares/).
 
 ### 1.5 Calendario de referencia
 
 | Sprint | Ventana acordada en la planificación | Días de trabajo | Horas-equipo brutas / efectivas | SP obligatorios |
 |---|---|---:|---:|---:|
 | S1 | 11–17 diciembre de 2026 | 5 | 180 / 150 | 23 |
-| S2 | 18–24 diciembre de 2026 | 5 | 180 / 150 | 92 |
-| S3 | 25–31 diciembre de 2026 | 4 | 144 / 120 | 8 |
-| Total | 14 jornadas | 14 | 504 / 420 | 123 |
+| S2 | 18–24 diciembre de 2026 (sin 24) | 4 | 144 / 120 | 92 |
+| S3 | 25–31 diciembre de 2026 (sin 25 ni 31) | 3 | 108 / 90 | 8 |
+| Total | 12 jornadas efectivas | 12 | 432 / 360 | 123 |
 
-Seis integrantes, 08:00–14:00 (America/Bogota), seis horas brutas diarias por persona; cinco horas de foco estimadas. No se trabaja fines de semana ni el 25 de diciembre. Disponibilidad del 24 y 31 por confirmar. El cierre del 31 es interno, no fecha oficial de sustentación. S2 concentra el 74,8 % de los SP obligatorios; la viabilidad debe validarse, pues los SP no son horas ni garantizan velocidad.
+Seis integrantes, 08:00–14:00 (America/Bogota), seis horas brutas diarias por persona; cinco horas de foco estimadas. No se trabaja fines de semana ni el 25 de diciembre; por decisión del 14/12/2026 tampoco se trabaja el 24 ni el 31 de diciembre. La sustentación quedó confirmada para el 4 de enero de 2027 (hora exacta por confirmar con RIWI). S2 concentra el 74,8 % de los SP obligatorios; la viabilidad debe validarse, pues los SP no son horas ni garantizan velocidad.
 
 
 ## 2. Glosario de negocio y rentabilidad
@@ -2212,7 +3347,7 @@ Tras un nuevo cierre se conserva la revisión anterior; la nueva versión del bo
 | **Dependencia** | Trabajo o condición necesaria para otro resultado. Ej.: boletín oficial depende del cierre de periodo. |
 | **Ruta crítica** | Secuencia de actividades dependientes que condiciona el plazo de entrega en un plan. Identificarla requiere estimaciones temporales y dependencias válidas. |
 | **Roadmap** | Plan de fases, objetivos, hitos y ventanas temporales. No es lo mismo que Sprint Backlog. |
-| **Hito (milestone)** | Resultado significativo que permite comprobar progreso; ej.: MVP HTTPS desplegado el 24 de diciembre como meta interna. |
+| **Hito (milestone)** | Resultado significativo que permite comprobar progreso; ej.: MVP HTTPS desplegado el 23 de diciembre como meta interna. |
 | **Riesgo** | Evento incierto con impacto en objetivos. Debe tener responsable, mitigación y seguimiento. |
 | **Control de alcance** | Revisar qué entra, sale o cambia del compromiso de entrega con trazabilidad. |
 | **Scope creep** | Crecimiento no controlado del alcance; ej.: añadir facturación y portales sin renegociar capacidad. |
@@ -2295,7 +3430,7 @@ Tras un nuevo cierre se conserva la revisión anterior; la nueva versión del bo
 | **PK (Primary Key)** | Clave primaria que identifica inequívocamente una fila. |
 | **FK (Foreign Key)** | Clave foránea que exige una referencia válida a otra entidad. |
 | **Clave compuesta** | Clave formada por varios campos; `session_id + enrollment_id` puede identificar una asistencia única. |
-| **UUID** | Identificador de 128 bits, usado como ID público propuesto. No sustituye autorización. |
+| **UUID v4** | Identificador de 128 bits en su versión 4 (generación aleatoria), usado como ID público. Decisión del 14/12/2026. No sustituye autorización. |
 | **Clave natural / identificador externo** | Valor de negocio originado fuera del sistema, por ejemplo identificador de importación. En estudiantes se propone unicidad por institución. |
 | **Normalización** | Organización de relaciones para reducir redundancia y anomalías. |
 | **1FN** | Valores atómicos dentro del diseño relacional y filas distinguibles; no guardar listas de materias en una única celda. |
@@ -2463,6 +3598,7 @@ Tras un nuevo cierre se conserva la revisión anterior; la nueva versión del bo
 | **CORS** | Política del navegador sobre acceso entre orígenes. No es un sistema de autorización; configurar orígenes permitidos cuando aplique. |
 | **IDOR / BOLA** | Acceso indebido a objetos cambiando identificadores. Comprobar autorización sobre cada recurso, incluso con UUID. |
 | **Aislamiento de tenants** | Impedir lectura, modificación o exportación entre instituciones no autorizadas. Probar A contra B. |
+| **RLS (Row Level Security)** | Control de acceso por fila de PostgreSQL. Se habilita como defensa en profundidad (decisión del 14/12/2026); no sustituye la autorización de aplicación. |
 | **Escalamiento de privilegios** | Obtener permisos superiores a los permitidos. Un administrador no puede autoconcederse acceso del operador SaaS. |
 | **PII / datos personales** | Información relativa a una persona identificada o identificable, como nombre y documento. Minimizar exposición. |
 | **Datos sensibles** | Información que requiere tratamiento especialmente cuidadoso, por ejemplo salud u orientación psicológica. No incluir en boletines ni prompts. |
@@ -2480,7 +3616,7 @@ Tras un nuevo cierre se conserva la revisión anterior; la nueva versión del bo
 | **Upload seguro** | Validar tamaño, formato real y contenido de archivos. Logos PNG/JPEG validados según propuesta. |
 | **Ley 1581 de 2012** | Marco colombiano de protección de datos personales señalado en el documento maestro. Antes de piloto real, revisar normativa aplicable, menores y responsabilidades con asesoría jurídica. |
 
-**Reglas mínimas:** solo datos sintéticos en demo; no enviar expedientes reales a proveedores de IA; la identidad institucional se deriva de la sesión validada, no del campo `institution_id` enviado por el navegador; ocultar un botón nunca reemplaza autorización en API.
+**Reglas mínimas:** solo datos sintéticos en demo; no enviar expedientes reales a proveedores de IA; la identidad institucional se deriva de la sesión validada, no del campo `institution_id` enviado por el navegador; RLS habilitado como defensa en profundidad; ocultar un botón nunca reemplaza autorización en API.
 
 
 ## 11. Git, DevOps y operación
@@ -2605,7 +3741,7 @@ Tras un nuevo cierre se conserva la revisión anterior; la nueva versión del bo
 | **Revisión humana** | Comprobar sugerencias de IA antes de integrarlas; cada integrante debe poder explicar su código. |
 | **Registro de uso de IA** | Evidencia de fecha, integrante, herramienta, tarea, aporte, revisión y PR. Se planifica desde S1. |
 
-**Límite del asistente EDU-35 (HU-020):** solo documentación o métricas agregadas autorizadas, sin nombres ni notas individuales, sin SQL libre, sin escrituras ni ampliación de permisos. Debe indicar fuente, aceptar límites, manejar caída del servicio y evitar grupos pequeños que permitan identificar personas. Proveedor, presupuesto y obligatoriedad en el producto pendientes de confirmación. El uso de IA/automatización en el desarrollo se documenta conforme al enunciado.
+**Límite del asistente EDU-35 (HU-020):** solo documentación o métricas agregadas autorizadas, sin nombres ni notas individuales, sin SQL libre, sin escrituras ni ampliación de permisos. Debe indicar fuente, aceptar límites, manejar caída del servicio y evitar grupos pequeños que permitan identificar personas. **La obligatoriedad quedó resuelta el 14/12/2026: el asistente es Must y el proveedor aprobado es OpenRouter.** El presupuesto y la cuota se configuran en la cuenta del proveedor. El uso de IA/automatización en el desarrollo se documenta conforme al enunciado.
 
 
 ## 14. Indicadores y reglas de cálculo
@@ -2687,7 +3823,7 @@ Los ejemplos son inventados para explicar las reglas. Metas del documento maestr
 | EDU-31 · HU-017 — Boletín PDF | ReportLab, marca, revisión, checksum, descarga privada | 3, 6, 7, 10 |
 | EDU-32 · HT-004 — Pruebas y cloud | CI/CD, PaaS, HTTPS, E2E, backup/restore, smoke test | 10–12 |
 
-### Sprint 3 — Cierre y sustentación (25–31 diciembre)
+### Sprint 3 — Cierre (25–31 diciembre) y sustentación (4 de enero de 2027)
 
 | Actividad | Conceptos principales | Secciones |
 |---|---|---|
@@ -2700,7 +3836,7 @@ Los ejemplos son inventados para explicar las reglas. Metas del documento maestr
 |---|---|---|
 | EDU-33 — Importación CSV | Migración, deduplicación, validación, atomicidad | Should |
 | EDU-34 — Horarios y calendario | Bloques, conflictos, agenda de sesiones | Should |
-| EDU-35 — Asistente IA | LLM, grounding, cuotas, permisos, fallback | Should condicionado |
+| EDU-35 — Asistente IA | LLM, grounding, cuotas, permisos, fallback | Must (14/12/2026) |
 | EDU-36 — Boletines lote | PDF, lotes, revisión, descarga | Should |
 | EDU-39 — Convivencia y orientación | Datos sensibles, finalidad, seguimiento | Futuro |
 | EDU-40 — Certificados | Folio, verificación, autorización | Futuro |
@@ -2748,7 +3884,7 @@ Los ejemplos son inventados para explicar las reglas. Metas del documento maestr
 
 **¿Cuándo se puede marcar una tarea como Listo?** Al cumplir criterios de aceptación y DoD acordada; código escrito sin pruebas o PR revisado no basta.
 
-**¿Cuál es la fecha oficial de sustentación?** No está confirmada aquí. El 31 de diciembre es cierre interno propuesto. Verificar fecha y hora RIWI para cumplir el corte de commits.
+**¿Cuál es la fecha oficial de sustentación?** Confirmada para el **4 de enero de 2027** (decisión del 14/12/2026). La hora exacta está por confirmar con RIWI. El **30 de diciembre** es el cierre interno; el último commit debe quedar al menos dos horas antes del inicio oficial.
 
 ### Convenciones de términos (propuestas para HT-000)
 
@@ -2807,7 +3943,7 @@ Referencias sugeridas, no consultas externas realizadas en esta elaboración. Ve
 - Escalas, redondeo, recuperación, plazos, tratamiento de ausencias/tardanzas y condiciones de cierre.
 - Retención, archivo histórico, acceso de orientación y obligaciones jurídicas antes de usar datos reales.
 - Obligatoriedad del asistente IA, proveedor, límites y seguridad.
-- Disponibilidad de integrantes durante festividades, velocidad del equipo y fecha oficial de sustentación.
+- Velocidad del equipo y hora exacta de sustentación; la fecha quedó confirmada para el 4 de enero de 2027 y la IA del producto es obligatoria (OpenRouter).
 
 ### Cómo mantenerlo durante los tres sprints
 
@@ -2971,15 +4107,15 @@ Las decisiones ADR-001 a ADR-008 del maestro figuran por aprobar. Los nombres de
 
 ### Plan de ejecución y evidencias
 
-El roadmap del 11 de diciembre concreta la estimación preliminar del maestro. Planifica seis perfiles, 14 jornadas de seis horas en America/Bogota, 504 horas-persona brutas y 420 de foco estimadas. S1 prioriza EDU-8 (estándares); EDU-10 cubre modelo, contratos y arquitectura. Los identificadores EDU corresponden a Jira. HU identifica historias funcionales, HT tareas técnicas, EN entregables y CP casos de prueba.
+El roadmap del 11 de diciembre concreta la estimación preliminar del maestro. Planifica seis perfiles, 12 jornadas efectivas de seis horas en America/Bogota (sin 24 ni 31 de diciembre), 432 horas-persona brutas y 360 de foco estimadas. S1 prioriza EDU-8 (estándares); EDU-10 cubre modelo, contratos y arquitectura. Los identificadores EDU corresponden a Jira. HU identifica historias funcionales, HT tareas técnicas, EN entregables y CP casos de prueba.
 
 | Sprint propuesto | Objetivo y hito interno | Carga obligatoria |
 |---|---|---|
 | S1, 11–17 dic. | Revisar estándares, alcance, contratos y prototipo. H1 el 17. | 5 actividades, 23 SP |
-| S2, 18–24 dic. | Integrar el flujo del MVP, probarlo y desplegarlo por HTTPS. H2 el 24. | 20 actividades, 92 SP |
-| S3, 25–31 dic. | Trabajo efectivo desde el 28. Documentación, evidencias y defensa. H3 el 31. | 2 entregables, 8 SP |
+| S2, 18–23 dic. | Integrar el flujo del MVP, probarlo y desplegarlo por HTTPS. H2 el 23 (el 24 no se trabaja). | 20 actividades, 92 SP |
+| S3, 25–30 dic. | Trabajo efectivo desde el 28. Documentación, evidencias y defensa. H3 el 30 (el 31 no se trabaja). | 2 entregables, 8 SP |
 
-Los 27 elementos obligatorios suman 123 SP. Los 4 opcionales suman 20 SP. Los 6 futuros carecen de estimación inicial. Los SP expresan tamaño relativo. Confirmar disponibilidad del 24 y 31, capacidad de S2 y fecha oficial de sustentación. La congelación de commits se calcula con la hora oficial de RIWI.
+Los 27 elementos obligatorios suman 123 SP. Los 4 opcionales suman 20 SP. Los 6 futuros carecen de estimación inicial. Los SP expresan tamaño relativo. No se trabaja el 24 ni el 31 de diciembre. La sustentación quedó confirmada para el 4 de enero de 2027; la hora exacta y la capacidad de S2 siguen por confirmar. La congelación de commits se calcula con la hora oficial de RIWI.
 
 M1 representa PM/PO y QA funcional, M2 Scrum Master/DevOps y backend, M3 backend/arquitectura y seguridad, M4 frontend/UX, M5 full stack e integración, M6 datos/BD y QA. Son perfiles propuestos. Jira mantiene responsables, estados y sprints. El maestro sugería GitHub Projects antes de que el roadmap documentara Jira y Confluence para seguimiento.
 

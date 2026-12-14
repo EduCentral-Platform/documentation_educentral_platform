@@ -7,7 +7,7 @@ sidebar_label: "Modelo de datos"
 
 ## 10.1 Entidades principales (modelo lógico)
 
-Todas las entidades institucionales tienen `institution_id` salvo catálogos globales e identidad de cuenta. Las relaciones incluyen claves foráneas y, cuando aplique, referencias compuestas por institución e ID para impedir cruces entre tenants. UUID para identificadores públicos no sustituye autorización. Fechas con zona horaria coherente (almacenar UTC, mostrar America/Bogota).
+Todas las entidades institucionales tienen `institution_id` salvo catálogos globales e identidad de cuenta. Las relaciones incluyen claves foráneas y, cuando aplique, referencias compuestas por institución e ID para impedir cruces entre tenants. Se usa **UUID v4** para identificadores públicos y **RLS habilitado** como defensa en profundidad; el UUID no sustituye autorización. Fechas con zona horaria coherente (almacenar UTC, mostrar America/Bogota).
 
 | Entidad | Atributos relevantes | Restricciones principales |
 |---|---|---|

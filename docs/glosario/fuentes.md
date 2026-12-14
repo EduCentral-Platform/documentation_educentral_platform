@@ -32,7 +32,7 @@ Referencias sugeridas, no consultas externas realizadas en esta elaboración. Ve
 - Escalas, redondeo, recuperación, plazos, tratamiento de ausencias/tardanzas y condiciones de cierre.
 - Retención, archivo histórico, acceso de orientación y obligaciones jurídicas antes de usar datos reales.
 - Obligatoriedad del asistente IA, proveedor, límites y seguridad.
-- Disponibilidad de integrantes durante festividades, velocidad del equipo y fecha oficial de sustentación.
+- Velocidad del equipo y hora exacta de sustentación; la fecha quedó confirmada para el 4 de enero de 2027 y la IA del producto es obligatoria (OpenRouter).
 
 ## Cómo mantenerlo durante los tres sprints
 

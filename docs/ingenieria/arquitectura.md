@@ -22,7 +22,7 @@ flowchart TB
     S --> B[Generador PDF y CSV]
     S --> L[Auditoría]
     L --> P
-    S -. módulo opcional .-> I[Adaptador IA con datos permitidos]
+    S -. módulo IA .-> I[Adaptador IA con datos permitidos]
 ```
 
 ## 9.2 Stack recomendado
@@ -42,7 +42,7 @@ flowchart TB
 | Identidad | Argon2id para hash de contraseñas; sesión opaca server-side | Revocación inmediata y permisos actualizados | Proveedor OIDC si ya se domina |
 | PDF | ReportLab | Generación server-side sin navegador pesado | WeasyPrint según dependencias |
 | CSV | Módulo csv de Python | Importación/exportación sin dependencia innecesaria | pandas para procesamiento posterior |
-| IA opcional | API LLM mediante interfaz de proveedor | Consultas acotadas con contexto autorizado | Otro proveedor aprobado, o ayuda sin IA claramente etiquetada |
+| IA del producto (obligatoria) | API LLM mediante interfaz de proveedor | Consultas acotadas con contexto autorizado | Otro proveedor aprobado, o ayuda sin IA claramente etiquetada |
 | Testing | pytest, Vitest, Playwright | Pruebas de dominio, API, UI y extremo a extremo | Herramientas equivalentes dominadas |
 | Calidad | Ruff, ESLint, Prettier | Estilo y controles reproducibles | Configuración equivalente |
 | Contenedores | Docker y Docker Compose local | Entorno reproducible | Instalación directa documentada |
@@ -69,7 +69,7 @@ educentral/
 │   │   ├── repositories/  # acceso a datos con scope
 │   │   ├── models/        # modelos ORM
 │   │   ├── db/            # conexión y sesión
-│   │   └── integrations/  # PDF, CSV, IA opcional
+│   │   └── integrations/  # PDF, CSV, IA
 │   ├── migrations/
 │   ├── tests/
 │   └── pyproject.toml

@@ -9,7 +9,7 @@ sidebar_label: "Contexto del plan"
 
 **Fuente primaria del plan:** Roadmap de Confluence, consultado el 11 de diciembre de 2026. Las fechas se recuperaron de la representación HTML (la exportación Markdown de Confluence omitía sus elementos de calendario) y se contrastaron con los tres sprints de Jira. Se conservan las actividades, capacidad, hitos, perfiles y restricciones de la fuente. Se añaden contexto de negocio de la conversación, identificadores de consulta y recomendaciones RAG en secciones diferenciadas.
 
-**Estado:** planificación propuesta. Al verificar Jira el 2026-12-11 los tres sprints figuraban como futuros. Este documento no acredita trabajo ejecutado, aprobación del equipo ni una fecha oficial de sustentación. Consultar Jira para el estado operativo vigente.
+**Estado:** planificación propuesta. Al verificar Jira el 2026-12-11 los tres sprints figuraban como futuros. Este documento no acredita trabajo ejecutado. El 14/12/2026 el equipo confirmó la sustentación para el **4 de enero de 2027**, cerró **UUID v4** y **RLS habilitado**, y aprobó el asistente IA como Must. Consultar Jira para el estado operativo vigente y la sección [Arranque](/docs/arranque/) para las decisiones aprobadas.
 
 ## Producto y alcance
 

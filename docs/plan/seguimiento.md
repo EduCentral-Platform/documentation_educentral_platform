@@ -18,10 +18,11 @@ description: Material disponible del proyecto y próximos hitos de la planificac
 | Fecha objetivo | Hito | Detalle |
 |---|---|---|
 | 17 de diciembre de 2026 | Revisión de alcance, diseño y estándares | [Sprint 1](/docs/plan/sprint-1/) |
-| 24 de diciembre de 2026 | MVP integrado, probado y desplegado | [Sprint 2](/docs/plan/sprint-2/) |
-| 31 de diciembre de 2026 | Cierre interno y preparación de la sustentación | [Sprint 3](/docs/plan/sprint-3/) |
+| 23 de diciembre de 2026 | MVP integrado, probado y desplegado | [Sprint 2](/docs/plan/sprint-2/) |
+| 30 de diciembre de 2026 | Cierre interno y preparación de la sustentación | [Sprint 3](/docs/plan/sprint-3/) |
+| 4 de enero de 2027 | Sustentación | Fecha confirmada; hora exacta por confirmar con RIWI |
 
-El roadmap v1.0-rag propone estas fechas. Al corte indicado, la ejecución de los tres hitos está pendiente de verificación pública. El 31 de diciembre corresponde al cierre interno propuesto. La fecha oficial de sustentación sigue por confirmar. [Calendario y capacidad del equipo](/docs/plan/capacidad/).
+El roadmap v1.0-rag propone estas fechas. Al corte indicado, la ejecución de los tres hitos está pendiente de verificación pública. El 30 de diciembre corresponde al cierre interno. La sustentación quedó confirmada para el **4 de enero de 2027**. [Calendario y capacidad del equipo](/docs/plan/capacidad/).
 
 ## Referencias de trabajo
 
