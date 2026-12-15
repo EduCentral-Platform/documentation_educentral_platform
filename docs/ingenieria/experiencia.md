@@ -30,25 +30,35 @@ Diseño: sidebar en escritorio y navegación compacta en móvil; jerarquía clar
 
 ### Interfaz de inicio de sesión {#login}
 
-**EDU-14 · HU-001 · 2026-12-15** — Interfaz implementada. La autenticación sigue pendiente.
+**EDU-14 · HU-001 · 2026-12-15** — La interfaz está disponible en `/login`. La integración con la autenticación sigue pendiente.
+
+El [commit 558f3e2](https://github.com/EduCentral-Platform/educentral-platform/commit/558f3e2) de `feat/EDU-14-login-ui` incorpora el login sobre `feat/EDU-12-frontend-base`. React Router conserva la portada en `/` y carga el login por separado. Por debajo de 800 px, el panel ilustrado se oculta y el formulario ocupa una sola columna.
 
 La pantalla adapta el formulario y el panel ilustrado a escritorio, tableta y móvil. Conserva los colores, las dimensiones y la distribución del prototipo de EDU-11 e incorpora el logotipo, la ilustración SVG y las fuentes Inter originales.
 
-React Hook Form y Zod comprueban que ambos campos estén completos y que el correo institucional tenga un formato válido. El formulario permite navegar con el teclado, asocia cada mensaje de error con su campo y bloquea envíos repetidos durante la carga.
+React Hook Form y Zod comprueban que ambos campos estén completos y que el correo institucional tenga un formato válido. La contraseña requiere al menos ocho caracteres. El formulario permite navegar con el teclado, asocia cada mensaje de error con su campo y bloquea envíos repetidos durante la carga.
 
 #### Cómo probar la pantalla
 
-Desde la raíz del repositorio `educentral-platform`, con Node.js y npm instalados, ejecuta lo siguiente.
+Desde la raíz del repositorio `educentral-platform`, en la rama `feat/EDU-14-login-ui` y con Node.js 24 y npm instalados, ejecuta lo siguiente.
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Abre [la aplicación local](http://localhost:5173). Envía el formulario vacío para comprobar los mensajes de ambos campos. Después usa un correo sintético como `prueba@example.com` y una contraseña ficticia. El resultado esperado es «El inicio de sesión aún no está disponible».
+Abre [el login local](http://localhost:5173/login) o selecciona «Iniciar sesión» desde la portada. Usa solo datos ficticios.
 
-FastAPI solo expone el endpoint de salud. El formulario no transmite ni almacena credenciales y no simula accesos. Quedan pendientes la autenticación real, la creación y revocación de sesiones, la redirección por rol y el tratamiento de cuentas con varios roles. Los [contratos de API](/docs/ingenieria/api/) siguen en propuesta.
+| Acción | Resultado esperado |
+|---|---|
+| Enviar ambos campos vacíos | Aparece un mensaje por campo y el foco pasa al correo. |
+| Escribir un correo sin dominio y una contraseña de siete caracteres | Se indican los errores de formato y longitud mínima. |
+| Usar `prueba@example.com` y una contraseña ficticia de ocho caracteres o más | Aparece «El inicio de sesión aún no está disponible» y se mantiene la ruta `/login`. |
+
+Durante una solicitud, el botón muestra «Ingresando…». La interfaz también contempla el rechazo de credenciales con el mensaje «Datos incorrectos. Revisa el correo y la contraseña.» y el botón «Corregir datos».
+
+En esta rama, el backend solo expone el endpoint de salud. El formulario no transmite ni almacena credenciales y no simula accesos. Quedan pendientes la autenticación real, la creación y revocación de sesiones, la redirección por rol y el tratamiento de cuentas con varios roles. Los [contratos de API](/docs/ingenieria/api/) siguen en propuesta.
 
 #### Archivos principales
 
@@ -56,17 +66,19 @@ Rutas relativas a `frontend/src/` en el repositorio de código.
 
 | file_path | responsibility |
 |---|---|
-| `App.tsx` | Estructura principal y panel ilustrado |
-| `features/auth/LoginForm.tsx` | Formulario, mensajes y estado de envío |
-| `features/auth/login.ts` | Validaciones y servicio de autenticación pendiente de integración |
-| `features/auth/login.test.ts` | Pruebas unitarias de validación y servicio no disponible |
-| `index.css` | Estilos y adaptación a distintos tamaños de pantalla |
+| `router.tsx` | Ruta independiente y carga diferida de `/login` |
+| `features/login/LoginPage.tsx` | Marca, formulario y panel ilustrado |
+| `features/login/LoginForm.tsx` | Formulario, mensajes y estado de envío |
+| `features/login/login.ts` | Validaciones y servicio de autenticación pendiente de integración |
+| `features/login/login.test.ts` | Pruebas unitarias de validación y servicio no disponible |
+| `features/login/login.types.ts` | Tipos de credenciales, errores, resultados y propiedades del formulario |
+| `features/login/login.css` | Estilos y adaptación a distintos tamaños de pantalla |
 
 #### Verificaciones de la interfaz
 
-En el entorno local, desde `frontend/`, se ejecutaron `npm test` (Vitest, 8 de 8 pruebas aprobadas), `npm run lint` (ESLint sin errores), `npm run format:check` (Prettier conforme) y `npm run build` (TypeScript y compilación de producción correctos).
+En el entorno local, desde `frontend/`, se ejecutaron `npm test` (Vitest, 14 de 14 pruebas del frontend aprobadas, incluidas las 7 del login), `npm run lint` (ESLint sin errores), `npm run format:check` (Prettier conforme) y `npm run build` (TypeScript y compilación de producción correctos).
 
-En la revisión manual reportada se verificaron la adaptación de 320 a 1440 px, la navegación por teclado y el bloqueo de envíos duplicados. El [caso CP01](/docs/ingenieria/pruebas/) sigue pendiente porque requiere iniciar y cerrar una sesión real.
+En Chrome se verificaron el acceso desde la portada, la recarga de `/login`, los mensajes de validación y la distribución sin desbordamiento horizontal a 320, 390, 800 y 1360 px. En la revisión previa del formulario también se comprobaron la navegación por teclado y el bloqueo de envíos duplicados. El [caso CP01](/docs/ingenieria/pruebas/) sigue pendiente porque requiere iniciar y cerrar una sesión real.
 
 ## 12.2 Automatización funcional (respuesta a discovery 28)
 
