@@ -28,6 +28,46 @@ Los wireframes prioritarios son login, dashboard, configuración, asistencia, no
 
 Diseño: sidebar en escritorio y navegación compacta en móvil; jerarquía clara, formularios cortos, iconos con texto, componentes reutilizables, contraste suficiente, teclado y foco visible, mensajes de éxito/error, no depender solo del color. Branding institucional limitado a logo, nombre y color principal validado, sin duplicar el diseño por colegio.
 
+### Interfaz de inicio de sesión {#login}
+
+**EDU-14 · HU-001 · 2026-12-15** — Interfaz implementada. La autenticación sigue pendiente.
+
+La pantalla adapta el formulario y el panel ilustrado a escritorio, tableta y móvil. Conserva los colores, las dimensiones y la distribución del prototipo de EDU-11 e incorpora el logotipo, la ilustración SVG y las fuentes Inter originales.
+
+React Hook Form y Zod comprueban que ambos campos estén completos y que el correo institucional tenga un formato válido. El formulario permite navegar con el teclado, asocia cada mensaje de error con su campo y bloquea envíos repetidos durante la carga.
+
+#### Cómo probar la pantalla
+
+Desde la raíz del repositorio `educentral-platform`, con Node.js y npm instalados, ejecuta lo siguiente.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Abre [la aplicación local](http://localhost:5173). Envía el formulario vacío para comprobar los mensajes de ambos campos. Después usa un correo sintético como `prueba@example.com` y una contraseña ficticia. El resultado esperado es «El inicio de sesión aún no está disponible».
+
+FastAPI solo expone el endpoint de salud. El formulario no transmite ni almacena credenciales y no simula accesos. Quedan pendientes la autenticación real, la creación y revocación de sesiones, la redirección por rol y el tratamiento de cuentas con varios roles. Los [contratos de API](/docs/ingenieria/api/) siguen en propuesta.
+
+#### Archivos principales
+
+Rutas relativas a `frontend/src/` en el repositorio de código.
+
+| file_path | responsibility |
+|---|---|
+| `App.tsx` | Estructura principal y panel ilustrado |
+| `features/auth/LoginForm.tsx` | Formulario, mensajes y estado de envío |
+| `features/auth/login.ts` | Validaciones y servicio de autenticación pendiente de integración |
+| `features/auth/login.test.ts` | Pruebas unitarias de validación y servicio no disponible |
+| `index.css` | Estilos y adaptación a distintos tamaños de pantalla |
+
+#### Verificaciones de la interfaz
+
+En el entorno local, desde `frontend/`, se ejecutaron `npm test` (Vitest, 8 de 8 pruebas aprobadas), `npm run lint` (ESLint sin errores), `npm run format:check` (Prettier conforme) y `npm run build` (TypeScript y compilación de producción correctos).
+
+En la revisión manual reportada se verificaron la adaptación de 320 a 1440 px, la navegación por teclado y el bloqueo de envíos duplicados. El [caso CP01](/docs/ingenieria/pruebas/) sigue pendiente porque requiere iniciar y cerrar una sesión real.
+
 ## 12.2 Automatización funcional (respuesta a discovery 28)
 
 | Disparador | Acción automatizada | Control |

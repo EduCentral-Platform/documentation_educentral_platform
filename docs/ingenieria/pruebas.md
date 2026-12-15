@@ -15,7 +15,7 @@ Todos los casos están **pendientes de ejecución**. Agregar resultado observado
 
 | ID | HU/Req | Escenario | Resultado esperado |
 |---|---|---|---|
-| CP01 | HU-001 | Credencial válida e inválida; logout | Sesión válida; errores genéricos; sesión revocada |
+| CP01 | HU-001 | Credencial válida e inválida; logout | Sesión válida; errores genéricos; sesión revocada. Ver [verificaciones parciales de la interfaz](/docs/ingenieria/experiencia/#login). |
 | CP02 | HU-003 | Crear rol personalizado y asignar dos roles | Permisos delegables efectivos sin escalamiento |
 | CP03 | HU-004 | Desactivar usuario / último admin | Usuario sin acceso; último admin protegido |
 | CP04 | HU-005/006 | CRUD y referencia inválida | Datos válidos persisten, inválidos se rechazan |
