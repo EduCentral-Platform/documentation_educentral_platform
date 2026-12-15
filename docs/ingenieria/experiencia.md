@@ -80,6 +80,46 @@ En el entorno local, desde `frontend/`, se ejecutaron `npm test` (Vitest, 14 de 
 
 En Chrome se verificaron el acceso desde la portada, la recarga de `/login`, los mensajes de validación y la distribución sin desbordamiento horizontal a 320, 390, 800 y 1360 px. En la revisión previa del formulario también se comprobaron la navegación por teclado y el bloqueo de envíos duplicados. El [caso CP01](/docs/ingenieria/pruebas/) sigue pendiente porque requiere iniciar y cerrar una sesión real.
 
+### Gestión de usuarios institucionales {#usuarios}
+
+**EDU-17 · HU-004 · 2026-12-15** — Interfaz implementada en la rama local `feat/EDU-17-institution-users`. La integración con los servicios de usuarios y roles y la revisión del código siguen pendientes.
+
+En **Inicio**, selecciona **Gestionar usuarios**. El enlace aparece cuando la sesión concede `users.manage` con alcance institucional. También puedes abrir [el directorio local](http://localhost:5173/admin/usuarios) con el frontend en ejecución. La ruta directa comprueba el mismo permiso antes de consultar usuarios.
+
+#### Acceso y sesión
+
+La cabecera muestra el nombre de la persona autenticada y el panel identifica la institución activa. La vista administrativa no incluye el botón «Iniciar sesión».
+
+| Situación | Comportamiento esperado |
+|---|---|
+| Se está consultando la sesión | Se muestra «Verificando acceso…» y no se habilitan acciones. |
+| Sesión sin institución activa | Se informa que falta una membresía activa. |
+| La API responde 401 | Se redirige a `/login`, incluso si la sesión expira durante una operación. |
+| Falta el permiso institucional o la consulta responde 403 | Se muestra «Acceso restringido». La persona permanece en la vista. |
+| Falla la conexión o el servidor al verificar el acceso | Se ofrece **Reintentar** sin asumir que la sesión terminó. |
+
+#### Administrar una membresía
+
+1. Comprueba la institución activa. El directorio muestra hasta 50 personas por página, con nombre, correo, cantidad de roles y estado de la membresía.
+2. En **Agregar usuario**, elige **Crear una cuenta** para registrar nombre completo, correo y contraseña inicial de 12 a 256 caracteres. Para **Vincular una cuenta existente**, utiliza el correo y el comprobante de un solo uso emitido para esa cuenta e institución.
+3. Abre la ficha desde la fila de la persona. Selecciona los roles y pulsa **Guardar roles**. Consultar el catálogo requiere además `roles.manage` con alcance institucional. Si faltan roles ya asignados en el catálogo, la interfaz bloquea el reemplazo para evitar perder asignaciones.
+4. Para retirar el acceso, selecciona **Desactivar membresía** y confirma la institución y la persona. Una membresía inactiva ofrece **Reactivar membresía**. Estas acciones afectan al vínculo institucional y conservan la identidad global.
+
+La vista adapta las pantallas de Administración, Roles y permisos y Configuración del [prototipo HT-006](/docs/ingenieria/prototipo-ui-ux/). El directorio y los diálogos de alta, ficha y confirmación amplían el prototipo. Mantienen visible el contexto institucional y permiten volver a la misma página del listado. En móvil, las filas se reorganizan para conservar el correo y el estado sin desplazamiento horizontal.
+
+#### Contrato y límites de la integración
+
+El módulo `frontend/src/features/users/` usa el cliente compartido y el [contrato OpenAPI de EDU-10](/edu10/openapi.yaml), todavía en revisión. Las rutas siguientes usan el prefijo `/api/v1`. La sesión determina la institución. Las escrituras incluyen `X-CSRF-Token`.
+
+| Operación | Contrato de referencia |
+|---|---|
+| Sesión, institución y permisos efectivos | `GET /auth/me` |
+| Listado paginado y alta o vinculación | `GET /users`, `POST /users` |
+| Consulta, reactivación y desactivación | `GET`, `PATCH` y `DELETE /users/{id}` con el identificador de membresía |
+| Catálogo y reemplazo de roles | `GET /roles`, `PUT /users/{id}/roles` |
+
+La edición se limita al estado y los roles. El contrato actual no contempla cambios de nombre o correo, búsqueda por texto ni filtros adicionales. Falta integrar el catálogo de HU-003 y validar con el backend la unicidad del correo, el aislamiento institucional, la revocación de sesiones y la protección del último administrador. Consulta la [evidencia parcial de CP03](/docs/ingenieria/pruebas/#cp03).
+
 ## 12.2 Automatización funcional (respuesta a discovery 28)
 
 | Disparador | Acción automatizada | Control |

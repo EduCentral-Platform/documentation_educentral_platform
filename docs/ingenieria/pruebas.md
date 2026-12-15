@@ -17,7 +17,7 @@ Todos los casos están **pendientes de ejecución**. Agregar resultado observado
 |---|---|---|---|
 | CP01 | HU-001 | Credencial válida e inválida; logout | Sesión válida; errores genéricos; sesión revocada. Ver [verificaciones parciales de la interfaz](/docs/ingenieria/experiencia/#login). |
 | CP02 | HU-003 | Crear rol personalizado y asignar dos roles | Permisos delegables efectivos sin escalamiento |
-| CP03 | HU-004 | Desactivar usuario / último admin | Usuario sin acceso; último admin protegido |
+| CP03 | HU-004 | Desactivar usuario / último admin | Usuario sin acceso; último admin protegido. Ver [verificación parcial](#cp03). |
 | CP04 | HU-005/006 | CRUD y referencia inválida | Datos válidos persisten, inválidos se rechazan |
 | CP05 | HU-007 | Docente consulta otro grupo | API deniega sin exponer información |
 | CP06 | HT-003 | Usuario institución A accede a estudiante B por ID | Denegado, sin lectura ni mutación |
@@ -49,6 +49,21 @@ Todos los casos están **pendientes de ejecución**. Agregar resultado observado
 | CP32 | HU-020 (S) | FAQ, métrica, dato ajeno, prompt malicioso y caída | Fuente, scope, rechazo y fallback correcto |
 | CP33 | HU-021 (S) | Lote de boletines | Archivos correctos, protegidos y fallos identificados |
 | CP34 | Flujo E2E | Login → configuración → estudiante → asistencia → nota → cierre → informe/boletín | Flujo completo persistido y auditado |
+
+### CP03 · Gestión de usuarios institucionales {#cp03}
+
+**Verificación parcial del frontend · 2026-12-15.** En la rama local `feat/EDU-17-institution-users` pasaron las 29 pruebas de Vitest del frontend, incluidas 15 del módulo de usuarios. También pasaron ESLint, Prettier y la compilación de TypeScript y Vite.
+
+En Chrome se comprobó el [directorio de usuarios](/docs/ingenieria/experiencia/#usuarios) a 320, 390, 800 y 1360 px. El servicio local devolvió 500 al verificar la sesión. La interfaz mantuvo la ruta y ofreció reintentar. Para comprobar los demás escenarios se interceptaron las respuestas en el navegador con datos sintéticos.
+
+| Escenario | Evidencia del frontend |
+|---|---|
+| Sesión y permisos | Redirección ante 401, acceso restringido ante 403 y ausencia de consultas al directorio sin permiso. |
+| Alta y vinculación | Validación de campos, lista vacía y envío de los datos correspondientes a cada modalidad. Vitest comprobó el mensaje para `DUPLICATE`. |
+| Roles y estado | Asignación de roles, omisión del catálogo sin permiso, confirmación de desactivación y reactivación. |
+| Último administrador | Ante `LAST_ADMIN`, la ficha pide asignar otro administrador y no anuncia una desactivación exitosa. |
+
+**Para cerrar CP03**, repetir con sesiones reales de prueba en dos instituciones. Verificar que la desactivación invalida el acceso a la institución afectada, que no modifica la otra membresía y que el servidor impide retirar al último administrador tanto por desactivación como por cambio de roles. Comprobar la persistencia después de recargar.
 
 ## 16.3 Criterios de aceptación de la release
 
