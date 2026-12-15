@@ -1,0 +1,43 @@
+---
+title: Prototipo UI/UX y flujos
+sidebar_label: Prototipo UI/UX
+description: Evidencia interactiva de EDU-11 (HT-006) y guía de revisión de los recorridos académicos de EduCentral.
+---
+
+**EDU-11 · HT-006 · Sprint 1 · Evidencia entregada el 2026-12-14.**
+
+El prototipo permite revisar cómo administración, docencia y rectoría recorren el flujo académico del MVP. La vista utiliza el HTML entregado como evidencia de diseño, con datos ficticios y acciones simuladas.
+
+## Prototipo interactivo
+
+Usa **Dispositivo** para alternar entre escritorio y móvil, **Zonas** para localizar las acciones disponibles y **Guía** para consultar el recorrido incluido en el prototipo.
+
+<a href="/edu11/EduCentral_HT006.html" target="_blank" rel="noopener noreferrer">Abrir el prototipo en una pestaña nueva</a>
+
+<iframe
+  title="Prototipo interactivo de EduCentral para EDU-11"
+  src="/edu11/EduCentral_HT006.html"
+  sandbox="allow-scripts"
+  style={{display: 'block', width: '100%', height: '80vh', minHeight: '30rem', marginTop: '1rem', border: '1px solid var(--ifm-toc-border-color)', borderRadius: 'var(--ifm-global-radius)'}}
+/>
+
+## Recorrido de revisión
+
+Este recorrido sigue el diseño del [caso CP34](/docs/ingenieria/pruebas/). Sus resultados corresponden a la simulación del prototipo.
+
+1. **Administración.** Desde **Ingreso**, selecciona el perfil administrador, revisa la sede y la jornada y guarda la asignación docente. Comprueba que se muestre el estado de asignación guardada.
+2. **Docencia.** Cambia al perfil docente, entra a **Pasar lista**, guarda un borrador, completa los estados y confirma. Usa **Corregir** para revisar cómo se registra el motivo.
+3. **Calificaciones.** Abre **+ Nota**, revisa el error de escala y guarda una nota válida. En el escenario de la guía, un examen de 3,0 y un taller de 4,0 dan 3,4.
+4. **Rectoría.** En **Revisar cierre**, prueba el bloqueo por nota faltante desde el panel de rectoría. En el escenario completo, cierra el periodo, abre el boletín, reabre con motivo y vuelve a cerrar para comparar las revisiones 01 y 02.
+5. **Informes.** Desde el panel de rectoría, revisa las sesiones vencidas y la exportación CSV simulada. Cambia de institución desde **Perfiles** para ver el estado **N/D**.
+
+## Criterios de revisión
+
+| Criterio | Evidencia o comprobación |
+|---|---|
+| Pantallas y navegación | Contrastar los recorridos anteriores con la [matriz de pantallas de UX](/docs/ingenieria/experiencia/) e identificar la cobertura del HTML antes de aprobar el diseño. |
+| Diseño adaptable | Repetir asistencia y calificaciones en **Escritorio** y **Móvil**. Comprobar que los controles y mensajes se puedan leer y accionar en ambos tamaños. |
+| Estados de interfaz | Revisar borrador y confirmación en asistencia, error de escala en notas, bloqueo de cierre y métricas **N/D**. |
+| Accesibilidad | Recorrer los controles con Tab y Mayús + Tab, comprobar el foco visible y activar las acciones con Enter o Espacio. Revisar el contraste y que los errores se entiendan por su texto. |
+
+El [seguimiento público](/docs/plan/seguimiento/) registra la entrega y las revisiones pendientes. Para el cierre de EDU-11 aplica el [checklist DoD](/docs/arranque/checklist-dod-pr/), incluida la aprobación del PO y el registro de evidencia en Jira. La autenticación, los permisos, la persistencia y las descargas se validan en el MVP con las [pruebas de aceptación](/docs/ingenieria/pruebas/).

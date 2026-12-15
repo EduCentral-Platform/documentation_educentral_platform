@@ -13,6 +13,12 @@ description: Material disponible del proyecto y próximos hitos de la planificac
 | [Glosario](/docs/glosario/) | Definiciones compartidas y ejemplos de los indicadores académicos. |
 | [Documentación oficial](/docs/oficial/) | Estado de publicación del enunciado y de los documentos técnicos finales. |
 
+## Evidencia entregada
+
+| Fecha | Actividad | Evidencia | Estado |
+|---|---|---|---|
+| 2026-12-14 | EDU-11 (HT-006) — Prototipo UI/UX y flujos en Figma | [Prototipo interactivo y guía de revisión](/docs/ingenieria/prototipo-ui-ux/). | Prototipo entregado. Pendientes la revisión del PO y la comprobación de los estándares de HT-001, según la evidencia adjunta. |
+
 ## Hitos previstos
 
 | Fecha objetivo | Hito | Detalle |
