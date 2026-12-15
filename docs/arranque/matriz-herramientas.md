@@ -44,6 +44,7 @@ Las versiones exactas se fijan en **`uv.lock`** (Python) y **`package-lock.json`
 | Diseño | Google Stitch | Exploración de UI | — | Alfredo / Dilan |
 | Nube | AWS (cuenta trial) | Despliegue (HT-008) | Por validar | SM / DevOps |
 | IA | OpenRouter | Proveedor del asistente | — | Equipo |
+| Desarrollo | Graphify (`graphifyy`) | Grafo de conocimiento del repo (`graphify-out/`); consultas `query/path/explain/def` | Fijada en `uv.lock` (dev) | Equipo |
 | Documentación | Docusaurus | Portal documental | 3.10.2 | PO / SM |
 
 ## 2. Catálogo de módulos y responsables

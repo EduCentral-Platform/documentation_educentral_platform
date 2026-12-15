@@ -122,6 +122,7 @@ Las versiones exactas se **fijan en lockfiles** (`uv.lock`, `package-lock.json`)
 | Diseño | Figma y Google Stitch. |
 | Nube | AWS (cuenta trial, pendiente HT-008). |
 | IA | OpenRouter. |
+| Grafo del código | **Graphify** (`graphifyy`, dev): grafo AST versionado en `graphify-out/`; se regenera con `make graph` tras cambios de código. Ver [Graphify](/docs/ingenieria/graphify/). |
 
 Matriz detallada con responsables: [Matriz de herramientas, módulos y responsables](/docs/arranque/matriz-herramientas/).
 
