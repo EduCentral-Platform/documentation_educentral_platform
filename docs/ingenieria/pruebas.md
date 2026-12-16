@@ -11,7 +11,7 @@ Unitarias: cálculo, validaciones, permisos y transiciones. Integración: API + 
 
 ## 16.2 Matriz inicial de casos
 
-Todos los casos están **pendientes de ejecución**. Agregar resultado observado al ejecutar.
+La tabla describe el resultado esperado. Las verificaciones parciales y los resultados observados se registran debajo.
 
 | ID | HU/Req | Escenario | Resultado esperado |
 |---|---|---|---|
@@ -64,6 +64,58 @@ En Chrome se comprobó el [directorio de usuarios](/docs/ingenieria/experiencia/
 | Último administrador | Ante `LAST_ADMIN`, la ficha pide asignar otro administrador y no anuncia una desactivación exitosa. |
 
 **Para cerrar CP03**, repetir con sesiones reales de prueba en dos instituciones. Verificar que la desactivación invalida el acceso a la institución afectada, que no modifica la otra membresía y que el servidor impide retirar al último administrador tanto por desactivación como por cambio de roles. Comprobar la persistencia después de recargar.
+
+### EDU-32 · HT-004 · Validación local {#ht-004}
+
+**Ejecución del 2026-12-16.** Los controles de esta sección corresponden al ambiente local. La matriz se apoya en la numeración oficial de este capítulo cuando hay una correspondencia directa.
+
+Se probó una copia limpia de [`7ef1d79`](https://github.com/EduCentral-Platform/educentral-platform/commit/7ef1d79e3c0130200817540b5afbdb5d1248535b). Entorno temporal con PostgreSQL 16, FastAPI y Vite en loopback. Docker Compose se validó por configuración. Los servicios se ejecutaron fuera de contenedores debido a la falta de acceso local al motor Docker.
+
+| Control | Resultado observado |
+| --- | --- |
+| Instalación reproducible | Pasaron `uv sync --locked` y `npm ci`. |
+| Base vacía | Alembic llegó a `0002_identity_and_auth (head)`. |
+| Backend | 22 pruebas pytest aprobadas con PostgreSQL 16, sin omitidas. Ruff lint y formato aprobados. |
+| Identidad y autorización | La suite cubrió login, rotación de sesión al cambiar de institución, logout, CSRF, aislamiento entre instituciones, rechazo de delegación indebida y desactivación de un rol asignado. |
+| Frontend | ESLint, Prettier y compilación aprobados. Pasaron 2 pruebas Vitest existentes. |
+| Proxy HTTP | La página devolvió el título EduCentral, el healthcheck respondió 200 y el listado de roles sin sesión respondió 401. |
+| Recuperación local | El healthcheck por el proxy pasó de 200 a 503 y volvió a 200 tras reiniciar la base, con los mismos procesos de API y Vite. |
+| Datos sintéticos | El recuento se mantuvo en 2 instituciones, 4 usuarios y 6 roles antes y después de la interrupción. |
+
+Extracto sanitizado de la ejecución:
+
+```text
+0002_identity_and_auth (head)
+22 passed in 2.89s
+Instituciones|usuarios sintéticos|roles antes: 2|4|6
+Healthcheck por proxy antes: 200
+Roles sin sesión por proxy: 401
+Healthcheck por proxy con PostgreSQL detenido: 503
+Healthcheck por proxy después: 200
+Instituciones|usuarios sintéticos|roles después: 2|4|6
+```
+
+#### Matriz Must de trabajo
+
+| Caso | Escenario | Resultado esperado | Estado inicial |
+| --- | --- | --- | --- |
+| CP01 | Iniciar sesión, consultar el perfil y cerrar sesión con una cuenta sintética. | La sesión válida obtiene su perfil y la sesión cerrada pierde acceso. | pytest en main. Falta recorrido autenticado en navegador. |
+| Aislamiento de sesión | Cambiar de institución con una cuenta habilitada en ambas y comprobar aislamiento. | La sesión cambia de contexto. La sesión anterior y los recursos de la otra institución quedan fuera de alcance. | pytest de cambio de institución en main. Falta evidencia de navegador y aislamiento en cada flujo Must. |
+| CP02 · parcial | Crear y editar un rol, denegar una delegación indebida y desactivar un rol asignado. | Se conserva la referencia y desaparecen sus permisos efectivos. | pytest con PostgreSQL en main. Falta recorrido autenticado en navegador. |
+| Contexto académico | Preparar sede, jornada, grupo, periodo, matrícula, asignación y sesión esperada. | Solo aparecen recursos vigentes de la institución activa y dentro del alcance del usuario. | Pendiente de historias Must. |
+| Asistencia | Guardar borrador, confirmar y reenviar la misma sesión. | Se distingue borrador de confirmación y queda un registro por sesión y matrícula. | Pendiente de EDU-23 y EDU-24 y de sus dependencias. |
+| Pendientes e informes | Consultar sesiones vencidas por sede y jornada y exportar con un usuario autorizado. | Las canceladas quedan fuera del denominador. La exportación respeta permisos y filtros institucionales. | Pendiente de historias Must. |
+| Calificaciones | Guardar notas ponderadas y dejar un componente obligatorio sin nota. | Se conserva el faltante y el cálculo redondea al final cuando se completa. | Pendiente de historias Must. |
+| Cierre y boletines | Intentar cerrar con notas faltantes, completar, cerrar, emitir PDF y volver a cerrar tras reabrir. | El primer cierre se rechaza. La revisión histórica conserva el PDF previo y las descargas son privadas. | Pendiente de historias Must. |
+| CP34 | Ejecutar el recorrido desde inicio de sesión hasta informe y boletín. | Cada perfil actúa dentro de su alcance y el resultado esperado se obtiene por HTTPS. | Pendiente del flujo Must integrado. |
+| Recuperación | En un entorno de prueba, interrumpir PostgreSQL y restablecerlo. Verificar una operación con datos sintéticos después de recuperar. | La API informa indisponibilidad, vuelve a responder y conserva los datos confirmados. | Compose verifica 503 y recuperación HTTP. Falta ensayo en cloud y comprobación de datos. |
+
+#### Pendientes para el cierre
+
+- Integrar el login de la SPA y ejecutar Playwright con sesión real. Completar CP34 y adjuntar el resultado de cada caso Must. La prueba del proxy se ejecutó por HTTP con curl.
+- Publicar por HTTPS y verificar dos instituciones y cuentas demo en el ambiente desplegado. Registrar los resultados de CI para el mismo SHA.
+- Ejecutar CP27 y CP28 en el entorno de pruebas cloud. Registrar persistencia, restauración y tiempo de recuperación. [Plan de despliegue](/docs/ingenieria/operacion/#153-despliegue-cloud).
+- Resolver los defectos críticos encontrados y enlazar el PR revisado y la evidencia en EDU-32.
 
 ## 16.3 Criterios de aceptación de la release
 
