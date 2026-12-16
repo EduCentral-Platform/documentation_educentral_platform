@@ -30,8 +30,8 @@ API REST versionada bajo `/api/v1`; OpenAPI generado por FastAPI y revisado con 
 | PATCH /enrollments/{id} | Actualizar vigencia/estado | Administración |
 | GET, POST /grade-levels ; /groups ; /subjects ; /periods | Catálogos y periodos | Administración |
 | GET, PATCH, DELETE /grade-levels/{id} ; /groups/{id} ; /subjects/{id} ; /periods/{id} | CRUD controlado de catálogos | Administración |
-| GET, POST /assignments | Listar/crear asignaciones | Alcance y permiso |
-| PATCH, DELETE /assignments/{id} | Editar/desactivar asignaciones | Administración |
+| GET, POST /assignments | Listar/crear asignaciones docentes | `assignments.read` (filtrado por alcance) / `assignments.manage` |
+| GET, PATCH, DELETE /assignments/{id} | Consultar, actualizar vigencia o desactivar asignación | `assignments.read` / `assignments.manage` |
 | GET, POST /class-sessions | Listar/programar sesiones | Alcance y permiso |
 | PATCH /class-sessions/{id} | Modificar/cancelar sesión no confirmada | Administración |
 | GET /class-sessions/{id}/attendance | Lista vigente y registros | Docente asignado/lectura autorizada |
@@ -54,6 +54,24 @@ API REST versionada bajo `/api/v1`; OpenAPI generado por FastAPI y revisado con 
 | POST /imports/{id}/confirm | Confirmar importación (S) | Gestión estudiantes |
 | POST /assistant/query | Consultar IA (M, EDU-35) | Autenticado y scope |
 | GET /health | Estado mínimo para despliegue | Público, sin datos internos sensibles |
+
+### Asignaciones docentes {#asignaciones-docentes}
+
+El contrato detallado está en [OpenAPI EDU-10](/edu10/openapi.yaml), sección `assignments`. Es una referencia contractual; no implica que las rutas estén implementadas o disponibles en el backend.
+
+| Método y ruta | Permiso | Entrada y resultado relevante |
+|---|---|---|
+| `GET /assignments` | `assignments.read` | Paginación `limit`/`offset`; filtros opcionales `group_id`, `subject_id`, `at` (fecha). El servicio filtra filas según alcance autorizado. |
+| `POST /assignments` | `assignments.manage` | `teacher_membership_id`, `group_id`, `subject_id`, `start_date` y `end_date` opcional/null; responde `201 Assignment`. Requiere CSRF. |
+| `GET /assignments/{id}` | `assignments.read` | Devuelve `Assignment` solo si el recurso está autorizado; el servicio deniega referencias no visibles. |
+| `PATCH /assignments/{id}` | `assignments.manage` | `AssignmentPatch` solo permite cambiar `end_date` (fecha o null); responde `200 Assignment`. Requiere CSRF. |
+| `DELETE /assignments/{id}` | `assignments.manage` | Desactiva lógicamente la asignación; responde `204`. Requiere CSRF. |
+
+`Assignment` contiene `id`, `teacher_membership_id`, `group_id`, `subject_id`, `start_date`, `end_date` y `status` (`active`/`inactive`). La institución se determina por la sesión, no por un `institution_id` enviado por el cliente. Las referencias deben validarse en el servidor y pertenecer al alcance institucional permitido.
+
+La UI necesita además `GET /groups` y `GET /subjects` con `catalog.read`, y usa `GET /users` para mostrar membresías, contrato que requiere `users.manage`. El contrato actual no especifica un endpoint dedicado para enumerar docentes; por ello el servidor debe validar `teacher_membership_id` al crear. Si el permiso de catálogo o usuarios falta, el frontend no habilita el formulario de alta. No considerar la selección visual ni la ruta del frontend como autorización.
+
+Los errores esperados incluyen `401` sin sesión, `403` sin permiso, `404` para recurso no visible/inexistente, `409` para conflicto de asignación y `422` para entrada inválida; el frontend presenta mensajes seguros y conserva los datos del formulario cuando una mutación falla. La autorización, la consulta filtrada por asignación/dirección vigente y la denegación de acceso por ID ajeno son responsabilidad del backend.
 
 DELETE representa desactivación lógica cuando existen referencias o historial; en periodos cerrados y datos confirmados se rechaza eliminación. Listados con paginación y límites (propuesta: 50 por defecto, 100 máximo), filtros permitidos y orden estable. Respuestas estándar: 200/201/204 según acción, 401 sin sesión, 403 sin permiso, 404 para recurso no visible, 409 conflicto de estado o duplicado, 422 entrada inválida, 429 límite y 500 error interno sin traza expuesta.
 
