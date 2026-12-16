@@ -19,7 +19,7 @@ Todos los casos están **pendientes de ejecución**. Agregar resultado observado
 | CP02 | HU-003 | Crear rol personalizado y asignar dos roles | Permisos delegables efectivos sin escalamiento |
 | CP03 | HU-004 | Desactivar usuario / último admin | Usuario sin acceso; último admin protegido. Ver [verificación parcial](#cp03). |
 | CP04 | HU-005/006 | CRUD y referencia inválida | Datos válidos persisten, inválidos se rechazan |
-| CP05 | HU-007 | Docente consulta otro grupo | API deniega sin exponer información |
+| CP05 | HU-007 | CRUD de asignación; docente consulta otro grupo; acceso por ID ajeno | Mutaciones válidas persisten; cursos filtrados y recurso ajeno denegado sin exponer datos. Ver [verificación parcial](#cp05). |
 | CP06 | HT-003 | Usuario institución A accede a estudiante B por ID | Denegado, sin lectura ni mutación |
 | CP07 | HU-008/009 | Dos sesiones en día y reenvío de lote | Bloques válidos; cero duplicados |
 | CP08 | HU-010 | Confirmación con estudiante sin estado | Rechazo; borrador preservado |
@@ -64,6 +64,20 @@ En Chrome se comprobó el [directorio de usuarios](/docs/ingenieria/experiencia/
 | Último administrador | Ante `LAST_ADMIN`, la ficha pide asignar otro administrador y no anuncia una desactivación exitosa. |
 
 **Para cerrar CP03**, repetir con sesiones reales de prueba en dos instituciones. Verificar que la desactivación invalida el acceso a la institución afectada, que no modifica la otra membresía y que el servidor impide retirar al último administrador tanto por desactivación como por cambio de roles. Comprobar la persistencia después de recargar.
+
+### CP05 · Asignaciones docentes {#cp05}
+
+**Verificación parcial del frontend · 2026-12-16.** En `educentral-platform`, rama `feat/EDU-20-teacher-assignments`, commit `167a744`, pasaron `tsc --noEmit`, ESLint, Vitest (34 pruebas), Prettier y el build de Vite. Las pruebas añadidas validan filtros, esquemas de fechas/identificadores, métodos y rutas CRUD según OpenAPI, cookies/CSRF y presentación segura de errores 403/404. La interfaz incluye lista paginada, filtros por grupo/materia/fecha, alta, detalle, cambio de vigencia y desactivación confirmada.
+
+Estas pruebas no demuestran persistencia ni autorización de servidor. El checkout backend revisado no registra rutas `/assignments`; no se pudo ejecutar una integración real ni confirmar disponibilidad de grupos, materias y membresías en servicio. Jira mantiene EDU-60 (datos), EDU-61 (backend) y EDU-62 (frontend) en **Por hacer**.
+
+| Criterio | Evidencia frontend | Verificación pendiente |
+|---|---|---|
+| CRUD de asignaciones | Cliente usa `GET/POST /assignments`, `GET/PATCH/DELETE /assignments/{id}` y contratos documentados; formulario actualiza únicamente `end_date`, campo editable del `AssignmentPatch`. | Persistencia, conflictos, validación de referencias y semántica de desactivación en API real. |
+| Solo cursos autorizados | La lista presenta las filas que responde la API; la pantalla no finge autorización local. | Backend debe filtrar por permisos/institución; validar docente y acceso con cuentas y sesiones reales. |
+| Denegación de ID ajeno | El detalle consulta el endpoint por ID y la UI traduce 403/404 sin presentar payload privado. | Probar con dos instituciones/docentes y confirmar que el servidor deniega lecturas y mutaciones por ID ajeno. |
+
+**Para cerrar CP05**, ejecutar el flujo integrado con API disponible: alta, consulta, cambio de vigencia y desactivación; luego consultar como docente asignado y no asignado, y repetir la consulta directa por ID desde otra institución. Confirmar que el backend filtra cursos autorizados, devuelve denegación sin datos y valida que docente, grupo y materia pertenezcan al contexto permitido. Registrar evidencia sanitizada y el PR revisado.
 
 ## 16.3 Criterios de aceptación de la release
 

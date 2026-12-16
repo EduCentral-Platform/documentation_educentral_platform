@@ -120,6 +120,18 @@ El módulo `frontend/src/features/users/` usa el cliente compartido y el [contra
 
 La edición se limita al estado y los roles. El contrato actual no contempla cambios de nombre o correo, búsqueda por texto ni filtros adicionales. Falta integrar el catálogo de HU-003 y validar con el backend la unicidad del correo, el aislamiento institucional, la revocación de sesiones y la protección del último administrador. Consulta la [evidencia parcial de CP03](/docs/ingenieria/pruebas/#cp03).
 
+### Asignación de docentes {#asignaciones}
+
+**EDU-20 · HU-007 · 2026-12-16** — La interfaz React/TypeScript y el cliente API están implementados en `feat/EDU-20-teacher-assignments`, commit `167a744`. EDU-20 continúa **En curso** en Jira. EDU-17 está **Lista**; EDU-18, EDU-60 (datos), EDU-61 (backend) y EDU-62 (frontend) figuran **Por hacer**. La integración real queda pendiente: el backend del checkout revisado no registra rutas de asignaciones.
+
+La página se abre en `/admin/asignaciones` y el enlace desde Inicio aparece con `assignments.read` o `assignments.manage` de alcance institucional. La lectura lista únicamente las filas que devuelve el servidor. La interfaz muestra filtros de grupo, materia y fecha, paginación y estados de carga, error, vacío y éxito; el formulario permite crear y consultar asignaciones, actualizar la fecha final (único campo modificable definido por `AssignmentPatch`) y desactivar con confirmación. Sigue el estilo de HT-006: Inter, paleta institucional, filas administrativas y controles responsivos.
+
+La gestión requiere `assignments.manage`; los catálogos de grupos/materias usan `catalog.read`, y el selector de membresías depende de `GET /users`, que el contrato restringe a `users.manage`. Si falta alguno, se informa que el formulario no está disponible. El selector muestra membresías activas; el servidor debe validar que la membresía elegida corresponde a un docente y que grupo, materia e institución son compatibles. La UI no determina por sí sola la elegibilidad ni constituye una barrera de seguridad.
+
+Las escrituras usan cookies de sesión y `X-CSRF-Token`. Respuestas `401`, `403`, `404`, `409` y `422` se traducen a mensajes visibles sin exponer detalles internos. Una consulta directa de una asignación no visible debe ser denegada por el servidor (`403`/`404`); la pantalla informa el rechazo y no presenta datos del recurso. El aislamiento, el filtro de cursos autorizados y la denegación de IDs ajenos requieren implementación y pruebas backend/E2E.
+
+El detalle de rutas y payloads está en [Contratos API](/docs/ingenieria/api/#asignaciones-docentes); las verificaciones frontend y el estado de CP05 están en [Pruebas y aceptación](/docs/ingenieria/pruebas/#cp05). El contrato OpenAPI de `static/edu10/openapi.yaml` es referencia, no evidencia de que el servicio esté desplegado.
+
 ## 12.2 Automatización funcional (respuesta a discovery 28)
 
 | Disparador | Acción automatizada | Control |
