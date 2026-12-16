@@ -11,43 +11,34 @@ sidebar_label: "Git y despliegue"
 
 Plantilla PR: objetivo, HU/issue, cambios, pruebas, capturas si aplica, impacto de seguridad y migraciones, checklist DoD. Tag de release `v0.1.0-demo` y SHA de commit entregado.
 
-## 15.2 Pasos de implementación local
+## 15.2 Entorno local reproducible {#entorno-local}
 
-1. Crear repo, tablero y `.env.example` sin valores sensibles.
-2. Preparar PostgreSQL y entorno local con Docker Compose; configurar credenciales por ambiente.
-3. Construir esqueleto FastAPI con healthcheck, SQLAlchemy y migración Alembic.
-4. Crear SPA React/TypeScript, router, shell y cliente API.
-5. Definir contratos y fixture de datos sintéticos; integrar una primera solicitud desde UI a DB.
-6. Implementar historias por flujo vertical: modelo/migración → API → pantalla → pruebas → PR.
-7. Ejecutar CI y pruebas locales; validar migraciones desde base vacía.
-
-Comandos previstos una vez exista el repositorio (adaptar scripts reales):
+EDU-12 / HT-002 configuró Docker Compose, los lockfiles de Python y Node y los controles de GitHub Actions. Desde la raíz del [repositorio de código](https://github.com/EduCentral-Platform/educentral-platform), prepara el archivo de entorno:
 
 ```bash
-cp .env.example .env
-# Rellenar variables locales, no usar secretos de producción.
-docker compose up -d db
-# En entorno backend con dependencias instaladas:
-cd backend
-alembic upgrade head
-pytest
-# En frontend:
-cd ../frontend
-npm ci
-npm run lint
-npm run build
+test -f .env || cp .env.example .env
 ```
+
+Configura `POSTGRES_PASSWORD` antes de inicializar la base. Con Docker en ejecución y Compose v2, levanta PostgreSQL, FastAPI y Vite:
+
+```bash
+docker compose up --build --wait
+docker compose ps
+curl --fail http://127.0.0.1:8000/api/v1/health
+```
+
+La API aplica Alembic al arrancar. Vite responde en el puerto 5173 y Swagger en `/docs` del puerto 8000. `docker compose down` detiene los servicios y conserva el volumen de PostgreSQL. El [README del código](https://github.com/EduCentral-Platform/educentral-platform/blob/main/README.md) contiene los comandos de trabajo y validación. [Evidencia local de HT-004](/docs/ingenieria/pruebas/#ht-004).
 
 Variables propuestas: `DATABASE_URL`, `APP_ENV`, `SESSION_SECRET` (si la implementación lo utiliza), `SESSION_TTL_MINUTES`, `ALLOWED_ORIGINS` (si aplica), `MAX_UPLOAD_BYTES`, y `AI_API_KEY`, `AI_MODEL` y `AI_PROVIDER` **obligatorios para el asistente** (OpenRouter). Validar valores obligatorios al iniciar. No hay código, comandos de aprovisionamiento ni secretos reales en este documento.
 
-## 15.3 Despliegue cloud
+## 15.3 Despliegue cloud {#153-despliegue-cloud}
 
 1. Confirmar presupuesto, proveedor, región, capacidad y si existen suspensiones por inactividad. Crear cuenta/proyecto institucional del equipo.
 2. Aprovisionar PostgreSQL gestionado con credenciales restringidas, red/TLS adecuados y respaldos definidos.
 3. Construir imagen multi-stage: compilar frontend, copiar estáticos y ejecutar API con servidor ASGI; rutas SPA excluyen `/api` y healthcheck.
 4. Configurar variables secretas en cloud, HTTPS y URL pública. Mantener datos únicamente sintéticos.
 5. Ejecutar migraciones de manera controlada una vez por release, no en paralelo en múltiples réplicas; cargar seed demo por comando explícito e idempotente.
-6. Desplegar desde `main` revisada, comprobar `/health`, login, permisos, registro, informe y boletín.
+6. Desplegar desde `main` revisada, comprobar `/api/v1/health`, login, permisos, registro, informe y boletín.
 7. Probar desde red externa y dispositivo móvil, no solo desde LAN; confirmar persistencia tras reinicio y restauración de respaldo.
 8. Registrar URL, SHA, versión, logs sanitizados y evidencia. Congelar despliegue antes del corte; desactivar auto-deploy posterior si corresponde.
 
