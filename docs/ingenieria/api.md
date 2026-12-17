@@ -9,6 +9,7 @@ API REST versionada bajo `/api/v1`; OpenAPI generado por FastAPI y revisado con 
 
 | Método y ruta | Propósito | Autorización |
 |---|---|---|
+| GET /auth/csrf | Obtener token previo al ingreso | Público |
 | POST /auth/login | Autenticar y crear sesión | Público, limitado por tasa |
 | POST /auth/logout | Revocar sesión | Autenticado |
 | GET /auth/me | Perfil, institución y permisos efectivos | Autenticado |
@@ -131,3 +132,45 @@ La respuesta agrega `id`, `status` e `is_system`. Los alcances son `institution`
 | `422` | Datos inválidos o permiso desconocido. |
 
 El catálogo global se consulta en la implementación actual. Queda pendiente confirmar con Datos si se requieren mutaciones globales, y acordar las reglas de reactivación y auditoría. [Evidencia local de autorización y desactivación](/docs/ingenieria/pruebas/#ht-004).
+
+## EDU-14 · Inicio de sesión desde React {#edu-14}
+
+El formulario está en `/login`. Usa el [contrato EDU-10](/edu10/openapi.yaml) y el cliente HTTP de la aplicación. Todas las rutas de la tabla parten de `/api/v1`.
+
+| Paso | Solicitud | Resultado esperado |
+|---|---|---|
+| Consultar sesión | `GET /auth/me` | Un 200 recupera el perfil. Un 401 permite iniciar sesión y redirige al login desde el directorio protegido. |
+| Preparar el ingreso | `GET /auth/csrf` | Devuelve `csrf_token` y, sin sesión activa, emite la cookie previa. |
+| Autenticar | `POST /auth/login` | Envía JSON con `email` y `password`, y el token previo en `X-CSRF-Token`. Un 200 devuelve el perfil y establece la cookie de sesión. |
+| Confirmar | `GET /auth/me` | Se comprueba que el navegador conserva la sesión del mismo usuario antes de navegar. |
+| Salir | `POST /auth/logout` | Usa el token del perfil en `X-CSRF-Token`. Un 204 revoca la sesión y expira la cookie. El cliente limpia la caché y vuelve al formulario. |
+
+El navegador gestiona la cookie opaca HttpOnly con SameSite=Lax. El cliente usa `credentials: include`. En local se utiliza `educentral_session` y en modo seguro `__Host-session`. La aplicación no guarda la contraseña ni copia la cookie a almacenamiento web.
+
+### Acceso y navegación
+
+La API devuelve `active_institution_id`, `institutions`, `permission_codes` y `effective_grants`. El frontend reutiliza `accessFor` y comprueba que la institución activa pertenezca a las membresías. Para estos dos módulos exige alcance `institution`.
+
+- Con acceso a usuarios (`users.manage`) como único módulo administrativo disponible, abre `/admin/usuarios`.
+- Con ambos módulos disponibles, abre `/`, donde se puede entrar al directorio y gestionar roles (`roles.manage`).
+- En los demás casos abre el inicio público y muestra solo las acciones autorizadas. La API sigue siendo responsable de autorizar cada operación.
+
+El perfil no identifica los roles asignados ni establece uno preferido. No se selecciona un perfil al ingresar. Si se requieren destinos por rol, producto y backend deben definir la prioridad y cómo comunicarla. Tampoco se elige una institución en ausencia de contexto activo.
+
+### Verificación local
+
+Con la API y datos sintéticos disponibles, ejecuta desde `frontend` con Node 24.
+
+```bash
+npm ci
+npm run dev
+```
+
+Abre http://localhost:5173/login. Vite reenvía `/api` a http://localhost:8000. Para cambiar el destino ejecuta `API_ORIGIN=http://localhost:9000 npm run dev`. Conserva la base predeterminada `VITE_API_BASE_URL=/api/v1` y el mismo origen en el navegador.
+
+1. Abre el directorio sin sesión y verifica la redirección. Prueba una clave incorrecta (401) y corrígela con el teclado.
+2. Comprueba la secuencia CSRF, login y confirmación. Recarga y verifica que la sesión persiste.
+3. Cierra sesión y comprueba el 204 seguido de un 401 al consultar el perfil.
+4. Comprueba también la desconexión, el CSRF inválido (403), los datos inválidos (422), el límite de intentos (429) y los errores del servicio (500) con las pruebas de frontend.
+
+En la revisión de la plataforma `9c5d107`, Chromium confirmó el flujo de autenticación con las cuentas sintéticas de administración y docencia. El directorio devolvió 404 para `GET /users` porque esa versión de FastAPI todavía no registra el recurso.
