@@ -20,6 +20,7 @@ description: Material disponible del proyecto y próximos hitos de la planificac
 | 2026-12-14 | EDU-11 (HT-006) — Prototipo UI/UX y flujos en Figma | [Prototipo interactivo y guía de revisión](/docs/ingenieria/prototipo-ui-ux/). | Prototipo entregado. Pendientes la revisión del PO y la comprobación de los estándares de HT-001, según la evidencia adjunta. |
 | 2026-12-14 | EDU-12 (HT-002) | [Entorno reproducible](/docs/ingenieria/operacion/#entorno-local) y [PR #2](https://github.com/EduCentral-Platform/educentral-platform/pull/2). | Base técnica integrada. |
 | 2026-12-16 | EDU-16 (HU-003) | [Contrato de roles](/docs/ingenieria/api/#edu-16) y [PR #8](https://github.com/EduCentral-Platform/educentral-platform/pull/8). | Implementación integrada. Pendientes la coordinación del contrato y la evidencia de revisión. |
+| 2026-12-17 | EDU-16 (HU-003) | [Contrato de roles](/docs/ingenieria/api/#edu-16), [reglas de autorización](/docs/producto/permisos/#reglas-edu-16) y [evidencia CP02](/docs/ingenieria/pruebas/#cp02). | Contrato y reglas documentados en el portal; evidencia de autorización, protección de roles base y desactivación en pruebas locales. |
 | 2026-12-16 | EDU-32 (HT-004) | [Matriz y evidencia local](/docs/ingenieria/pruebas/#ht-004). | Pruebas locales registradas. Pendientes Playwright, HTTPS y recuperación en cloud. |
 
 ## Hitos previstos

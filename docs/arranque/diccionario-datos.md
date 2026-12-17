@@ -94,27 +94,35 @@ Este diccionario es el contrato de datos del MVP. Cada entidad se implementa con
 
 **UNIQUE:** (`institution_id`, `grade_levels.name`), (`institution_id`, `academic_year_id`, `campus_id`, `shift_id`, `groups.name`), (`institution_id`, `subjects.code`).
 
-### `users`, `roles`, `permissions` y `memberships`
+### `users`, `roles`, `permissions`, `memberships` y puentes RBAC
 
 | Campo | Tipo | Restricción | Ejemplo | Sensibilidad |
 |---|---|---|---|---|
 | `users.id` | UUID | PK | `018f...` | — |
 | `users.email` | CITEXT | NOT NULL, UNIQUE | `docente@demo.edu` | PII |
 | `users.password_hash` | TEXT | NOT NULL (Argon2id) | `$argon2id$...` | **Secreto** |
-| `users.full_name` | VARCHAR(160) | NOT NULL | `Ana Pérez` | PII |
-| `users.status` | VARCHAR(20) | NOT NULL, CHECK (`active`,`inactive`,`locked`) | `active` | PII |
-| `roles.id` | UUID | PK | `018f...` | — |
-| `roles.institution_id` | UUID | NULL = rol global | `018f...` | — |
-| `roles.name` | VARCHAR(80) | NOT NULL | `docente` | Pública |
-| `roles.scope` | VARCHAR(20) | NOT NULL, CHECK (`global`,`institution`) | `institution` | Pública |
-| `roles.is_system` | BOOLEAN | NOT NULL, DEFAULT false | `true` | Pública |
-| `permissions.code` | VARCHAR(80) | NOT NULL, UNIQUE | `attendance.confirm` | Pública |
-| `memberships.id` | UUID | PK | `018f...` | — |
+| `users.full_name` | TEXT | NOT NULL | `Ana Pérez` | PII |
+| `users.status` | TEXT | NOT NULL, CHECK (`active`,`inactive`,`locked`) | `active` | PII |
+| `roles.institution_id` | UUID | PK compuesta, FK `institutions(id)`; NOT NULL (rol por institución) | `018f...` | — |
+| `roles.id` | UUID | PK compuesta | `018f...` | — |
+| `roles.name` | CITEXT | NOT NULL, UNIQUE (`institution_id`, `name`) | `docente` | Pública |
+| `roles.is_system` | BOOLEAN | NOT NULL, DEFAULT false; CHECK `is_system = (system_code IS NOT NULL)` | `true` | Pública |
+| `roles.system_code` | TEXT | NULL, UNIQUE (`institution_id`, `system_code`) | `teacher` | Pública |
+| `roles.status` | TEXT | NOT NULL, DEFAULT `active`, CHECK (`active`,`inactive`) | `active` | Pública |
+| `permissions.code` | TEXT | PK; catálogo global | `attendance.read` | Pública |
+| `permissions.description` | TEXT | NOT NULL | `Consultar registros de asistencia` | Pública |
+| `permissions.delegable` | BOOLEAN | NOT NULL, DEFAULT false | `true` | Pública |
+| `memberships.institution_id` | UUID | PK compuesta, FK `institutions(id)` | `018f...` | — |
+| `memberships.id` | UUID | PK compuesta | `018f...` | — |
 | `memberships.user_id` | UUID | FK `users(id)` | `018f...` | PII |
-| `memberships.institution_id` | UUID | FK `institutions(id)` | `018f...` | — |
-| `memberships.status` | VARCHAR(20) | NOT NULL, CHECK (`active`,`inactive`) | `active` | PII |
+| `memberships.status` | TEXT | NOT NULL, CHECK (`active`,`inactive`) | `active` | PII |
+| `role_permissions.institution_id`, `role_permissions.role_id` | UUID | PK compuesta, FK `roles(institution_id, id)` | `018f...` | — |
+| `role_permissions.permission_code` | TEXT | PK compuesta, FK `permissions.code` | `attendance.read` | Pública |
+| `role_permissions.scope` | TEXT | PK compuesta, CHECK (`institution`,`assignment`,`group`,`own`) | `group` | Pública |
+| `membership_roles.institution_id`, `membership_roles.membership_id` | UUID | PK compuesta, FK `memberships(institution_id, id)` | `018f...` | PII |
+| `membership_roles.role_id` | UUID | PK compuesta, FK `roles(institution_id, id)` | `018f...` | — |
 
-**UNIQUE:** (`memberships.user_id`, `memberships.institution_id`). Un usuario puede pertenecer a **varias instituciones** vía membresías. `role_permissions` y `membership_roles` usan claves compuestas.
+**UNIQUE:** (`memberships.institution_id`, `memberships.user_id`), (`roles.institution_id`, `roles.name`), (`roles.institution_id`, `roles.system_code`). Un usuario puede pertenecer a **varias instituciones** vía membresías; los roles, concesiones y asignaciones son siempre de la institución activa. `role_permissions` y `membership_roles` usan claves primarias compuestas. `roles.scope` del borrador inicial no se implementó: el alcance se guarda por concesión en `role_permissions.scope`. Al desactivar un rol se conservan `role_permissions` y `membership_roles`, pero el rol deja de aportar permisos efectivos.
 
 ### `students` y `enrollments`
 

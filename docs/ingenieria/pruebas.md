@@ -50,6 +50,24 @@ La tabla describe el resultado esperado. Las verificaciones parciales y los resu
 | CP33 | HU-021 (S) | Lote de boletines | Archivos correctos, protegidos y fallos identificados |
 | CP34 | Flujo E2E | Login → configuración → estudiante → asistencia → nota → cierre → informe/boletín | Flujo completo persistido y auditado |
 
+### CP02 · Roles y permisos {#cp02}
+
+**Verificación del 2026-12-17.** Contrato y reglas revisados en [Contratos API · EDU-16](/docs/ingenieria/api/#edu-16) y [Roles, permisos y responsabilidades §6.4](/docs/producto/permisos/#reglas-edu-16), alineados con Backend y Frontend. La ejecución se hizo sobre `origin/main` (`9c5d107`) con PostgreSQL 16 y el contenedor de la API de Compose; la migración aplicada quedó en `0003_edu15 (head)`.
+
+| Comprobación | Comando o prueba | Resultado |
+| --- | --- | --- |
+| Migración y esquema | `docker compose exec -T api alembic current --check-heads` | `0003_edu15 (head)`. |
+| Calidad backend | `ruff check .` y `ruff format --check .` | Sin errores; 45 archivos ya formateados. |
+| Suite backend | `docker compose exec -T api pytest -o addopts='' -ra -q` | 26 aprobadas, 1 omitida (`test_organization.py`, RLS con rol no superusuario; no pertenece a EDU-16). |
+| Pruebas de roles | `pytest -o addopts='' -v tests/test_roles_policy.py tests/test_auth_postgres_integration.py` | 7 aprobadas. |
+
+Cobertura automatizada de EDU-16:
+
+- `test_roles_policy.py`: delegación con el mismo alcance; rechazo (`403`) de alcance más amplio o permiso no delegable; rechazo (`422 UNKNOWN_PERMISSION`) de permiso inexistente; rechazo (`403 ROLE_FORBIDDEN`) al intentar modificar un rol base.
+- `test_admin_manages_custom_roles_in_active_institution`: `401` sin sesión en roles y catálogo; catálogo con `attendance.read` delegable y `roles.manage` no delegable; `403` sin CSRF; alta `201` de rol personalizado activo; nombre duplicado `409`; intento de conceder `roles.manage` `403`; `PUT` y desactivación de rol base `403` con el rol sin cambios; edición `200`; rol de otra institución `404` en edición y desactivación; permisos efectivos de dos roles asignados incluyen la unión esperada sin `roles.manage`; desactivación `200` conserva `role_permissions` y `membership_roles`, devuelve `grants` y excluye el rol de los permisos efectivos; segunda desactivación `200`; edición de rol inactivo `409 ROLE_INACTIVE`.
+
+La asignación de dos roles se preparó insertando `membership_roles` en la prueba de integración, porque la ruta de asignación de membresías corresponde a HU-004. El recorrido autenticado en navegador sobre la pantalla de roles sigue pendiente como evidencia E2E de interfaz; la autorización, el aislamiento y la protección de roles base quedaron verificados en backend.
+
 ### CP03 · Gestión de usuarios institucionales {#cp03}
 
 **Verificación parcial del frontend · 2026-12-15.** En la rama local `feat/EDU-17-institution-users` pasaron las 29 pruebas de Vitest del frontend, incluidas 15 del módulo de usuarios. También pasaron ESLint, Prettier y la compilación de TypeScript y Vite.
