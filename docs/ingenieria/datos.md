@@ -18,11 +18,11 @@ Todas las entidades institucionales tienen `institution_id` salvo catálogos glo
 | shifts | id, institution_id, name | nombre único por institución |
 | users | id, email, password_hash, name, status | email único normalizado |
 | memberships | id, institution_id, user_id, status | único institución/usuario |
-| roles | id, institution_id, name, is_system, status | nombre único por institución |
-| permissions | id, code, description, delegable | code único |
-| role_permissions | institution_id, role_id, permission_id | único rol/permiso |
-| membership_roles | institution_id, membership_id, role_id | único membresía/rol |
-| sessions_auth | id_hash, membership_id, expires_at, revoked_at | token hash único; expiración |
+| roles | id, institution_id, name, is_system, system_code, status | nombre único por institución; `system_code` único por institución; `is_system` coherente con `system_code` |
+| permissions | code, description, delegable | `code` PK; catálogo global de solo lectura vía API |
+| role_permissions | institution_id, role_id, permission_code, scope | único rol/permiso/alcance; alcance `institution`, `assignment`, `group` u `own`; conserva filas al desactivar el rol |
+| membership_roles | institution_id, membership_id, role_id | único membresía/rol; referencias compuestas por institución |
+| auth_sessions | token_hash, user_id, active_institution_id, csrf_hash, expires_at, revoked_at | hash de token y CSRF de 32 bytes; expiración posterior a creación; revocación |
 | students | id, institution_id, external_id, names, status | identificador externo único por institución |
 | grades_levels | id, institution_id, name | nombre único por institución |
 | academic_groups | id, institution_id, campus_id, shift_id, grade_level_id, name, academic_year | único por sede/jornada/grado/año/nombre |
@@ -42,6 +42,8 @@ Todas las entidades institucionales tienen `institution_id` salvo catálogos glo
 | import_jobs (S) | id, institution_id, actor_id, checksum, status, counts | idempotencia y reporte de errores |
 
 No almacenar nombres de docentes o estudiantes repetidos en tablas de asistencia o calificaciones. Usar relaciones y agregaciones; conservar versiones documentales y snapshots estrictamente necesarios como excepciones justificadas. Las dependencias funcionales deben revisarse con el ER físico para demostrar 3FN cuando aplique; esta tabla es diseño lógico, no certificación de normalización del esquema aún no construido.
+
+En EDU-16 los roles son por institución: no existe `roles.scope` ni roles globales con `institution_id` nulo. El catálogo `permissions` se identifica por `code` y es global; `role_permissions` guarda `(permission_code, scope)` con alcance `institution`, `assignment`, `group` u `own`; `membership_roles` conserva las asignaciones. La desactivación de un rol es lógica: mantiene `role_permissions` y `membership_roles`, y la consulta de permisos efectivos excluye los roles inactivos. La asignación de roles a membresías corresponde a HU-004 (EDU-17).
 
 ## 10.2 Diagrama ER simplificado (núcleo)
 

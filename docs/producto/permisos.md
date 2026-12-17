@@ -58,3 +58,20 @@ Las respuestas autorizan exportaciones a docentes, administración, rectoría y 
 6. Desactivar un usuario revoca acceso; los registros históricos conservan referencia al actor.
 7. Acceso a información de casos sensibles nunca se deriva automáticamente del rol administrativo general.
 8. La interfaz oculta acciones no autorizadas, pero el backend sigue siendo la autoridad.
+
+## 6.4 Reglas implementadas de roles y permisos {#reglas-edu-16}
+
+Estas reglas concretan la autorización de roles de EDU-16 (HU-003) desde el 16/12/2026; el contrato HTTP, los esquemas y los códigos de error están en [Contratos API · EDU-16](/docs/ingenieria/api/#edu-16). No sustituyen las reglas generales de §6.3 ni la matriz de §6.2.
+
+| Regla | Comportamiento implementado |
+| --- | --- |
+| Roles por institución | Cada institución tiene roles base (`is_system=true`, con `system_code`) y roles personalizados (`is_system=false`). El nombre es único por institución sin distinguir mayúsculas; `system_code` también es único por institución. |
+| Roles base protegidos | Los roles base identificados por el sistema no se editan ni se desactivan desde la API (`403`). El alta de roles solo crea roles personalizados activos; no hay API para crear roles base ni para mutar el catálogo de permisos. |
+| Catálogo delegable | `permissions` es un catálogo global de solo lectura con `code`, `description` y `delegable`. Un permiso no delegable nunca puede concederse a un rol personalizado. |
+| Alcances explícitos | Cada concesión es un par `(permission_code, scope)` con alcance `institution`, `assignment`, `group` u `own`. Si el actor posee `(permission_code, "institution")`, puede delegar ese permiso en cualquier alcance; si no, solo puede delegar el mismo par `(permission_code, scope)` que ya posee. |
+| Sin escalamiento | Gestionar roles exige `roles.manage` con alcance `institution`. Toda concesión solicitada debe existir, ser delegable y estar cubierta por los permisos efectivos del actor. Para editar o desactivar un rol existente, el actor también debe poder delegar todas las concesiones que el rol ya tenía. |
+| Varios roles por membresía | Una membresía puede tener varios roles (`membership_roles`). Los permisos efectivos de la sesión son la unión de las concesiones de sus roles activos en la institución activa; un rol inactivo no aporta permisos. La institución y la membresía deben estar activas para operar. |
+| Desactivación lógica | Desactivar un rol cambia su estado a `inactive`; conserva sus `role_permissions` y sus referencias en `membership_roles`, pero deja de conceder permisos efectivos. Un rol inactivo no se puede editar y no hay borrado físico ni reactivación expuesta en este corte. |
+| Aislamiento institucional | Todas las lecturas y mutaciones usan la institución activa de la sesión; un rol de otra institución se trata como inexistente (`404`). La UI oculta acciones no autorizadas, pero el backend valida permisos, alcance y pertenencia en cada solicitud. |
+
+La asignación de roles a membresías (HU-004), la reactivación de roles y la auditoría específica de cambios de roles quedan fuera de este corte. La protección del último administrador activo se mantiene como regla general del §6.3 y debe implementarse en la gestión de usuarios.
