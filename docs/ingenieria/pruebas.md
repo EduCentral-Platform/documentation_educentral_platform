@@ -66,7 +66,23 @@ Cobertura automatizada de EDU-16:
 - `test_roles_policy.py`: delegación con el mismo alcance; rechazo (`403`) de alcance más amplio o permiso no delegable; rechazo (`422 UNKNOWN_PERMISSION`) de permiso inexistente; rechazo (`403 ROLE_FORBIDDEN`) al intentar modificar un rol base.
 - `test_admin_manages_custom_roles_in_active_institution`: `401` sin sesión en roles y catálogo; catálogo con `attendance.read` delegable y `roles.manage` no delegable; `403` sin CSRF; alta `201` de rol personalizado activo; nombre duplicado `409`; intento de conceder `roles.manage` `403`; `PUT` y desactivación de rol base `403` con el rol sin cambios; edición `200`; rol de otra institución `404` en edición y desactivación; permisos efectivos de dos roles asignados incluyen la unión esperada sin `roles.manage`; desactivación `200` conserva `role_permissions` y `membership_roles`, devuelve `grants` y excluye el rol de los permisos efectivos; segunda desactivación `200`; edición de rol inactivo `409 ROLE_INACTIVE`.
 
-La asignación de dos roles se preparó insertando `membership_roles` en la prueba de integración, porque la ruta de asignación de membresías corresponde a HU-004. El recorrido autenticado en navegador sobre la pantalla de roles sigue pendiente como evidencia E2E de interfaz; la autorización, el aislamiento y la protección de roles base quedaron verificados en backend.
+La asignación de dos roles se preparó insertando `membership_roles` en la prueba de integración, porque la ruta de asignación de membresías corresponde a HU-004.
+
+#### EDU-50 · Administración visual de roles y permisos
+
+**Verificación de frontend del 17 de diciembre de 2026.** La rama `feat/EDU-16-roles-permisos` incorpora la vista `/admin/roles`. Requiere `roles.manage` institucional. El catálogo de roles se comparte con Usuarios y se interpreta como un arreglo. El alcance institucional permite delegar el mismo permiso en cualquier alcance. Los demás alcances requieren coincidencia exacta. Los permisos no delegables se muestran en modo de consulta.
+
+| Entorno | Recorrido y resultado |
+|---|---|
+| Chrome con FastAPI y PostgreSQL temporales | Iniciar sesión como administrador de prueba y abrir Roles y permisos. Crear un rol con asistencia de grupo (201), editar su nombre (200), recargar y verificar el cambio. Desactivar (200), recargar y comprobar que figura inactivo y no ofrece edición. |
+| Vitest y Testing Library | Se verificaron nombres, concesiones duplicadas, alcances, roles protegidos, filtros, listado vacío, URL directa, 401, 403, CSRF, 409 y 422. |
+| Chrome con respuestas simuladas | Crear, editar, abrir Usuarios, asignar dos roles a una membresía, cancelar con Escape y confirmar la desactivación del rol. Sin desbordamiento horizontal a 375, 768, 1024 y 1440 px. |
+
+Desde `frontend`, ejecutar `npm test` y levantar Vite con `npm run dev`. Con Playwright para Python y Chrome instalados, ejecutar `python3 e2e/roles.py` en otra terminal. El script intercepta las rutas de la API con datos ficticios. La variable `EDU_SHOTS` define el directorio de capturas.
+
+**Capturas con datos simulados** · [Listado de escritorio](/img/edu16/roles-1440.png) · [Listado móvil](/img/edu16/roles-375.png) · [Matriz de escritorio](/img/edu16/matriz-1440.png) · [Matriz móvil](/img/edu16/matriz-375.png).
+
+**Pendiente para cerrar CP02.** La API local no publica las rutas de usuarios. Repetir la asignación múltiple en el entorno compartido cuando esté disponible HU-004, comprobar permisos efectivos sin escalamiento y verificar el aislamiento entre instituciones. Confirmar con Datos y Backend cómo se conservan los roles inactivos vinculados y cómo se comunica el rechazo al retirar el último administrador.
 
 ### CP03 · Gestión de usuarios institucionales {#cp03}
 
