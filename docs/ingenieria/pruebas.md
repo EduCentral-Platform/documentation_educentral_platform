@@ -149,6 +149,30 @@ Instituciones|usuarios sintéticos|roles después: 2|4|6
 - Ejecutar CP27 y CP28 en el entorno de pruebas cloud. Registrar persistencia, restauración y tiempo de recuperación. [Plan de despliegue](/docs/ingenieria/operacion/#153-despliegue-cloud).
 - Resolver los defectos críticos encontrados y enlazar el PR revisado y la evidencia en EDU-32.
 
+#### Ejecución local con Playwright · 2026-12-17 {#ht-004-playwright-local}
+
+Revisión del producto [`b3c0db7`](https://github.com/EduCentral-Platform/educentral-platform/commit/b3c0db72fa6a08a4259b51d3e46be80e86a3e6eb). Se usaron Playwright 1.66.0, Chrome 156, PostgreSQL 16, FastAPI y Vite en loopback. La base de pytest y la base del navegador se inicializaron por separado con Alembic. El rol de PostgreSQL se configuró con `NOSUPERUSER NOBYPASSRLS` y el navegador usó datos sintéticos sin interceptar respuestas.
+
+| Caso | Resultado observado | Estado |
+| --- | --- | --- |
+| CP01 · validación del formulario | El formulario muestra los errores de correo y contraseña requeridos. | Aprobado |
+| CP01 · acceso con cuenta válida | Al enviar el formulario aparece «El inicio de sesión aún no está disponible». La función de login de la SPA devuelve `unavailable`. | Falló |
+| CP02 · gestión de roles | Con una sesión real establecida por API, el administrador crea, edita y desactiva un rol en la SPA. La API devuelve 403 al intentar delegar `roles.manage`. | Aprobado parcial. La asignación por la UI queda pendiente. |
+| Sesión multiinstitución / CP24 parcial | La cuenta de prueba tiene dos instituciones. El cambio de contexto vía API funciona, el docente recibe 403 en roles, la UI muestra el rechazo, el logout sin CSRF se rechaza y tras logout válido el perfil devuelve 401. | Aprobado para este escenario |
+| CP03 · usuarios sin sesión | La ruta del directorio redirige al formulario de login. | Aprobado parcial |
+| CP03 · directorio con sesión de administrador | La SPA solicita `GET /api/v1/users` y recibe 404. | Falló |
+| Dependencia de CP05 · pantalla de asignaciones | La ruta falla antes de consultar la API. Zod rechaza `.extend()` sobre un esquema con refinamientos en `AssignmentsPage.tsx:38`. | Falló. El alcance docente de CP05 queda pendiente. |
+
+**Resumen de ejecución.** pytest registró **27 aprobadas, 0 omitidas**, incluida la prueba de RLS de EDU-15. Vitest registró **34 aprobadas**. ESLint, Prettier y la compilación del frontend pasaron. Playwright registró **4 aprobadas y 3 fallidas**. Las pruebas de roles y cambio de institución usaron autenticación por API para aislar el bloqueo del formulario. CP34 sigue pendiente.
+
+**Pendientes para cloud y cierre**
+
+- Integrar el envío real del login, habilitar la API de usuarios y corregir el fallo de carga de asignaciones. Repetir los tres casos fallidos.
+- Completar los casos Must pendientes, incluido CP34. Incorporar Playwright a CI y registrar pytest, Playwright y la matriz para el mismo SHA desplegado.
+- Acordar proveedor, publicar una URL HTTPS sin túneles y validar las dos instituciones sintéticas desde otra red.
+- Ensayar CP27 y CP28 en cloud. Registrar disponibilidad tras reinicio, restauración del respaldo e integridad de los datos. El ensayo local del 2026-12-16 conserva su propia evidencia.
+- Registrar los defectos críticos y sus revalidaciones, adjuntar la revisión del PR y enlazar la evidencia en EDU-32.
+
 ## 16.3 Criterios de aceptación de la release
 
 - Todas las historias Must aprobadas o cambio de alcance explícitamente acordado, respetando requerimientos RIWI.
