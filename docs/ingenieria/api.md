@@ -5,7 +5,7 @@ sidebar_label: "Contratos API"
 
 *Documento maestro v1.0 · propuesta del 10/12/2026 · 11*
 
-API REST versionada bajo `/api/v1`; OpenAPI generado por FastAPI y revisado con frontend. Los contratos siguientes son propuesta inicial, no endpoints implementados. La institución se deriva de la sesión activa y se valida en cada solicitud; no confiar en un `institution_id` proporcionado por el navegador.
+API REST versionada bajo `/api/v1`; OpenAPI generado por FastAPI y revisado con frontend. La tabla conserva contratos de diseño. Las rutas de roles implementadas se detallan en [EDU-16](#edu-16). La institución se deriva de la sesión activa y se valida en cada solicitud; no confiar en un `institution_id` proporcionado por el navegador.
 
 | Método y ruta | Propósito | Autorización |
 |---|---|---|
@@ -17,10 +17,7 @@ API REST versionada bajo `/api/v1`; OpenAPI generado por FastAPI y revisado con 
 | POST /institution/logo | Cargar logo PNG/JPEG validado | Admin |
 | GET, POST /campuses ; /shifts | Listar/crear sedes y jornadas | Admin/lectura autorizada |
 | GET, PATCH, DELETE /campuses/{id} ; /shifts/{id} | Consultar, editar, desactivar | Admin |
-| GET /permissions | Catálogo delegable | Gestión roles |
-| GET, POST /roles | Listar/crear roles | Gestión roles |
-| GET, PATCH, DELETE /roles/{id} | Consultar, editar, desactivar | Gestión roles |
-| PUT /roles/{id}/permissions | Reemplazar permisos dentro de catálogo | Gestión roles |
+| Roles y permisos | Consultar el [contrato implementado de EDU-16](#edu-16) | Gestión roles |
 | GET, POST /users | Listar/crear usuarios o membresías | Gestión usuarios |
 | GET, PATCH, DELETE /users/{id} | Consultar, editar, desactivar membresía | Gestión usuarios |
 | PUT /users/{id}/roles | Asignación múltiple de roles | Gestión usuarios |
@@ -98,3 +95,39 @@ Ejemplo de error de negocio:
 ```
 
 Para notas y asistencia usar transacciones y restricciones únicas; ante ediciones concurrentes, agregar comprobación de versión o bloqueo transaccional para evitar pérdida de actualizaciones. Nunca registrar contraseñas o tokens en logs.
+
+
+## EDU-16 · Roles y permisos {#edu-16}
+
+Contrato implementado por el [PR #8](https://github.com/EduCentral-Platform/educentral-platform/pull/8). OpenAPI se genera en `/openapi.json` y se consulta en `/docs`, bajo la etiqueta `roles`.
+
+| Petición | Respuesta |
+| --- | --- |
+| `GET /api/v1/roles` | `200` con roles base y personalizados, activos e inactivos. |
+| `GET /api/v1/permissions` | `200` con código, descripción y atributo `delegable`. |
+| `POST /api/v1/roles` | `201` con el rol creado. |
+| `PUT /api/v1/roles/{role_id}` | `200` con nombre y permisos reemplazados. |
+| `POST /api/v1/roles/{role_id}/deactivate` | `200` con estado `inactive`. La solicitud no requiere cuerpo. |
+
+La API obtiene la institución activa de la sesión y requiere `roles.manage` con alcance institucional. Las mutaciones usan la cookie de sesión y el `csrf_token` de `GET /api/v1/auth/me` en la cabecera `X-CSRF-Token`.
+
+Ejemplo sintético para crear o editar un rol:
+
+```json
+{
+  "name": "Consulta de asistencia",
+  "grants": [{ "permission_code": "attendance.read", "scope": "group" }]
+}
+```
+
+La respuesta agrega `id`, `status` e `is_system`. Los alcances son `institution`, `assignment`, `group` y `own`. Solo se conceden permisos delegables dentro del alcance efectivo del administrador. Los roles base están protegidos. Desactivar un rol conserva sus asignaciones y retira sus permisos efectivos. La asignación a membresías se coordina con HU-002.
+
+| Estado | Situación |
+| --- | --- |
+| `401` | Sesión inválida o ausente. |
+| `403` | Permiso insuficiente, rol base protegido, delegación prohibida o CSRF inválido. |
+| `404` | Rol fuera de la institución activa o inexistente. |
+| `409` | Nombre duplicado o edición de un rol inactivo. |
+| `422` | Datos inválidos o permiso desconocido. |
+
+El catálogo global se consulta en la implementación actual. Queda pendiente confirmar con Datos si se requieren mutaciones globales, y acordar las reglas de reactivación y auditoría. [Evidencia local de autorización y desactivación](/docs/ingenieria/pruebas/#ht-004).
