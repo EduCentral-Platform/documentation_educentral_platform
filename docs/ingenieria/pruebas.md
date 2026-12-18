@@ -173,6 +173,24 @@ Revisión del producto [`b3c0db7`](https://github.com/EduCentral-Platform/educen
 - Ensayar CP27 y CP28 en cloud. Registrar disponibilidad tras reinicio, restauración del respaldo e integridad de los datos. El ensayo local del 2026-12-16 conserva su propia evidencia.
 - Registrar los defectos críticos y sus revalidaciones, adjuntar la revisión del PR y enlazar la evidencia en EDU-32.
 
+#### Revalidación local · 2026-12-18 {#ht-004-playwright-retest}
+
+Se repitieron los siete escenarios en el commit [`fcb7739`](https://github.com/EduCentral-Platform/educentral-platform/commit/fcb773923189de16c003ee46080a8852f0632c4f), con PostgreSQL 16 temporal y credenciales sintéticas. El rol de base de datos no era superusuario ni podía eludir RLS. Se mantuvo la migración `0003_edu15`. Se ajustó el caso de sesión para esperar la navegación del login y comprobar que la UI oculta el panel a un docente, además del rechazo de la API.
+
+| Caso | 2026-12-17 | 2026-12-18 |
+| --- | --- | --- |
+| CP01 · formulario inválido | Aprobado | Aprobado |
+| CP01 · sesión válida por UI | Falló | Aprobado. El navegador navega a inicio y `/auth/me` devuelve 200. |
+| CP02 · CRUD y desactivación de rol | Aprobado parcial | Aprobado parcial |
+| Cambio de institución, rechazo de roles y logout | Aprobado | Aprobado. API 403, panel oculto para docente, CSRF verificado y sesión revocada. |
+| CP03 · usuarios sin sesión | Aprobado parcial | Aprobado parcial |
+| CP03 · usuarios autenticado | Falló | Falló. `GET /api/v1/users` sigue devolviendo 404. |
+| Dependencia de CP05 · cargar asignaciones | Falló | Falló. Zod sigue impidiendo cargar la pantalla, con error en `AssignmentsPage.tsx:38` al extender un esquema con refinamientos. |
+
+Resultado: **5 de 7 escenarios Playwright aprobados, 2 fallidos**. Pasaron **27 pytest sin omisiones** y **53 Vitest**, Ruff, ESLint, Prettier y build. La revisión incluye la pantalla de revisión de asistencia de EDU-75, que todavía requiere validación de su integración con la API y el flujo Must.
+
+Pendientes: resolver Usuarios y Asignaciones, completar los flujos Must (CP34), integrar Playwright en CI y validar el mismo SHA por HTTPS en cloud con dos instituciones sintéticas. Ejecutar los ensayos CP27 y CP28 y registrar la evidencia de recuperación y revisión.
+
 ## 16.3 Criterios de aceptación de la release
 
 - Todas las historias Must aprobadas o cambio de alcance explícitamente acordado, respetando requerimientos RIWI.

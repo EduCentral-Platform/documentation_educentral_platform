@@ -23,6 +23,7 @@ description: Material disponible del proyecto y próximos hitos de la planificac
 | 2026-12-17 | EDU-16 (HU-003) | [Contrato de roles](/docs/ingenieria/api/#edu-16), [reglas de autorización](/docs/producto/permisos/#reglas-edu-16) y [evidencia CP02](/docs/ingenieria/pruebas/#cp02). | Contrato y reglas documentados en el portal; evidencia de autorización, protección de roles base y desactivación en pruebas locales. |
 | 2026-12-16 | EDU-32 (HT-004) | [Matriz y evidencia local](/docs/ingenieria/pruebas/#ht-004). | Pruebas locales registradas. Pendientes Playwright, HTTPS y recuperación en cloud. |
 | 2026-12-17 | EDU-32 (HT-004) | [Resultados locales de Playwright](/docs/ingenieria/pruebas/#ht-004-playwright-local). | 4 de 7 escenarios aprobados. Pendientes login, API de usuarios, pantalla de asignaciones y validación cloud. |
+| 2026-12-18 | EDU-32 (HT-004) | [Revalidación local de Playwright](/docs/ingenieria/pruebas/#ht-004-playwright-retest). | 5 de 7 escenarios aprobados. Login corregido. Usuarios y asignaciones siguen pendientes; falta validación cloud. |
 
 ## Hitos previstos
 
