@@ -97,6 +97,86 @@ Estas pruebas no demuestran persistencia ni autorización de servidor. El checko
 
 **Para cerrar CP05**, ejecutar el flujo integrado con API disponible: alta, consulta, cambio de vigencia y desactivación; luego consultar como docente asignado y no asignado, y repetir la consulta directa por ID desde otra institución. Confirmar que el backend filtra cursos autorizados, devuelve denegación sin datos y valida que docente, grupo y materia pertenezcan al contexto permitido. Registrar evidencia sanitizada y el PR revisado.
 
+### EDU-65 · Aislamiento de instituciones y auditoría {#edu65}
+
+La prueba usa sesiones independientes de navegador y la API real a través de Vite. Combina la aplicación de `378ff61` con el backend de EDU-21 en `22f259f`. Si la migración de auditoría todavía no está en main, usa un directorio temporal desde la rama de QA para evitar incluir código de EDU-21 en el PR de pruebas.
+
+```bash
+git worktree add --detach ../edu65-local HEAD
+cd ../edu65-local
+git merge --no-edit 22f259f
+```
+
+En esta combinación, Git señala un conflicto en el registro de routers de FastAPI. En el directorio temporal conserva las dos llamadas a `app.include_router` para students_router y audit_router con el prefijo `/api/v1`, elimina los marcadores y ejecuta `git add backend/src/educentral/main.py` y `git commit --no-edit`. Las dos migraciones 0004 parten de 0003. Usa `heads` para aplicar ambas.
+
+#### Reproducción local
+
+Usa PostgreSQL 16 en loopback. Crea una base **nueva y desechable** llamada `edu65_test` con un propietario de pruebas sin permisos de superusuario ni BYPASSRLS. Debe poder instalar citext y btree_gist. La prueba requiere la tabla de usuarios vacía, añade cuentas sintéticas, modifica permisos y deja evidencia en esa base. Para repetir, utiliza otra instancia limpia. No reutilices datos de desarrollo ni ejecutes pytest sobre esta base antes del E2E.
+
+Desde la raíz del directorio temporal, ajusta la conexión del ejemplo a tu instancia local. Usa las mismas variables en el proceso de FastAPI y en el ejecutor de pruebas.
+
+```bash
+cd backend
+export APP_ENV=test
+export DATABASE_URL=postgresql+psycopg://qa65@127.0.0.1:5465/edu65_test
+export SEED_DEMO_PASSWORD="$(python3 -c 'import secrets;print(secrets.token_urlsafe(24))')"
+uv sync --frozen
+uv pip install playwright==1.66.0
+.venv/bin/playwright install chromium --only-shell
+.venv/bin/alembic upgrade heads
+.venv/bin/uvicorn educentral.main:app --host 127.0.0.1 --port 8065 &
+api_pid=$!
+```
+
+En otra terminal, desde frontend, ejecuta `npm ci` y después `API_ORIGIN=http://127.0.0.1:8065 npm run dev -- --host 127.0.0.1 --strictPort`. Verifica que Vite usa el puerto 5173 y que la API apunta a la misma base vacía. En la primera terminal, desde backend, ejecuta lo siguiente.
+
+```bash
+.venv/bin/python ../frontend/e2e/tenant_isolation.py
+kill "$api_pid"
+```
+
+#### Prueba independiente sin navegador
+
+Desde backend, usa una segunda base nueva llamada `edu65_scope`, también local y sin datos previos. La prueba crea dos sesiones y comprueba el alcance propio de auditoría antes y después de revocar el permiso.
+
+```bash
+(
+  export DATABASE_URL=postgresql+psycopg://qa65@127.0.0.1:5465/edu65_scope
+  export APP_ENV=test
+  .venv/bin/alembic upgrade heads
+  .venv/bin/pytest -rs tests/test_tenant_audit_e2e.py
+)
+```
+
+#### Qué comprobar
+
+| Caso | Resultado esperado |
+|---|---|
+| Sesión anónima y docente restringido | 401 sin sesión, 403 sin permiso, acceso directo a administración sin controles de roles. |
+| Cambio de institución | Cambio ajeno rechazado sin alterar el contexto. El docente multiinstitucional cambia de Norte a Sur y regresa con el alcance correcto. |
+| Administradores de Norte y Sur | Cada uno ve su rol personalizado. Editar o desactivar el de la otra institución devuelve 404 y conserva el original. Una escritura sin CSRF devuelve 403. |
+| Auditoría | Los filtros por recurso ajeno devuelven cero filas y total cero. El alcance propio excluye eventos de terceros. Correlacionar solicitudes, actor y resultado con los registros internos. |
+| Revocación | Al retirar roles.manage en Norte, la API deniega el acceso y la interfaz actualizada oculta el panel. Sur conserva su acceso. El cierre invalida la sesión. |
+
+Para verificar también la inmutabilidad, ejecuta `uv run pytest -rs tests/test_audit_postgres_integration.py tests/test_auth_postgres_integration.py` en el backend integrado con **otra base migrada**. Una prueba omitida por falta de PostgreSQL queda pendiente.
+
+CP06 crea un estudiante en Sur y verifica desde Norte el listado, la consulta y la eliminación por ID, con una lectura posterior desde Sur. Quedan pendientes las lecturas protegidas auditadas y exportaciones hasta disponer de sus rutas. El cambio de contexto se realiza por API y se recarga la interfaz. La interacción con el selector visual depende de EDU-66.
+
+#### Evidencia del 18 de diciembre de 2026
+
+- Playwright 1.66.0 y Chrome Headless Shell 160 con la API real. El script de [EDU-65](https://github.com/EduCentral-Platform/educentral-platform/commit/5890ff6) terminó correctamente. Salida sanitizada del navegador y API en la ejecución integrada
+
+```text
+OK CP06 estudiante ajeno
+OK 401, 403, URL y cambio denegado
+OK aislamiento bidireccional, CSRF y auditoría
+OK revocación, logout y correlación
+```
+
+- PostgreSQL 16 con un rol sin privilegios de superusuario ni BYPASSRLS. En edu65_scope pasó la prueba independiente de alcance propio y revocación. En la base de la suite general hubo 35 aprobadas, 1 fallo y 1 omitida por requerir edu65_scope.
+- Frontend en fcb7739 (sin cambios en 378ff61) con 53 pruebas Vitest aprobadas. ESLint, Prettier y compilación correctos.
+- **Defecto bloqueante de auditoría para EDU-64 y EDU-63.** Ejecutar `pytest tests/test_audit_postgres_integration.py` con la migración 0004 y el rol indicado. También se reprodujo por HTTP al solicitar CSRF y enviar un login sintético inválido con la cookie y el token válidos. Se espera 401 y un evento auth.login denegado. La API respondió 500. PostgreSQL rechazó la inserción en audit_log con RETURNING created_at porque el evento previo a la autenticación no tiene institución y la política de lectura lo excluye. Verificar la corrección conservando la privacidad de los eventos globales. El fallo interrumpe la prueba antes de verificar la inmutabilidad.
+
 ### EDU-32 · HT-004 · Validación local {#ht-004}
 
 **Ejecución del 2026-12-16.** Los controles de esta sección corresponden al ambiente local. La matriz se apoya en la numeración oficial de este capítulo cuando hay una correspondencia directa.
