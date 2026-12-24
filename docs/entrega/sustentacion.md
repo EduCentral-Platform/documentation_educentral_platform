@@ -71,3 +71,33 @@ No afirmar ahorro de 30%, 50% u otro porcentaje sin medición. Mostrar el caso e
 | 15:00–20:00 | Q&A técnico |
 
 Preparar dataset con dos instituciones, docentes de distintos grupos, notas completas e incompletas, sesiones vencidas y un periodo abierto. Probar previamente el orden de acciones para no bloquear el cierre por datos no previstos. Cada integrante debe explicar al menos un caso de uso que no haya desarrollado, una decisión técnica, una prueba y su contribución verificable. Una captura o grabación de respaldo puede apoyar la exposición, pero no sustituye la aplicación cloud operativa requerida.
+
+## EDU-117 · Preparar el recorrido sin conexión {#edu117}
+
+El [PR #29](https://github.com/EduCentral-Platform/educentral-platform/pull/29) permite preparar una copia HTML local para una interrupción de red. El recorrido diferencia tres tipos de evidencia.
+
+| Pasos | Contenido | Procedencia |
+|---|---|---|
+| 1–5 | Ingreso, roles, configuración, asistencia y notas | Capturas de la interfaz con datos sintéticos y API simulada. |
+| 6–8 | Cierre, boletín y panel de rectoría | Pantallas del prototipo HT-006. |
+| 9 | Eddi | Recordatorio del ensayo pendiente, sin respuesta simulada del modelo. |
+
+### Generar el archivo
+
+1. Sigue las [instrucciones de Playwright](/docs/ingenieria/pruebas/#edu99). En el directorio que contiene los scripts usa la rama `feat/EDU-117-demo`, que incluye la captura de pantallas. Conserva las ramas de Vite indicadas para cada recorrido.
+2. Desde la raíz del directorio de scripts, prepara una carpeta temporal en la misma terminal donde ejecutarás las pruebas.
+
+```bash
+export EDU_SHOTS="$(mktemp -d)"
+```
+
+3. Ejecuta los cinco comandos de la tabla de Playwright. Conserva las capturas de ambos tamaños y comprueba que todos los recorridos terminen correctamente.
+4. Define `HT006_ZIP` con la ruta del ZIP original del prototipo. Genera el respaldo en la carpeta temporal.
+
+```bash
+python frontend/e2e/demo.py "$EDU_SHOTS" "$HT006_ZIP" "$EDU_SHOTS/EduCentral.html"
+```
+
+5. Abre `EduCentral.html` sin conexión. Recorre los nueve enlaces a 360 y 1280 px y comprueba que carguen las ocho imágenes. El generador protege el archivo existente. Para repetir la generación elige otro nombre de salida.
+
+El ensayo del 2026-12-24 pasó en ambos tamaños. Usa solo capturas sintéticas y mantén los archivos generados fuera de Git. La demostración en el entorno compartido sigue pendiente.

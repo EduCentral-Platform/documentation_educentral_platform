@@ -4,6 +4,29 @@ sidebar_label: Seguimiento público
 description: Material disponible del proyecto y próximos hitos de la planificación.
 ---
 
+## Frontend y pruebas del 2026-12-24 {#frontend-20261224}
+
+Se publicaron **10 PR nuevos** y se actualizó el [PR #20 de configuración académica](https://github.com/EduCentral-Platform/educentral-platform/pull/20). Los once seguían en borrador al cierre del corte. El [tablero EDU](https://danielbd2802.atlassian.net/jira/software/projects/EDU/boards/2/backlog) mantiene el estado operativo de cada tarea.
+
+:::warning[Integración pendiente]
+Los controles de frontend y las pruebas de backend pasaron en los once PR. Docker Compose falló al iniciar la API porque Alembic encontró varias revisiones terminales. El fallo también se reprodujo en [main](https://github.com/EduCentral-Platform/educentral-platform/actions/runs/51508891159). Repetir la CI y validar en ambiente compartido cuando el equipo responsable resuelva las migraciones.
+:::
+
+### Orden de revisión según la rama base
+
+| Base al corte | PR que parten de esa base |
+|---|---|
+| `main` | [#20 · Catálogos](https://github.com/EduCentral-Platform/educentral-platform/pull/20), [#21 · Usuarios](https://github.com/EduCentral-Platform/educentral-platform/pull/21), [#22 · Sesiones](https://github.com/EduCentral-Platform/educentral-platform/pull/22), [#28 · Pruebas](https://github.com/EduCentral-Platform/educentral-platform/pull/28) y [#30 · Asignaciones](https://github.com/EduCentral-Platform/educentral-platform/pull/30) |
+| #22 | [#23 · Notas](https://github.com/EduCentral-Platform/educentral-platform/pull/23), [#24 · Cierres](https://github.com/EduCentral-Platform/educentral-platform/pull/24), [#25 · Informes](https://github.com/EduCentral-Platform/educentral-platform/pull/25) y [#26 · Agenda](https://github.com/EduCentral-Platform/educentral-platform/pull/26) |
+| #25 | [#27 · Boletines](https://github.com/EduCentral-Platform/educentral-platform/pull/27) reutiliza la descarga privada. |
+| #28 | [#29 · Demo](https://github.com/EduCentral-Platform/educentral-platform/pull/29) reutiliza los recorridos de Playwright. |
+
+Tras integrar cada base, revisar el destino y los archivos de sus PR dependientes. Los cambios nuevos se limitaron a `frontend/`. Queda pendiente actualizar el [grafo del proyecto](/docs/ingenieria/graphify/) antes de completar la revisión.
+
+- [Pantallas, rutas y versiones para probar](/docs/ingenieria/experiencia/#rutas-frontend)
+- [Evidencia de navegador y límites de las simulaciones](/docs/ingenieria/pruebas/#edu99)
+- [Respaldo visual para la sustentación](/docs/entrega/sustentacion/#edu117)
+
 ## Avance documentado al 11 de diciembre de 2026
 
 | Disponible para consulta | Qué se puede revisar |
