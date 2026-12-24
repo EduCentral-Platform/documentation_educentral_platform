@@ -160,3 +160,69 @@ Reglas contractuales:
 | `500` | `INTERNAL_ERROR` | Error interno sin traza expuesta; incluye `request_id`. |
 
 Los errores usan el sobre estándar `{code, message, details, request_id}`. Pendientes fuera de este corte: reactivación de roles, auditoría específica de cambios de roles y asignación de roles a membresías (HU-004). La evidencia automatizada está en [CP02](/docs/ingenieria/pruebas/#cp02).
+
+## EDU-15 · Institución, sedes y jornadas {#edu-15}
+
+Contrato de backend desarrollado en la rama `feat/EDU-15-organization-api` y consumido por la pantalla frontend de la rama `feat/EDU-15-institution-settings`; al corte del 2026-12-24 esas rutas aún no están integradas en `main`. OpenAPI se genera en `/openapi.json` bajo la etiqueta de organización. Las rutas usan el prefijo `/api/v1`.
+
+Todas exigen sesión válida con membresía e institución activa; la institución se toma de la sesión y el cliente nunca envía `institution_id`. Las lecturas requieren `institution.read` y las escrituras `institution.manage`, siempre con alcance `institution`. Las mutaciones requieren cookie de sesión y `X-CSRF-Token`.
+
+| Método y ruta | Permiso | Uso y respuesta |
+| --- | --- | --- |
+| `GET /institution` | `institution.read` | Devuelve `Institution` de la institución activa, incluida `has_logo` y `version`. |
+| `PATCH /institution` | `institution.manage` | Actualiza `name`, `legal_name`, `nit`, `timezone` y/o `primary_color`; exige `expected_version` y devuelve `Institution`. |
+| `POST /institution/logo` | `institution.manage` | `multipart/form-data` con `file` PNG/JPEG (≤ 2 MiB, sin SVG) y `expected_version`; devuelve `Institution`. |
+| `GET /institution/logo` | `institution.read` | Descarga el logo autenticado con `Cache-Control: private, no-store`. |
+| `GET /campuses` | `institution.read` | Lista paginada de sedes con filtros opcionales `status`, `limit` y `offset` (`limit` máximo 100). |
+| `POST /campuses` | `institution.manage` | Crea sede con `name` y `address` opcional; responde `201 Campus`. |
+| `GET`, `PATCH`, `DELETE /campuses/{id}` | lectura / `institution.manage` | Consulta, edita `name`, `address` o `status`, o desactiva lógicamente con `DELETE` y respuesta `204`. |
+| `GET /shifts` | `institution.read` | Lista paginada de jornadas con filtros opcionales `campus_id`, `status`, `limit` y `offset`. |
+| `POST /shifts` | `institution.manage` | Crea jornada con `campus_id`, `name`, `start_time` y `end_time`; responde `201 Shift`. |
+| `GET`, `PATCH`, `DELETE /shifts/{id}` | lectura / `institution.manage` | Consulta, edita `name`, `start_time`, `end_time` o `status`, o desactiva lógicamente con `DELETE` y respuesta `204`. |
+
+### Esquemas y reglas {#edu-15-esquemas}
+
+- `Institution`: `id`, `name`, `legal_name`, `nit`, `timezone`, `primary_color`, `slug`, `status` (`active`/`inactive`), `has_logo` y `version` (entero ≥ 1). En `PATCH`, `name` admite hasta 160 caracteres y no puede quedar vacío ni nulo; `legal_name` hasta 160; `nit` hasta 20; `timezone` hasta 64 y debe ser una zona IANA válida; `primary_color` debe cumplir `^#[0-9A-Fa-f]{6}$` o ser nulo. Debe enviarse al menos un campo editable y `expected_version`.
+- `Campus`: `id`, `name`, `address` y `status`. `name` es obligatorio (hasta 120 caracteres); `address` opcional (hasta 250). `DELETE` desactiva lógicamente; la reactivación se hace con `PATCH { "status": "active" }`.
+- `Shift`: `id`, `campus_id`, `name`, `start_time`, `end_time` y `status`. `start_time` y `end_time` se envían y devuelven en hora local sin zona, con formato `HH:MM:SS`; `end_time` debe ser mayor que `start_time`. `DELETE` desactiva lógicamente y la reactivación usa `PATCH { "status": "active" }`.
+- Los listados responden `{ items, limit, offset, total }`; `limit` va de 1 a 100.
+
+| Estado | Código | Situación |
+| --- | --- | --- |
+| `401` | `AUTH_REQUIRED` | Sesión ausente, inválida o expirada, o sin institución activa válida. |
+| `403` | `CSRF_INVALID` | Falta `X-CSRF-Token` o no coincide en una mutación. |
+| `403` | `FORBIDDEN` / `INSTITUTION_REQUIRED` | Falta el permiso requerido o no hay institución activa seleccionada. |
+| `404` | `NOT_FOUND` | Institución, sede, jornada o logo inexistente o fuera del contexto activo. |
+| `409` | `VERSION_CONFLICT` | `expected_version` desactualizado al editar institución o subir logo. |
+| `409` | `DUPLICATE` | Nombre o identificación duplicados en la institución activa. |
+| `409` | `REFERENCE_CONFLICT` | Intento de crear una jornada en una sede inactiva. |
+| `422` | `INVALID_INPUT` | Campos inválidos, timezone o color fuera de formato, intervalo invertido, archivo no permitido o tamaño excedido. |
+| `500` | `INTERNAL_ERROR` | Error interno sin traza expuesta; incluye `request_id`. |
+
+Ejemplo de actualización de institución:
+
+```json
+{
+  "name": "Colegio San Rafael",
+  "legal_name": "Fundación San Rafael",
+  "nit": "900123456-7",
+  "timezone": "America/Bogota",
+  "primary_color": "#090E3F",
+  "expected_version": 3
+}
+```
+
+Ejemplo de respuesta de jornada:
+
+```json
+{
+  "id": "33333333-3333-4333-8333-333333333333",
+  "campus_id": "22222222-2222-4222-8222-222222222222",
+  "name": "Mañana",
+  "start_time": "06:00:00",
+  "end_time": "12:00:00",
+  "status": "active"
+}
+```
+
+El frontend valida con Zod antes de enviar, convierte las horas `HH:mm` a `HH:MM:SS`, presenta mensajes seguros para cada `code` y conserva los datos de los formularios ante conflictos. La UI y la validación local se detallan en [Experiencia · Configuración institucional](/docs/ingenieria/experiencia/#institucion); la evidencia parcial está en [CP04](/docs/ingenieria/pruebas/#cp04).

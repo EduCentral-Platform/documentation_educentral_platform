@@ -120,6 +120,56 @@ El módulo `frontend/src/features/users/` usa el cliente compartido y el [contra
 
 La edición se limita al estado y los roles. El contrato actual no contempla cambios de nombre o correo, búsqueda por texto ni filtros adicionales. Falta integrar el catálogo de HU-003 y validar con el backend la unicidad del correo, el aislamiento institucional, la revocación de sesiones y la protección del último administrador. Consulta la [evidencia parcial de CP03](/docs/ingenieria/pruebas/#cp03).
 
+### Configuración institucional {#institucion}
+
+**EDU-15 · HU-002 · 2026-12-24** — La pantalla está en `/admin/institucion`, protegida por sesión activa y alcance institucional. Se llega desde **Inicio → Configurar institución**, desde el acceso «Institución» de los paneles de usuarios y roles, o por ruta directa; el enlace aparece con `institution.read` o `institution.manage`. Si la persona solo tiene `institution.manage` sin otros permisos administrativos, el inicio de sesión la dirige a esta pantalla.
+
+#### Secciones y acciones
+
+| Bloque | Comportamiento |
+|---|---|
+| Datos institucionales | Formulario con nombre (obligatorio, hasta 160 caracteres), razón social y NIT opcionales, zona horaria IANA (hasta 64) y color principal hexadecimal `#RRGGBB`. Cada guardado envía `expected_version`; un `409 VERSION_CONFLICT` recarga los datos vigentes y pide reintentar, y `409 DUPLICATE` conserva lo escrito. |
+| Logo | Carga de PNG o JPEG de hasta 2 MiB sin SVG. La vista previa usa `GET /api/v1/institution/logo` con la cookie de sesión y se refresca con la versión; sin logo muestra un marcador. El alt y la interacción se adaptan a la institución activa. |
+| Sedes | Listado con nombre, dirección y estado. Alta y edición en diálogo modal; desactivación con confirmación y `DELETE` lógico; reactivación con `PATCH {status: "active"}`. `409 DUPLICATE` conserva el formulario abierto. |
+| Jornadas | Selector de sede con aviso cuando está inactiva y bloqueo del alta en ese caso. Alta y edición con horas locales `HH:mm` convertidas a `HH:MM:SS`; el intervalo exige hora de fin mayor que la de inicio. Desactivación confirmada y reactivación mediante `PATCH`. `409 REFERENCE_CONFLICT` explica que la sede está inactiva. |
+
+Los formularios usan React Hook Form con esquemas Zod alineados al contrato de backend y TanStack Query para consultas e invalidación. Cada mutación envía `X-CSRF-Token` desde la sesión. Las claves de caché separan usuario e institución activa (`['organization', userId, institutionId, …]`) y no se reutilizan datos al cambiar de contexto.
+
+#### Estados, permisos y sesión
+
+| Situación | Comportamiento esperado |
+|---|---|
+| Carga inicial | Mensaje de estado «Verificando acceso…» / «Cargando configuración institucional…» sin habilitar acciones. |
+| Error de consulta | Tarjeta de error con **Reintentar**; no se muestran formularios vacíos como si fueran datos reales. |
+| Sin sedes o sin jornadas | Estado vacío explícito; las jornadas solo aparecen tras elegir una sede con sedes cargadas. |
+| `institution.read` | Formularios y listados en solo lectura; no se ofrecen botones de guardar, subir, agregar, editar ni desactivar. |
+| Sin permiso o `403` | «No tienes permiso para consultar la configuración institucional» y ninguna consulta de institución o sedes. |
+| Sesión vencida o `401` | Redirección a `/login` limpiando la caché de consultas, incluso si expira durante una operación. |
+| Confirmaciones | Los diálogos nativos se abren con foco y cierran con Escape o cancelar; se informa el resultado con mensajes de estado accesibles. |
+
+La interfaz adapta el prototipo HT-006 de Configuración y es responsive en escritorio, tableta y móvil; las tarjetas pasan a una columna y los diálogos se ajustan al ancho disponible. Los errores del servidor se traducen a mensajes seguros sin exponer detalles internos.
+
+#### Archivos principales
+
+Rutas relativas a `frontend/src/features/organization/` en el repositorio de código.
+
+| Archivo | Responsabilidad |
+|---|---|
+| `OrganizationPage.tsx` | Carga de sesión, institución y sedes; estados globales, aviso de éxito y coordinación de jornadas |
+| `InstitutionForm.tsx` | Formulario RHF/Zod de datos institucionales con versión y color |
+| `LogoForm.tsx` | Validación y carga multipart del logo, vista previa autenticada y leyenda del archivo |
+| `CampusesSection.tsx`, `CampusDialog.tsx` | Listado, alta, edición y cambio de estado de sedes |
+| `ShiftsSection.tsx`, `ShiftDialog.tsx` | Listado por sede, alta, edición y cambio de estado de jornadas |
+| `ConfirmDialog.tsx`, `Expired.tsx`, `useModalDialog.ts` | Confirmaciones, cierre de sesión vencida y manejo de diálogos nativos |
+| `organization.api.ts`, `organization.types.ts` | Contrato API, claves de caché, acciones con CSRF, esquemas Zod y traducción de errores |
+| `organization.css` | Estilos de la pantalla, tarjetas, diálogos y adaptación responsive |
+| `organization.test.ts`, `OrganizationPage.test.tsx` | Pruebas de esquemas, contrato, permisos y flujo de la pantalla |
+| `frontend/src/router.tsx`, `features/users/users.types.ts`, `features/home/HomePage.tsx`, `features/login/login.ts` | Ruta lazy, permisos institucionales y accesos desde navegación e inicio de sesión |
+
+#### Validación local
+
+En la rama `feat/EDU-15-institution-settings`, el frontend pasó `npm run lint`, `npm run format:check`, `npm run test` y `npm run build` sin errores. Vitest ejecutó 90 pruebas, 21 de ellas del módulo de organización: 9 unitarias de esquemas/API y 12 de flujo de la pantalla. El detalle de escenarios y lo pendiente para cerrar CP04 está en [Pruebas y aceptación](/docs/ingenieria/pruebas/#cp04) y el contrato en [Contratos API](/docs/ingenieria/api/#edu-15).
+
 ### Asignación de docentes {#asignaciones}
 
 **EDU-20 · HU-007 · 2026-12-16** — La interfaz React/TypeScript y el cliente API están implementados en `feat/EDU-20-teacher-assignments`, commit `167a744`. EDU-20 continúa **En curso** en Jira. EDU-17 está **Lista**; EDU-18, EDU-60 (datos), EDU-61 (backend) y EDU-62 (frontend) figuran **Por hacer**. La integración real queda pendiente: el backend del checkout revisado no registra rutas de asignaciones.

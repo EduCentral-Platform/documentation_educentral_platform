@@ -23,6 +23,7 @@ description: Material disponible del proyecto y próximos hitos de la planificac
 | 2026-12-17 | EDU-16 (HU-003) | [Contrato de roles](/docs/ingenieria/api/#edu-16), [reglas de autorización](/docs/producto/permisos/#reglas-edu-16) y [evidencia CP02](/docs/ingenieria/pruebas/#cp02). | Contrato y reglas documentados en el portal; evidencia de autorización, protección de roles base y desactivación en pruebas locales. |
 | 2026-12-16 | EDU-32 (HT-004) | [Matriz y evidencia local](/docs/ingenieria/pruebas/#ht-004). | Pruebas locales registradas. Pendientes Playwright, HTTPS y recuperación en cloud. |
 | 2026-12-17 | EDU-32 (HT-004) | [Resultados locales de Playwright](/docs/ingenieria/pruebas/#ht-004-playwright-local). | 4 de 7 escenarios aprobados. Pendientes login, API de usuarios, pantalla de asignaciones y validación cloud. |
+| 2026-12-24 | EDU-15 (HU-002) — Configuración institucional, sedes y jornadas | [Pantalla institucional](/docs/ingenieria/experiencia/#institucion), [contrato API](/docs/ingenieria/api/#edu-15) y [evidencia parcial CP04](/docs/ingenieria/pruebas/#cp04). | Frontend implementado en `feat/EDU-15-institution-settings` con RHF/Zod, TanStack Query, estados de carga/error/vacío/éxito, modo lectura, permisos y 21 pruebas del módulo (90 en total). Pendiente integrar el backend de `feat/EDU-15-organization-api` y validar CP04 en dos instituciones demo. |
 
 ## Hitos previstos
 
