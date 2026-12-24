@@ -173,6 +173,41 @@ Revisión del producto [`b3c0db7`](https://github.com/EduCentral-Platform/educen
 - Ensayar CP27 y CP28 en cloud. Registrar disponibilidad tras reinicio, restauración del respaldo e integridad de los datos. El ensayo local del 2026-12-16 conserva su propia evidencia.
 - Registrar los defectos críticos y sus revalidaciones, adjuntar la revisión del PR y enlazar la evidencia en EDU-32.
 
+### EDU-75 · Revisión y corrección de asistencia {#edu75}
+
+**HU-010 · EDU-24 · Dilan Chávez.** El frontend permite revisar la lista guardada, confirmarla y corregir un registro con autorización. La prueba en Chrome utiliza respuestas simuladas. Quedan pendientes la integración con EDU-23 y la comprobación del servidor.
+
+#### Cómo demostrar el flujo
+
+1. Abre la revisión de una sesión con una matrícula sin marcar. Comprueba que aparece el nombre pendiente y que **Confirmar asistencia** está deshabilitado. El docente debe volver a EDU-23 para guardar el borrador completo.
+2. Con la lista completa, revisa los totales. Confirma en el diálogo. La lista queda en modo de lectura incluso después de recargar.
+3. Con permiso de corrección, selecciona **Corregir** en la fila de Daniel Ruiz. Cambia Tardanza a Presente e intenta guardar un motivo vacío. Escribe un motivo válido de hasta 500 caracteres y guarda.
+4. Comprueba el nuevo estado y los totales. Abre **Ver historial** con permiso de auditoría. Al retirar los permisos y recargar, ambas acciones desaparecen.
+
+#### Integración con el registro de EDU-23
+
+Navegar a `/docente/sesiones/:sessionId/asistencia/revision` con el UUID de la sesión después de guardar el borrador. Pasar en el estado de React Router `{ sessionId, subject, group, dirty: false }`. Si hay cambios locales sin guardar, usar `dirty: true` para impedir la confirmación. Un acceso directo consulta el borrador persistido y muestra «Panel docente» cuando faltan los nombres de materia y grupo.
+
+| Acción | Contrato de lectura o escritura | Permiso |
+|---|---|---|
+| Revisar todas las páginas | `GET /class-sessions/{id}/attendance` | `attendance.read` |
+| Consultar fecha, bloque y confirmación | `GET /class-sessions/{id}` | `sessions.read` |
+| Confirmar | `POST /class-sessions/{id}/confirm` | `attendance.confirm` |
+| Corregir | `POST /class-sessions/{id}/corrections` | `attendance.correct` |
+| Consultar eventos | `GET /audit-events?entity_id={id}` | `audit.read` |
+
+Las escrituras envían la versión esperada, CSRF y una clave de idempotencia que se conserva al reintentar el mismo envío tras un fallo de red. Un conflicto 409 provoca una nueva lectura. La corrección envía el motivo y la matrícula con el nuevo estado y su nota existente.
+
+**Pendiente de verificar con el servicio real.** La interfaz interpreta `completed` como confirmación y filtra eventos por UUID de sesión. El esquema de auditoría expone acción, fecha, resultado e identificador del actor. No expone el motivo ni los estados anterior y posterior. El servidor debe comprobar el alcance de cada permiso y garantizar la persistencia de la auditoría.
+
+#### Evidencia reproducible de CP08, CP09 y CP10
+
+En `frontend`, ejecutar `npm test` y levantar Vite mediante `npm run dev`. En otra terminal, con Chrome y Playwright para Python disponibles, ejecutar `python3 e2e/attendance.py` desde el mismo directorio. Se puede configurar `EDU_URL` para cambiar la URL de Vite y `EDU_SHOTS` para guardar capturas. La prueba intercepta las solicitudes a `/api/v1/` antes de abrir la página.
+
+La ejecución con datos ficticios comprobó el bloqueo por lista incompleta, el conflicto de versión, el reintento con la misma clave, la confirmación, el retorno de foco con Escape, la corrección con motivo y las restricciones al recargar. La prueba de CP10 muestra un evento simulado. Sigue pendiente verificar la creación de ese evento en el servidor.
+
+[Revisión a 375 px](/img/edu75/375.png) · [768 px](/img/edu75/768.png) · [1024 px](/img/edu75/1024.png) · [1440 px](/img/edu75/1440.png) · [Modal de corrección](/img/edu75/correction.png)
+
 ## 16.3 Criterios de aceptación de la release
 
 - Todas las historias Must aprobadas o cambio de alcance explícitamente acordado, respetando requerimientos RIWI.
