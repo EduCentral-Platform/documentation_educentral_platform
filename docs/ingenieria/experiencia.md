@@ -34,6 +34,8 @@ Diseño: sidebar en escritorio y navegación compacta en móvil; jerarquía clar
 
 La vista se sirve en `/` y conserva las secciones del diseño: cabecera fija con marca, navegación por anclas (`#roles`, `#cumplimiento`, `#contacto`) y acceso a `/login`; hero con tarjeta de vista previa sintética; módulos de asistencia, calificaciones, informes y asistente; perfiles de rectoría, administración y docencia; llamado a la acción final y footer. Usa tokens locales de Tailwind v4, las fuentes Inter locales y SVG inline para el logotipo e iconos, sin CDNs, Material Symbols ni fuentes remotas.
 
+La paleta replica la del inicio de sesión y las vistas administrativas: fondo blanco, tinta `#111111`, azul institucional `#090E3F`, grises `#535353`, `#828282` y `#D9D9D9`, y `#A4322B` para errores. En `/login`, el logotipo y el botón «Volver a la landing» regresan a `/` con el mismo tratamiento oscuro y el acento azul del login.
+
 #### Rutas, permisos y datos
 
 | Situación | Comportamiento |
@@ -42,6 +44,7 @@ La vista se sirve en `/` y conserva las secciones del diseño: cabecera fija con
 | Sesión activa | La cabecera ofrece «Cerrar sesión». El panel y el footer enlazan a la primera ruta administrativa autorizada: `/admin/roles`, `/admin/usuarios` o `/admin/asignaciones`. |
 | Permisos condicionales | En la vista previa aparecen «Roles y permisos» con `roles.manage`, «Gestionar usuarios» con `users.manage` y «Gestionar asignaciones» con `assignments.read` o `assignments.manage`, siempre con alcance institucional. Sin permiso no se muestra el enlace. |
 | Anclas internas | El footer enlaza a `#asistencia`, `#calificaciones`, `#informes` y `#asistente`, secciones existentes de la portada. |
+| Navegación desde login | El logotipo y el botón «Volver a la landing» conducen a `/`; el botón sigue la paleta oscura del login con acento `#090E3F`. |
 | Datos y salud | Las cifras de la tarjeta son sintéticas y el porcentaje usa `formatPercent`; el estado del servicio se consulta con `GET /api/v1/health` y se muestra como texto de apoyo. |
 
 #### Archivos principales
@@ -54,6 +57,9 @@ Rutas relativas a la raíz del repositorio de código.
 | `frontend/src/index.css` | Tokens de color de Tailwind v4, fuentes Inter locales y estilos de apoyo de la portada |
 | `frontend/src/router.tsx` | Ruta pública `/` sin el layout oscuro y ruta comodín para 404 |
 | `frontend/src/features/home/HomePage.test.tsx` | Pruebas de secciones, CTA anónimos, permisos condicionales y panel autorizado |
+| `frontend/src/features/login/LoginPage.tsx` | Marca enlazada a la landing y botón «Volver a la landing» en el login |
+| `frontend/src/features/login/LoginPage.test.tsx` | Prueba de los enlaces de regreso del logotipo y del botón temático |
+| `frontend/src/features/login/login.css` | Estilos del login y del botón de regreso a la landing |
 | `backend/migrations/versions/0005_merge_edu17_hu006.py` | Migración de unión de las cabezas `0004_edu17` y `0004_hu006` para que Alembic tenga una sola cabeza |
 
 #### Validación local
@@ -63,7 +69,7 @@ En la rama `feat/EDU-14-landing-publica`, el frontend y el arranque completo pas
 | Comprobación | Resultado |
 |---|---|
 | Calidad frontend | `npm run lint`, `npm run format:check` y `npm run build` sin errores. |
-| Vitest | 67 pruebas aprobadas, incluidas 3 de `HomePage.test.tsx`. |
+| Vitest | 68 pruebas aprobadas, incluidas 3 de `HomePage.test.tsx` y 1 de `LoginPage.test.tsx`. |
 | Docker Compose | `make docker-up` (`docker compose up --build --wait --wait-timeout 180`) dejó `db`, `api` y `web` healthy. |
 | Alembic | La base existente en `0004_hu006` avanzó a `0005_merge_edu17_hu006 (head) (mergepoint)`; `alembic current --check-heads` y `alembic heads` devuelven una sola cabeza. |
 | Backend en Compose | Ruff check y formato sin errores; pytest con 39 aprobadas y 2 omitidas por condiciones de integración local. |
@@ -72,6 +78,8 @@ En la rama `feat/EDU-14-landing-publica`, el frontend y el arranque completo pas
 ### Interfaz de inicio de sesión {#login}
 
 **EDU-14 · HU-001 · 2026-12-15** — La interfaz está disponible en `/login`. La integración con la autenticación sigue pendiente.
+
+El logotipo de la cabecera y el botón «Volver a la landing» conducen a `/`.
 
 El [commit 558f3e2](https://github.com/EduCentral-Platform/educentral-platform/commit/558f3e2) de `feat/EDU-14-login-ui` incorpora el login sobre `feat/EDU-12-frontend-base`. React Router conserva la portada en `/` y carga el login por separado. Por debajo de 800 px, el panel ilustrado se oculta y el formulario ocupa una sola columna.
 

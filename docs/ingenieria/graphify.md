@@ -57,7 +57,7 @@ uv run --project backend graphify def health
 
 ## Actualización del 24/12/2026 {#actualizacion-2026-12-24}
 
-- **1 116 nodos · 2 579 aristas · 61 comunidades**, 93 % `EXTRACTED`, costo de tokens **0**.
+- **1 117 nodos · 2 585 aristas · 64 comunidades**, 93 % `EXTRACTED`, costo de tokens **0**.
 - La rama `feat/EDU-14-landing-publica` actualiza la landing pública de React/Tailwind y completa la integración reproducible de Graphify: dependencia `graphifyy` en el grupo `dev` de `backend/pyproject.toml` con `backend/uv.lock`, objetivo `make graph` con `PYTHONHASHSEED=0` y reglas para agentes en `AGENTS.md`.
 - La caché AST y los archivos de estado ocultos de `graphify-out/` siguen fuera de Git; solo se versionan `graph.json`, `GRAPH_REPORT.md`, `graph.html` y `manifest.json`.
 
