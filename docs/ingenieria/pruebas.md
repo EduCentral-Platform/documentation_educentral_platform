@@ -9,6 +9,44 @@ sidebar_label: "Pruebas y aceptación"
 
 Unitarias: cálculo, validaciones, permisos y transiciones. Integración: API + PostgreSQL real de pruebas, restricciones y transacciones. UI: validaciones, estados y navegación. E2E: Playwright o escenario manual repetible del flujo principal. Seguridad: accesos cruzados, roles y exportación; rendimiento: medición con dataset sintético. Evidencias: ID, fecha, ambiente, datos, esperado, observado, estado, captura/log sanitizado, PR de corrección si falla.
 
+### EDU-99 · Pruebas de interfaz con Playwright {#edu99}
+
+El [PR #28](https://github.com/EduCentral-Platform/educentral-platform/pull/28) añade recorridos de navegador con datos sintéticos. El 2026-12-24 pasaron los tres recorridos a 360 y 1280 px. También pasaron los scripts de roles y asistencia. Las respuestas HTTP se interceptaron en el navegador. La persistencia, la auditoría y el aislamiento del servidor requieren pruebas de integración independientes.
+
+#### Repetir los recorridos
+
+Usa dos directorios de trabajo del repositorio de código para mantener los scripts disponibles al cambiar la versión de la aplicación. En el primero selecciona la rama de la tabla, usa Node.js 24 y ejecuta `npm ci` y `npm run dev` desde `frontend/`. Reinicia Vite al cambiar de rama.
+
+En el segundo directorio selecciona `feat/EDU-99-interface-e2e`. Desde su raíz, con Python y Playwright para Python disponibles, ejecuta la orden de cada fila. Usa una URL local. Si Chrome no está instalado, define `EDU_CHROME` con la ruta al ejecutable de Chromium.
+
+```bash
+export EDU_URL=http://127.0.0.1:5173
+```
+
+| Rama que sirve Vite | Orden desde el directorio de pruebas | Resultado observado |
+|---|---|---|
+| `main` | `python frontend/e2e/interface.py login` | Rechazo inicial, reintento y acceso al directorio. |
+| `main` | `python frontend/e2e/roles.py` | Creación, asignación y desactivación de roles. |
+| `main` | `python frontend/e2e/attendance.py` | CP08 a CP10 con lista incompleta, confirmación y corrección. |
+| `feat/EDU-56-academic-configuration` | `python frontend/e2e/interface.py catalog` | Rechazo del alta de grado sin nombre. |
+| `feat/EDU-81-grades` | `python frontend/e2e/interface.py grades` | Rechazo del valor fuera de escala y guardado de cero desde una celda vacía. |
+
+En cada recorrido de `interface.py` se vuelve a cargar la vista con una segunda institución sin permisos. Se comprueba el rechazo y la ausencia de datos del primer directorio. El dashboard sigue pendiente de prueba por falta de una vista integrada.
+
+#### Evidencias adicionales de los borradores
+
+Estas comprobaciones se realizaron por separado con Chromium y HTTP simulado. Para reproducirlas usa las [rutas y ramas de frontend](/docs/ingenieria/experiencia/#rutas-frontend).
+
+| Caso | Resultado observado | Comprobación pendiente con API real |
+|---|---|---|
+| CP07 · Sesiones | Alta, filtro de vencidas y cancelación. La opción larga de asignación cabe a 360 px tras `ae1d902`. | Duplicados y vigencia de la asignación. |
+| CP15–17 · Periodos | El intento de cierre informó tres pendientes. Después se simuló un cierre válido y una reapertura con motivo. | Bloqueo de edición docente, auditoría y nueva revisión. |
+| CP20 · Informes | La solicitud CSV conservó el grupo seleccionado y omitió la paginación. | Contenido, protección contra fórmulas, alcance y auditoría. |
+| CP31 · Agenda | Se mantuvo la advertencia de cruce de docente al filtrar por grupo. | Cobertura de horarios y permisos reales. |
+| CP33 · Boletines | Se comprobó el progreso y la descarga simulada. Vitest cubrió duplicados, conflictos parciales y pérdida de autorización. | Elegibilidad, contenido del PDF y protección entre instituciones. |
+
+Para consultar los resultados de CI y el bloqueo de Docker, revisa el [seguimiento del corte](/docs/plan/seguimiento/#frontend-20261224). Para preparar capturas, sigue el [recorrido de contingencia](/docs/entrega/sustentacion/#edu117).
+
 ## 16.2 Matriz inicial de casos
 
 La tabla describe el resultado esperado. Las verificaciones parciales y los resultados observados se registran debajo.
@@ -87,7 +125,7 @@ En Chrome se comprobó el [directorio de usuarios](/docs/ingenieria/experiencia/
 
 **Verificación parcial del frontend · 2026-12-16.** En `educentral-platform`, rama `feat/EDU-20-teacher-assignments`, commit `167a744`, pasaron `tsc --noEmit`, ESLint, Vitest (34 pruebas), Prettier y el build de Vite. Las pruebas añadidas validan filtros, esquemas de fechas/identificadores, métodos y rutas CRUD según OpenAPI, cookies/CSRF y presentación segura de errores 403/404. La interfaz incluye lista paginada, filtros por grupo/materia/fecha, alta, detalle, cambio de vigencia y desactivación confirmada.
 
-Estas pruebas no demuestran persistencia ni autorización de servidor. El checkout backend revisado no registra rutas `/assignments`; no se pudo ejecutar una integración real ni confirmar disponibilidad de grupos, materias y membresías en servicio. Jira mantiene EDU-60 (datos), EDU-61 (backend) y EDU-62 (frontend) en **Por hacer**.
+Estas pruebas no demuestran persistencia ni autorización de servidor. El checkout backend revisado no registra rutas `/assignments`; no se pudo ejecutar una integración real ni confirmar disponibilidad de grupos, materias y membresías en servicio. El 2026-12-24, Chromium detectó un error al montar la página que los tests del cliente HTTP no cubrían. El [PR #30](https://github.com/EduCentral-Platform/educentral-platform/pull/30) conserva la validación de fechas con `safeExtend` y prueba el acceso de solo lectura. El formulario mostró un conflicto HTTP 409 simulado a 360 y 1280 px.
 
 | Criterio | Evidencia frontend | Verificación pendiente |
 |---|---|---|

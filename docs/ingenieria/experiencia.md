@@ -118,11 +118,11 @@ El módulo `frontend/src/features/users/` usa el cliente compartido y el [contra
 | Consulta, reactivación y desactivación | `GET`, `PATCH` y `DELETE /users/{id}` con el identificador de membresía |
 | Catálogo y reemplazo de roles | `GET /roles`, `PUT /users/{id}/roles` |
 
-La edición se limita al estado y los roles. El contrato actual no contempla cambios de nombre o correo, búsqueda por texto ni filtros adicionales. Falta integrar el catálogo de HU-003 y validar con el backend la unicidad del correo, el aislamiento institucional, la revocación de sesiones y la protección del último administrador. Consulta la [evidencia parcial de CP03](/docs/ingenieria/pruebas/#cp03).
+La edición se limita al estado y los roles. El contrato actual no contempla cambios de nombre o correo, búsqueda por texto ni filtros adicionales. El [PR #17](https://github.com/EduCentral-Platform/educentral-platform/pull/17) incorporó la gestión visual de roles. Falta validar con el backend la unicidad del correo, el aislamiento institucional, la revocación de sesiones y la protección del último administrador. Consulta la [evidencia parcial de CP03](/docs/ingenieria/pruebas/#cp03).
 
 ### Asignación de docentes {#asignaciones}
 
-**EDU-20 · HU-007 · 2026-12-16** — La interfaz React/TypeScript y el cliente API están implementados en `feat/EDU-20-teacher-assignments`, commit `167a744`. EDU-20 continúa **En curso** en Jira. EDU-17 está **Lista**; EDU-18, EDU-60 (datos), EDU-61 (backend) y EDU-62 (frontend) figuran **Por hacer**. La integración real queda pendiente: el backend del checkout revisado no registra rutas de asignaciones.
+**EDU-20 · HU-007.** El [PR #13](https://github.com/EduCentral-Platform/educentral-platform/pull/13) incorporó la página de asignaciones. En la revisión del 2026-12-24 se detectó que la ruta fallaba al cargar. Para probar el formulario usa la corrección de EDU-62 y consulta la [evidencia de CP05](/docs/ingenieria/pruebas/#cp05).
 
 La página se abre en `/admin/asignaciones` y el enlace desde Inicio aparece con `assignments.read` o `assignments.manage` de alcance institucional. La lectura lista únicamente las filas que devuelve el servidor. La interfaz muestra filtros de grupo, materia y fecha, paginación y estados de carga, error, vacío y éxito; el formulario permite crear y consultar asignaciones, actualizar la fecha final (único campo modificable definido por `AssignmentPatch`) y desactivar con confirmación. Sigue el estilo de HT-006: Inter, paleta institucional, filas administrativas y controles responsivos.
 
@@ -131,6 +131,26 @@ La gestión requiere `assignments.manage`; los catálogos de grupos/materias usa
 Las escrituras usan cookies de sesión y `X-CSRF-Token`. Respuestas `401`, `403`, `404`, `409` y `422` se traducen a mensajes visibles sin exponer detalles internos. Una consulta directa de una asignación no visible debe ser denegada por el servidor (`403`/`404`); la pantalla informa el rechazo y no presenta datos del recurso. El aislamiento, el filtro de cursos autorizados y la denegación de IDs ajenos requieren implementación y pruebas backend/E2E.
 
 El detalle de rutas y payloads está en [Contratos API](/docs/ingenieria/api/#asignaciones-docentes); las verificaciones frontend y el estado de CP05 están en [Pruebas y aceptación](/docs/ingenieria/pruebas/#cp05). El contrato OpenAPI de `static/edu10/openapi.yaml` es referencia, no evidencia de que el servicio esté desplegado.
+
+### Dónde probar cada pantalla {#rutas-frontend}
+
+**Corte del 2026-12-24.** Elige la rama del PR enlazado y abre la ruta con una sesión de prueba autorizada. Cada fila describe lo que se puede inspeccionar en ese borrador. La rama principal de referencia es `6c87838`. Consulta el [orden de integración](/docs/plan/seguimiento/#frontend-20261224) antes de combinar cambios.
+
+| Tarea y versión | Ruta de la SPA | Qué comprobar |
+|---|---|---|
+| [EDU-53 · #21](https://github.com/EduCentral-Platform/educentral-platform/pull/21) | `/admin/usuarios` | Buscar por nombre o correo y filtrar por estado. El filtro se limita a la página descargada. |
+| [EDU-56 · #20](https://github.com/EduCentral-Platform/educentral-platform/pull/20) | `/admin/configuracion-academica` | Administrar grados, materias, grupos y periodos. Al cambiar la sede debe limpiarse la jornada. |
+| [EDU-62 · #30](https://github.com/EduCentral-Platform/educentral-platform/pull/30) | `/admin/asignaciones` | Abrir el formulario, comprobar vigencias y conservar los datos ante un conflicto. |
+| [EDU-69 · #22](https://github.com/EduCentral-Platform/educentral-platform/pull/22) | `/admin/sesiones` | Crear una sesión por asignación, fecha y bloque. Filtrar vencidas y cancelar con motivo. |
+| [EDU-81 · #23](https://github.com/EduCentral-Platform/educentral-platform/pull/23) | `/docente/notas` | Elegir el esquema y guardar cambios por matrícula y componente. Una celda con valor nulo queda vacía. Una celda ausente del contrato se muestra como N/D. |
+| [EDU-87 · #24](https://github.com/EduCentral-Platform/educentral-platform/pull/24) | `/admin/cierres` | Consultar pendientes al intentar cerrar, confirmar el cierre y justificar la reapertura. |
+| [EDU-93 · #25](https://github.com/EduCentral-Platform/educentral-platform/pull/25) | `/informes` | Filtrar la vista previa. Con permiso de exportación, descargar el CSV con los mismos filtros y sin límite de página. |
+| [EDU-105 · #26](https://github.com/EduCentral-Platform/educentral-platform/pull/26) | `/agenda` | Cambiar de semana, ver fechas de periodos y filtrar por grupo o docente. Los avisos de cruce se calculan sobre las sesiones visibles antes del filtro. |
+| [EDU-111 · #27](https://github.com/EduCentral-Platform/educentral-platform/pull/27) | `/boletines` | Elegir periodo cerrado y grupo. Revisar el progreso, reintentar pendientes y descargar cada PDF autorizado. |
+
+El [contrato OpenAPI](/edu10/openapi.yaml) define la emisión por revisión y matrícula. La vista procesa el grupo de forma secuencial. El progreso corresponde a la sesión de la página. El contrato no ofrece un ZIP ni un proceso que continúe en segundo plano.
+
+Los permisos efectivos de la sesión condicionan los controles. La API debe autorizar cada operación. Consulta las [pruebas reproducibles y sus límites](/docs/ingenieria/pruebas/#edu99).
 
 ## 12.2 Automatización funcional (respuesta a discovery 28)
 
