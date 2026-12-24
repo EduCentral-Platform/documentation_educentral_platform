@@ -27,6 +27,8 @@ docker compose ps
 curl --fail http://127.0.0.1:8000/api/v1/health
 ```
 
+El mismo arranque está disponible como `make docker-up` y el apagado como `make docker-down`.
+
 La API aplica Alembic al arrancar. Vite responde en el puerto 5173 y Swagger en `/docs` del puerto 8000. `docker compose down` detiene los servicios y conserva el volumen de PostgreSQL. El [README del código](https://github.com/EduCentral-Platform/educentral-platform/blob/main/README.md) contiene los comandos de trabajo y validación. [Evidencia local de HT-004](/docs/ingenieria/pruebas/#ht-004).
 
 Variables propuestas: `DATABASE_URL`, `APP_ENV`, `SESSION_SECRET` (si la implementación lo utiliza), `SESSION_TTL_MINUTES`, `ALLOWED_ORIGINS` (si aplica), `MAX_UPLOAD_BYTES`, y `AI_API_KEY`, `AI_MODEL` y `AI_PROVIDER` **obligatorios para el asistente** (OpenRouter). Validar valores obligatorios al iniciar. No hay código, comandos de aprovisionamiento ni secretos reales en este documento.

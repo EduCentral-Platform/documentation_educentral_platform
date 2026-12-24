@@ -55,6 +55,12 @@ uv run --project backend graphify def health
 - Consultas verificadas: `query` resolvió el flujo frontend → `fetchHealth()` → `/api/v1/health` → `check_database()`; `def health` devolvió `backend/src/educentral/api/routes/health.py:27`.
 - El reporte incluye frescura por commit (`ddf1848c`): si el `HEAD` avanza, el grafo se regenera.
 
+## Actualización del 24/12/2026 {#actualizacion-2026-12-24}
+
+- **1 116 nodos · 2 579 aristas · 61 comunidades**, 93 % `EXTRACTED`, costo de tokens **0**.
+- La rama `feat/EDU-14-landing-publica` actualiza la landing pública de React/Tailwind y completa la integración reproducible de Graphify: dependencia `graphifyy` en el grupo `dev` de `backend/pyproject.toml` con `backend/uv.lock`, objetivo `make graph` con `PYTHONHASHSEED=0` y reglas para agentes en `AGENTS.md`.
+- La caché AST y los archivos de estado ocultos de `graphify-out/` siguen fuera de Git; solo se versionan `graph.json`, `GRAPH_REPORT.md`, `graph.html` y `manifest.json`.
+
 ## Reglas de mantenimiento
 
 1. Después de modificar código, ejecuta `make graph` y commitea `graphify-out/graph.json`, `GRAPH_REPORT.md`, `graph.html` y `manifest.json` **junto con el cambio** (PR verde incluye grafo al día).
