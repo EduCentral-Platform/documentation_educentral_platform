@@ -87,7 +87,11 @@ En Chrome se comprobó el [directorio de usuarios](/docs/ingenieria/experiencia/
 
 **Verificación parcial del frontend · 2026-12-24.** En el repositorio de código, rama `feat/EDU-15-institution-settings`, pasaron `npm run lint`, `npm run format:check`, `npm run test` y `npm run build` (TypeScript y Vite). Vitest ejecutó 90 pruebas, 21 del módulo `features/organization`: 9 unitarias de esquemas, contrato API y errores, y 12 de flujo de la pantalla.
 
-La pantalla se probó con un backend simulado en las pruebas; el contrato se tomó de la rama `feat/EDU-15-organization-api`, cuyas rutas todavía no están integradas en `main`. Las pruebas no demuestran persistencia, aislamiento ni autorización de servidor.
+La pantalla se probó con un backend simulado en las pruebas de Vitest; el contrato backend se integró con `main` en el PR #34. El 2026-12-25 se ejecutó la validación de API/PostgreSQL descrita abajo. Sigue pendiente el recorrido de navegador con la API real y el cierre del PR backend.
+
+**Verificación de API y PostgreSQL en Compose · 2026-12-25.** Sobre la rama `feat/EDU-15-organization-api` actualizada con `main` (PR #34), `docker compose up --build --wait --wait-timeout 180` dejó `db`, `api` y `web` healthy. `alembic current --check-heads` devolvió `0005_merge_edu17_hu006 (head) (mergepoint)`. El seed sintético se ejecutó sin errores y `pytest -o addopts='' -v tests/test_organization_api.py` aprobó **4 de 4** pruebas sin omitir la integración PostgreSQL (`test_organization_crud_logo_and_isolation_in_postgres PASSED`). Un smoke HTTP contra `http://127.0.0.1:5173/api/v1` confirmó: `admin.norte` lee Norte, lista 3 sedes y 2 jornadas en la sede principal, crea una sede, recibe `409 DUPLICATE` al repetir el nombre y desactiva con `204`; `docente.multi` recibe `403` al intentar crear una sede, cambia a Sur, lee `Colegio Demo Sur` y recibe `404` al consultar por ID la sede de Norte. El detalle de los escenarios frontend sigue en la tabla siguiente.
+
+**Para cerrar CP04**, fusionar el PR #34 en `main`, ejecutar el recorrido de navegador con la API real y Playwright sobre `http://127.0.0.1:5173/login` con las cuentas demo `admin.norte` y `docente.multi`: editar institución y logo con verificación de versión y recarga, alta/edición/desactivación/reactivación de sede y jornada, rechazo de sede inactiva y conflicto de duplicado; confirmar la persistencia tras recargar, la vista de solo lectura del docente y el aislamiento en Sur, y adjuntar capturas sanitizadas de escritorio y móvil.
 
 | Escenario | Evidencia del frontend |
 |---|---|
@@ -98,7 +102,7 @@ La pantalla se probó con un backend simulado en las pruebas; el contrato se tom
 | Permisos y sesión | `institution.read` deja la vista en solo lectura sin acciones de escritura; alcance distinto de `institution` muestra acceso denegado sin consultar configuración; `401` redirige a `/login` sin consultar institución ni sedes. |
 | Caché y estados | Claves de TanStack Query separadas por usuario e institución; estados de carga, error, vacío y éxito visibles y anunciados. |
 
-**Para cerrar CP04**, levantar la API de `feat/EDU-15-organization-api` con PostgreSQL y las dos instituciones demo, iniciar con una cuenta con `institution.manage` y otra con `institution.read`, y repetir: edición de institución y logo con verificación de versión y recarga, alta/edición/desactivación/reactivación de sede y jornada, rechazo de sede inactiva, conflicto de duplicado y de versión, y comprobación de que los cambios de la institución A no se leen ni modifican desde la institución B. Validar además la persistencia tras recargar y la respuesta `403` sin CSRF. Registrar evidencia sanitizada, captura de la pantalla en escritorio y móvil y el PR revisado.
+**Para cerrar CP04**, fusionar el PR #34, ejecutar el recorrido de navegador con la API real y confirmar la persistencia tras recargar y reiniciar el servicio, con capturas sanitizadas de escritorio y móvil.
 
 ### CP05 · Asignaciones docentes {#cp05}
 

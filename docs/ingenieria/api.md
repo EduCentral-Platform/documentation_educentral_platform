@@ -163,7 +163,7 @@ Los errores usan el sobre estándar `{code, message, details, request_id}`. Pend
 
 ## EDU-15 · Institución, sedes y jornadas {#edu-15}
 
-Contrato de backend desarrollado en la rama `feat/EDU-15-organization-api` y consumido por la pantalla frontend de la rama `feat/EDU-15-institution-settings`; al corte del 2026-12-24 esas rutas aún no están integradas en `main`. OpenAPI se genera en `/openapi.json` bajo la etiqueta de organización. Las rutas usan el prefijo `/api/v1`.
+Contrato de backend desarrollado en la rama `feat/EDU-15-organization-api` e integrado con `main` en el [PR #34](https://github.com/EduCentral-Platform/educentral-platform/pull/34); la pantalla frontend está integrada en `main` desde el [PR #33](https://github.com/EduCentral-Platform/educentral-platform/pull/33). OpenAPI se genera en `/openapi.json` bajo la etiqueta de organización. Las rutas usan el prefijo `/api/v1`.
 
 Todas exigen sesión válida con membresía e institución activa; la institución se toma de la sesión y el cliente nunca envía `institution_id`. Las lecturas requieren `institution.read` y las escrituras `institution.manage`, siempre con alcance `institution`. Las mutaciones requieren cookie de sesión y `X-CSRF-Token`.
 

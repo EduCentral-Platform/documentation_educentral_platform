@@ -122,7 +122,7 @@ La edición se limita al estado y los roles. El contrato actual no contempla cam
 
 ### Configuración institucional {#institucion}
 
-**EDU-15 · HU-002 · 2026-12-24** — La pantalla está en `/admin/institucion`, protegida por sesión activa y alcance institucional. Se llega desde **Inicio → Configurar institución**, desde el acceso «Institución» de los paneles de usuarios y roles, o por ruta directa; el enlace aparece con `institution.read` o `institution.manage`. Si la persona solo tiene `institution.manage` sin otros permisos administrativos, el inicio de sesión la dirige a esta pantalla.
+**EDU-15 · HU-002 · 2026-12-24** — La pantalla está integrada en `main` mediante el PR #33 y se sirve en `/admin/institucion`, protegida por sesión activa y alcance institucional. Se llega desde **Inicio → Configurar institución**, desde el acceso «Institución» de los paneles de usuarios y roles, o por ruta directa; el enlace aparece con `institution.read` o `institution.manage`. Si la persona solo tiene `institution.manage` sin otros permisos administrativos, el inicio de sesión la dirige a esta pantalla.
 
 #### Secciones y acciones
 
@@ -168,7 +168,7 @@ Rutas relativas a `frontend/src/features/organization/` en el repositorio de có
 
 #### Validación local
 
-En la rama `feat/EDU-15-institution-settings`, el frontend pasó `npm run lint`, `npm run format:check`, `npm run test` y `npm run build` sin errores. Vitest ejecutó 90 pruebas, 21 de ellas del módulo de organización: 9 unitarias de esquemas/API y 12 de flujo de la pantalla. El detalle de escenarios y lo pendiente para cerrar CP04 está en [Pruebas y aceptación](/docs/ingenieria/pruebas/#cp04) y el contrato en [Contratos API](/docs/ingenieria/api/#edu-15).
+En la rama `feat/EDU-15-institution-settings`, integrada en `main` con el PR #33, el frontend pasó `npm run lint`, `npm run format:check`, `npm run test` y `npm run build` sin errores. Vitest ejecutó 90 pruebas, 21 de ellas del módulo de organización: 9 unitarias de esquemas/API y 12 de flujo de la pantalla. El contrato backend se integra en el PR #34 y su validación con PostgreSQL está en [CP04](/docs/ingenieria/pruebas/#cp04); el contrato completo está en [Contratos API](/docs/ingenieria/api/#edu-15).
 
 ### Asignación de docentes {#asignaciones}
 
