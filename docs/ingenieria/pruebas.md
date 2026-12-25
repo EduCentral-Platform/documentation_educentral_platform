@@ -18,7 +18,7 @@ La tabla describe el resultado esperado. Las verificaciones parciales y los resu
 | CP01 | HU-001 | Credencial válida e inválida; logout | Sesión válida; errores genéricos; sesión revocada. Ver [verificaciones parciales de la interfaz](/docs/ingenieria/experiencia/#login). |
 | CP02 | HU-003 | Crear rol personalizado y asignar dos roles | Permisos delegables efectivos sin escalamiento |
 | CP03 | HU-004 | Desactivar usuario / último admin | Usuario sin acceso; último admin protegido. Ver [verificación parcial](#cp03). |
-| CP04 | HU-005/006 | CRUD y referencia inválida | Datos válidos persisten, inválidos se rechazan |
+| CP04 | HU-005/006 | CRUD y referencia inválida | Datos válidos persisten, inválidos se rechazan. Ver [verificación parcial de configuración institucional](#cp04). |
 | CP05 | HU-007 | CRUD de asignación; docente consulta otro grupo; acceso por ID ajeno | Mutaciones válidas persisten; cursos filtrados y recurso ajeno denegado sin exponer datos. Ver [verificación parcial](#cp05). |
 | CP06 | HT-003 | Usuario institución A accede a estudiante B por ID | Denegado, sin lectura ni mutación |
 | CP07 | HU-008/009 | Dos sesiones en día y reenvío de lote | Bloques válidos; cero duplicados |
@@ -82,6 +82,27 @@ En Chrome se comprobó el [directorio de usuarios](/docs/ingenieria/experiencia/
 | Último administrador | Ante `LAST_ADMIN`, la ficha pide asignar otro administrador y no anuncia una desactivación exitosa. |
 
 **Para cerrar CP03**, repetir con sesiones reales de prueba en dos instituciones. Verificar que la desactivación invalida el acceso a la institución afectada, que no modifica la otra membresía y que el servidor impide retirar al último administrador tanto por desactivación como por cambio de roles. Comprobar la persistencia después de recargar.
+
+### CP04 · Configuración institucional, sedes y jornadas {#cp04}
+
+**Verificación parcial del frontend · 2026-12-24.** En el repositorio de código, rama `feat/EDU-15-institution-settings`, pasaron `npm run lint`, `npm run format:check`, `npm run test` y `npm run build` (TypeScript y Vite). Vitest ejecutó 90 pruebas, 21 del módulo `features/organization`: 9 unitarias de esquemas, contrato API y errores, y 12 de flujo de la pantalla.
+
+La pantalla se probó con un backend simulado en las pruebas de Vitest; el contrato backend se integró con `main` en el PR #34. El 2026-12-25 se ejecutó la validación de API/PostgreSQL descrita abajo. Sigue pendiente el recorrido de navegador con la API real y el cierre del PR backend.
+
+**Verificación de API y PostgreSQL en Compose · 2026-12-25.** Sobre la rama `feat/EDU-15-organization-api` actualizada con `main` (PR #34), `docker compose up --build --wait --wait-timeout 180` dejó `db`, `api` y `web` healthy. `alembic current --check-heads` devolvió `0005_merge_edu17_hu006 (head) (mergepoint)`. El seed sintético se ejecutó sin errores y `pytest -o addopts='' -v tests/test_organization_api.py` aprobó **4 de 4** pruebas sin omitir la integración PostgreSQL (`test_organization_crud_logo_and_isolation_in_postgres PASSED`). Un smoke HTTP contra `http://127.0.0.1:5173/api/v1` confirmó: `admin.norte` lee Norte, lista 3 sedes y 2 jornadas en la sede principal, crea una sede, recibe `409 DUPLICATE` al repetir el nombre y desactiva con `204`; `docente.multi` recibe `403` al intentar crear una sede, cambia a Sur, lee `Colegio Demo Sur` y recibe `404` al consultar por ID la sede de Norte. El detalle de los escenarios frontend sigue en la tabla siguiente.
+
+**Para cerrar CP04**, fusionar el PR #34 en `main`, ejecutar el recorrido de navegador con la API real y Playwright sobre `http://127.0.0.1:5173/login` con las cuentas demo `admin.norte` y `docente.multi`: editar institución y logo con verificación de versión y recarga, alta/edición/desactivación/reactivación de sede y jornada, rechazo de sede inactiva y conflicto de duplicado; confirmar la persistencia tras recargar, la vista de solo lectura del docente y el aislamiento en Sur, y adjuntar capturas sanitizadas de escritorio y móvil.
+
+| Escenario | Evidencia del frontend |
+|---|---|
+| Datos institucionales | Carga de `GET /institution`, guardado con `expected_version` y `X-CSRF-Token`, versión incrementada y segundo guardado con la versión actualizada. Validación de nombre, zona IANA y color; conservación de datos y mensajes seguros ante `DUPLICATE` y `VERSION_CONFLICT`, con recarga de los datos vigentes. |
+| Logo | Rechazo local de archivo vacío, SVG, formato distinto de PNG/JPEG y archivo mayor a 2 MiB. Envío `multipart` con `expected_version` y sin `Content-Type` manual; `has_logo` muestra la imagen autenticada con versión; `422` se traduce sin exponer detalles. |
+| Sedes | Alta, edición, desactivación con `DELETE` y confirmación, y reactivación con `PATCH {status: "active"}`. `DUPLICATE` conserva el diálogo y los datos escritos. Estado vacío explícito y recuperación de error de carga con **Reintentar**. |
+| Jornadas | Alta, edición, desactivación y reactivación con horas locales convertidas a `HH:MM:SS`; valida intervalo invertido antes de enviar y conserva el diálogo ante `REFERENCE_CONFLICT`. Una sede inactiva bloquea el alta y muestra su estado vacío. |
+| Permisos y sesión | `institution.read` deja la vista en solo lectura sin acciones de escritura; alcance distinto de `institution` muestra acceso denegado sin consultar configuración; `401` redirige a `/login` sin consultar institución ni sedes. |
+| Caché y estados | Claves de TanStack Query separadas por usuario e institución; estados de carga, error, vacío y éxito visibles y anunciados. |
+
+**Para cerrar CP04**, fusionar el PR #34, ejecutar el recorrido de navegador con la API real y confirmar la persistencia tras recargar y reiniciar el servicio, con capturas sanitizadas de escritorio y móvil.
 
 ### CP05 · Asignaciones docentes {#cp05}
 
