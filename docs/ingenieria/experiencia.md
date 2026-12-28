@@ -14,7 +14,7 @@ sidebar_label: "UX y automatización"
 | Institución | Admin | Marca, sedes y jornadas |
 | Usuarios y roles | Admin | Tabla, búsqueda, formulario, asignación y desactivación |
 | Estudiantes | Admin/docente | Lista por alcance, ficha, matrícula |
-| Configuración académica | Admin | Grados, grupos, materias, periodos, escala |
+| Configuración académica | Admin | Años académicos, grados, grupos, materias, periodos y apertura |
 | Asignaciones y sesiones | Admin | Vínculo docente-grupo-materia, sesiones esperadas |
 | Mi operación | Docente | Cursos asignados y pendientes |
 | Asistencia | Docente | Lista móvil, estados, borrador y confirmación |
@@ -169,6 +169,36 @@ Rutas relativas a `frontend/src/features/organization/` en el repositorio de có
 #### Validación local
 
 En la rama `feat/EDU-15-institution-settings`, integrada en `main` con el PR #33, el frontend pasó `npm run lint`, `npm run format:check`, `npm run test` y `npm run build` sin errores. Vitest ejecutó 90 pruebas, 21 de ellas del módulo de organización: 9 unitarias de esquemas/API y 12 de flujo de la pantalla. El contrato backend se integra en el PR #34 y su validación con PostgreSQL está en [CP04](/docs/ingenieria/pruebas/#cp04); el contrato completo está en [Contratos API](/docs/ingenieria/api/#edu-15).
+
+### Configuración académica {#academica}
+
+**EDU-18 · HU-005 · 2026-12-28** — Pantalla integrada en la rama `feat/EDU-18-academic-configuration` en `/admin/configuracion-academica`, protegida por sesión activa y permiso `catalog.read` de alcance institucional. Se llega desde **Inicio → Configuración académica**; si la persona solo tiene ese permiso administrativo, el botón principal del inicio también abre esta pantalla.
+
+La interfaz administra **años académicos, grados, grupos, materias y periodos** en pestañas. Cada pestaña tiene listado paginado, estado vacío explícito, estados de carga y error con **Reintentar**, y acciones de alta, edición y desactivación lógica con confirmación. Los periodos planificados incluyen la acción **Abrir**, que pide confirmación y envía `expected_version`; si la suma de pesos vigentes no es 100 %, el servidor responde `INVALID_WEIGHT_SUM` y la interfaz muestra el mensaje sin cambiar el estado del periodo.
+
+| Bloque | Comportamiento |
+|---|---|
+| Años académicos | Alta con número de 1900 a 9999 y rango de fechas; edición solo de fechas; validación local y del servidor de fin posterior al inicio y de solapamientos. |
+| Grados | Nombre y orden numérico de 0 a 32767; edición de ambos campos y protección de referencias con grupos activos. |
+| Grupos | Formulario con nombre, año académico, grado, sede y jornada. La jornada se carga y filtra según la sede elegida; al cambiar de sede se limpia la jornada y se muestra «Sin opciones» si no hay jornadas activas. Al guardar se invalida la caché de `GET /groups` usada por Asignaciones. |
+| Materias | Nombre y código; edición del nombre y unicidad de código por institución; al guardar se invalida la caché de `GET /subjects` usada por Asignaciones. |
+| Periodos | Nombre, año, fechas y peso con hasta dos decimales; edición y apertura con versión; bloqueo de cambios cuando el estado no es planificado; mensajes por `VERSION_CONFLICT`, `PERIOD_STATE_CONFLICT`, `DUPLICATE` y `REFERENCE_CONFLICT`. |
+
+Los formularios usan React Hook Form y Zod; las consultas y mutaciones usan TanStack Query con claves que incluyen el usuario y la institución activa. Las escrituras envían `X-CSRF-Token`. Con `catalog.read` y sin `catalog.manage` o `period.manage`, la pantalla queda en solo lectura y no muestra acciones de escritura. Los botones y campos tienen etiquetas accesibles, los errores usan `role="alert"` y los estados usan `role="status"`.
+
+#### Archivos principales
+
+Rutas relativas a `frontend/src/features/academic/` en el repositorio de código.
+
+| Archivo | Responsabilidad |
+|---|---|
+| `AcademicPage.tsx` | Sesión, permisos, pestañas, listado, acciones, apertura de periodos y estados |
+| `CatalogForm.tsx` | Formularios RHF/Zod y selector dependiente de sede y jornada |
+| `academic.api.ts` | Listados, opciones, guardado, apertura y mensajes de error por código |
+| `academic.types.ts` | Esquemas Zod y etiquetas de recursos y estados |
+| `AcademicPage.test.tsx` | Pruebas de flujo, permisos, validaciones, versión y apertura |
+
+También se actualizaron `frontend/src/router.tsx`, `frontend/src/features/users/users.types.ts`, `frontend/src/features/home/HomePage.tsx` y las pruebas de Inicio. El contrato está en [Contratos API · EDU-18](/docs/ingenieria/api/#edu-18), el detalle técnico en [HU-005](/docs/ingenieria/HU-005/) y la evidencia en [Pruebas · EDU-18](/docs/ingenieria/pruebas/#edu-18).
 
 ### Asignación de docentes {#asignaciones}
 

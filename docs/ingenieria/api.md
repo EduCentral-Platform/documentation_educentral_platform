@@ -226,3 +226,76 @@ Ejemplo de respuesta de jornada:
 ```
 
 El frontend valida con Zod antes de enviar, convierte las horas `HH:mm` a `HH:MM:SS`, presenta mensajes seguros para cada `code` y conserva los datos de los formularios ante conflictos. La UI y la validación local se detallan en [Experiencia · Configuración institucional](/docs/ingenieria/experiencia/#institucion); la evidencia parcial está en [CP04](/docs/ingenieria/pruebas/#cp04).
+
+## EDU-18 · Configuración académica {#edu-18}
+
+Contrato implementado en la rama `feat/EDU-18-academic-configuration` conforme a [OpenAPI EDU-10](/edu10/openapi.yaml) y al modelo físico de [Datos · EDU-10](/docs/ingenieria/modelo-datos-edu10/). Las rutas usan el prefijo `/api/v1` y se agrupan en las etiquetas `academic-years`, `grade-levels`, `groups`, `subjects` y `periods` de OpenAPI.
+
+Todas las operaciones exigen sesión válida con membresía e institución activa; la institución se toma de la sesión y el cliente no envía `institution_id`. Las lecturas requieren `catalog.read` con alcance `institution`; la escritura de años, grados, grupos y materias requiere `catalog.manage`, y la escritura y apertura de periodos requiere `period.manage`, también con alcance `institution`. Las mutaciones requieren cookie de sesión y `X-CSRF-Token`. Todas las tablas tienen RLS forzado por `institution_id` y las claves foráneas son compuestas para impedir referencias cruzadas entre instituciones.
+
+| Método y ruta | Permiso | Uso y respuesta |
+|---|---|---|
+| `GET`, `POST /academic-years` | `catalog.read` / `catalog.manage` | Listado paginado o alta con `year`, `start_date` y `end_date`; `201 AcademicYear`. |
+| `GET`, `PATCH`, `DELETE /academic-years/{id}` | lectura / `catalog.manage` | Consulta, edición de fechas o desactivación lógica (`204`). `DELETE` responde `409 REFERENCE_CONFLICT` si hay grupos activos o periodos vigentes. |
+| `GET`, `POST /grade-levels` | `catalog.read` / `catalog.manage` | Listado ordenado o alta con `name` y `order_index` (0 a 32767); `201 GradeLevel`. |
+| `GET`, `PATCH`, `DELETE /grade-levels/{id}` | lectura / `catalog.manage` | Consulta, edición de `name` u `order_index` o desactivación lógica; bloquea si hay grupos activos. |
+| `GET`, `POST /groups` | `catalog.read` / `catalog.manage` | Listado con filtros opcionales `academic_year_id`, `shift_id` y `campus_id`, o alta con `name`, `shift_id`, `grade_level_id` y `academic_year_id`; `201 Group`. |
+| `GET`, `PATCH`, `DELETE /groups/{id}` | lectura / `catalog.manage` | Consulta, edición de `name` o desactivación lógica; bloquea si hay matrículas activas. |
+| `GET`, `POST /subjects` | `catalog.read` / `catalog.manage` | Listado o alta con `name` (máximo 160) y `code` (máximo 40); `201 Subject`. |
+| `GET`, `PATCH`, `DELETE /subjects/{id}` | lectura / `catalog.manage` | Consulta, edición de `name` o desactivación lógica. |
+| `GET`, `POST /periods` | `catalog.read` / `period.manage` | Listado con filtros opcionales `academic_year_id` y `status`, o alta con `name`, `academic_year_id`, `start_date`, `end_date` y `weight_percent`; `201 Period` en estado `planned` y versión 1. |
+| `GET`, `PATCH`, `DELETE /periods/{id}` | lectura / `period.manage` | Consulta, edición planificada con `expected_version` o desactivación lógica de un periodo `planned`. |
+| `POST /periods/{id}/open` | `period.manage` | Body `{ "expected_version": n }`; pasa de `planned` a `open` e incrementa `version`. |
+
+### Esquemas y reglas {#edu-18-esquemas}
+
+- `AcademicYear`: `id`, `year` (1900 a 9999), `start_date`, `end_date` y `status` (`active`/`inactive`). `POST` exige `year`, `start_date` y `end_date`; `PATCH` solo permite fechas y exige al menos una. Un año no puede solaparse con otro de la misma institución y su rango debe cubrir los periodos existentes.
+- `GradeLevel`: `id`, `name`, `order_index` (0 a 32767) y `status`. `POST` exige `name` y `order_index`; `PATCH` acepta `name` y/o `order_index`.
+- `Group`: `id`, `name`, `shift_id`, `grade_level_id`, `academic_year_id` y `status`. `POST` exige todas las referencias; `PATCH` solo permite `name`. Las referencias deben estar activas y pertenecer a la institución activa.
+- `Subject`: `id`, `name`, `code` y `status`. `POST` exige `name` y `code`; `PATCH` solo permite `name`; el código es único por institución.
+- `Period`: `id`, `name`, `academic_year_id`, `start_date`, `end_date`, `weight_percent`, `status` (`planned`/`open`/`closed`/`inactive`) y `version` (entero ≥ 1). `POST` exige nombre, año, fechas y peso; `PATCH` acepta `name`, fechas y/o `weight_percent` más `expected_version`. El periodo debe quedar dentro del rango del año y no puede solaparse con otro periodo no inactivo del mismo año.
+- `weight_percent` se envía como texto con patrón `^(100(\.0{1,2})?|[0-9]{1,2}(\.[0-9]{1,2})?)$`, se guarda como `numeric` entre 0 y 100 con escala máxima 2 y se devuelve normalizado a dos decimales (`"40.00"`). Un valor numérico o con más decimales responde `422`.
+- Al abrir un periodo, la suma de `weight_percent` de todos los periodos no inactivos del mismo año debe ser `100.00`; de lo contrario responde `422 INVALID_WEIGHT_SUM` con `details.expected` y `details.observed`. Solo se abre un periodo `planned`; editar, abrir o desactivar en otro estado responde `409 PERIOD_STATE_CONFLICT`.
+- `DELETE` en catálogos es desactivación lógica e idempotente cuando el registro ya está inactivo; no existe reactivación expuesta por `PATCH`. Los listados responden `{ items, limit, offset, total }` con `limit` entre 1 y 100 (50 por defecto) y `offset` mayor o igual a 0.
+- `POST /periods/{id}/close`, `POST /periods/{id}/reopen` y `GET /periods/{id}/revisions` no forman parte de EDU-18: dependen de calificaciones, pendientes y boletines.
+
+| Estado | Código | Situación |
+|---|---|---|
+| `401` | `AUTH_REQUIRED` | Sesión ausente, inválida o expirada. |
+| `403` | `FORBIDDEN` / `CSRF_INVALID` / `INSTITUTION_REQUIRED` | Falta permiso institucional, falla CSRF o no hay institución activa. |
+| `404` | `NOT_FOUND` | Recurso inexistente o perteneciente a otra institución. |
+| `409` | `DUPLICATE` | Año, nombre o código duplicado en el ámbito correspondiente. |
+| `409` | `REFERENCE_CONFLICT` | Solapamiento de fechas, referencia inactiva, recurso referenciado o cambio de rango incompatible. |
+| `409` | `VERSION_CONFLICT` | `expected_version` desactualizado al editar o abrir un periodo; incluye `details.current_version`. |
+| `409` | `PERIOD_STATE_CONFLICT` | Transición de periodo no permitida desde su estado actual. |
+| `422` | `INVALID_INPUT` | Datos, longitudes, fechas, pesos o campos editables inválidos. |
+| `422` | `INVALID_WEIGHT_SUM` | Suma de pesos vigentes distinta de `100.00` al abrir un periodo. |
+
+Ejemplo de alta de periodo:
+
+```json
+{
+  "name": "Primer periodo",
+  "academic_year_id": "11111111-1111-4111-8111-111111111111",
+  "start_date": "2026-01-15",
+  "end_date": "2026-04-30",
+  "weight_percent": "40"
+}
+```
+
+Respuesta `201`:
+
+```json
+{
+  "id": "22222222-2222-4222-8222-222222222222",
+  "name": "Primer periodo",
+  "academic_year_id": "11111111-1111-4111-8111-111111111111",
+  "start_date": "2026-01-15",
+  "end_date": "2026-04-30",
+  "weight_percent": "40.00",
+  "status": "planned",
+  "version": 1
+}
+```
+
+La pantalla y su integración con asignaciones están en [Experiencia · Configuración académica](/docs/ingenieria/experiencia/#academica); la evidencia de pruebas y la migración legada están en [Pruebas · EDU-18](/docs/ingenieria/pruebas/#edu-18) y [HU-005](/docs/ingenieria/HU-005/).

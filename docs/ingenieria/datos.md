@@ -45,6 +45,8 @@ No almacenar nombres de docentes o estudiantes repetidos en tablas de asistencia
 
 En EDU-16 los roles son por institución: no existe `roles.scope` ni roles globales con `institution_id` nulo. El catálogo `permissions` se identifica por `code` y es global; `role_permissions` guarda `(permission_code, scope)` con alcance `institution`, `assignment`, `group` u `own`; `membership_roles` conserva las asignaciones. La desactivación de un rol es lógica: mantiene `role_permissions` y `membership_roles`, y la consulta de permisos efectivos excluye los roles inactivos. La asignación de roles a membresías corresponde a HU-004 (EDU-17).
 
+En HU-005 (EDU-18) se materializó el catálogo académico canónico de EDU-10 con claves primarias compuestas `(institution_id, id)`: `academic_years`, `academic_periods`, `grade_levels`, `groups` y `subjects`. Todas tienen RLS forzado y referencias compuestas por institución. Los años no se solapan por institución y su rango cubre los periodos; los periodos aplican exclusión GiST por año solo entre registros no inactivos, con `weight_percent` numérico entre 0 y 100 de máximo dos decimales y `version` positiva. Los grupos referencian año, jornada y grado y conservan unicidad por institución, año, jornada y nombre. La migración `0006_edu18` trasladó los grupos provisionales de `student_groups` a `groups` con UUID sintético determinista para las referencias legadas (`1900`, sede, jornada y grado legados) y cambió las claves foráneas de `enrollments` y `enrollment_history` sin perder grupos inactivos ni historial. El detalle está en [HU-005](/docs/ingenieria/HU-005/) y [Contratos API · EDU-18](/docs/ingenieria/api/#edu-18).
+
 ## 10.2 Diagrama ER simplificado (núcleo)
 
 ```mermaid

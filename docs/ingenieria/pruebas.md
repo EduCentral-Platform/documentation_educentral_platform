@@ -104,6 +104,34 @@ La pantalla se probó con un backend simulado en las pruebas de Vitest; el contr
 
 **Para cerrar CP04**, fusionar el PR #34, ejecutar el recorrido de navegador con la API real y confirmar la persistencia tras recargar y reiniciar el servicio, con capturas sanitizadas de escritorio y móvil.
 
+### EDU-18 · HU-005 · Configuración académica {#edu-18}
+
+**Verificación local · 2026-12-28.** En la rama `feat/EDU-18-academic-configuration` se ejecutaron las migraciones y pruebas sobre PostgreSQL 16 local con datos sintéticos; el frontend se probó con Vitest y compilación de producción.
+
+| Comprobación | Comando | Resultado |
+|---|---|---|
+| Migraciones | `uv run alembic upgrade head`, `downgrade 0005_merge_edu17_hu006` y `upgrade head` | `0006_edu18 (head)`; el downgrade restaura `student_groups`, claves foráneas y permisos, y el re-upgrade vuelve al estado esperado. |
+| Correspondencia de metadatos | `uv run alembic check` | Sin operaciones nuevas detectadas. |
+| Calidad backend | `uv run ruff check .` y `uv run ruff format --check .` | Sin errores. |
+| Suite backend | `uv run pytest` | 60 recolectadas: 58 aprobadas y 2 omitidas por requerir rol PostgreSQL sin privilegios elevados o el entorno completo de pruebas. |
+| Pruebas de la historia | `tests/test_academics.py`, `tests/test_students.py`, `tests/test_migration_edu18.py` | 10 pruebas aprobadas: esquemas, OpenAPI, permisos, CSRF, aislamiento, ciclo de vida, filtros, referencias, periodos, restricciones PostgreSQL, estudiantes y migración legada. |
+| Calidad frontend | `npm run lint`, `npm run format:check` | Sin errores. |
+| Vitest | `npm run test` con Node 24 | 97 pruebas aprobadas en 13 archivos; 6 del módulo académico. |
+| Build | `npm run build` | TypeScript y Vite sin errores. |
+
+Cobertura relevante:
+
+- `test_academic_schema_validations` y `test_academic_openapi_contract`: años fuera de rango, fechas invertidas, campos editables vacíos, pesos con patrón inválido, `expected_version` obligatorio en `PeriodPatch` y contrato OpenAPI de las cinco etiquetas y la apertura.
+- `test_academic_authentication_and_permissions`: `401` sin sesión, `403 FORBIDDEN` para un docente sin permisos, `403 CSRF_INVALID`, paginación fuera de límite y filtro UUID inválido.
+- `test_academic_catalogs_lifecycle_and_isolation`: CRUD de años, grados, grupos y materias; duplicados `409 DUPLICATE`; solapamientos y referencias inactivas `409 REFERENCE_CONFLICT`; filtros por sede, jornada y año; aislamiento en dos instituciones; protección de año, grado y grupo con matrículas activas; conservación del historial tras retirar la matrícula.
+- `test_academic_periods_weights_version_and_open`: rango dentro del año, exclusión por fechas, normalización de pesos, edición con `expected_version`, `409 VERSION_CONFLICT` con `current_version`, `422 INVALID_WEIGHT_SUM` con `expected` y `observed`, apertura exitosa, `409 PERIOD_STATE_CONFLICT` y bloqueo de edición/desactivación en estados no planificados.
+- `test_academic_cross_tenant_period_open_and_filters`: un administrador de otra institución no lista ni modifica recursos de la primera; puede repetir año y código en su propia institución.
+- `test_academic_database_constraints`: comprobaciones directas de unicidad, fechas, pesos, estado, versión, exclusión GiST parcial por estado no inactivo y claves foráneas compuestas en PostgreSQL.
+- `test_legacy_student_groups_migration_preserves_history_and_downgrade`: base descartable con grupos activos e inactivos de nombre repetido y una matrícula; verifica UUID, estados, sufijo legado, año 1900, referencias, permisos y restauración en el downgrade.
+- `AcademicPage.test.tsx`: flujo de alta de grupo con sede y jornada dependientes, validación de fechas y pesos, edición de años, solo lectura, estado vacío, confirmación ante conflicto, versión del periodo, apertura y mensajes de `INVALID_WEIGHT_SUM` y `VERSION_CONFLICT`. `HomePage.test.tsx` verifica el enlace y el panel principal con `catalog.read`.
+
+Pendientes para cerrar la verificación integral: ejecutar el recorrido E2E en navegador con la API real y el entorno Compose, y registrar la ejecución de CI sobre el commit integrado. El cierre, la reapertura y las revisiones de periodos quedan fuera de EDU-18 y se documentan con las historias de calificaciones y boletines.
+
 ### CP05 · Asignaciones docentes {#cp05}
 
 **Verificación parcial del frontend · 2026-12-16.** En `educentral-platform`, rama `feat/EDU-20-teacher-assignments`, commit `167a744`, pasaron `tsc --noEmit`, ESLint, Vitest (34 pruebas), Prettier y el build de Vite. Las pruebas añadidas validan filtros, esquemas de fechas/identificadores, métodos y rutas CRUD según OpenAPI, cookies/CSRF y presentación segura de errores 403/404. La interfaz incluye lista paginada, filtros por grupo/materia/fecha, alta, detalle, cambio de vigencia y desactivación confirmada.
