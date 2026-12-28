@@ -55,6 +55,18 @@ uv run --project backend graphify def health
 - Consultas verificadas: `query` resolvió el flujo frontend → `fetchHealth()` → `/api/v1/health` → `check_database()`; `def health` devolvió `backend/src/educentral/api/routes/health.py:27`.
 - El reporte incluye frescura por commit (`ddf1848c`): si el `HEAD` avanza, el grafo se regenera.
 
+## Actualización del 24/12/2026 · EDU-15 {#actualizacion-edu-15}
+
+- **1 249 nodos · 2 990 aristas · 75 comunidades**, 94 % `EXTRACTED`, costo de tokens **0**.
+- Regenerado con `make graph` sobre `feat/EDU-15-institution-settings`; incorpora el módulo `frontend/src/features/organization` (pantalla, formularios, diálogos, contrato API y pruebas) y los accesos institucionales en navegación, inicio y login.
+- Solo se versionan `graph.json`, `GRAPH_REPORT.md`, `graph.html` y `manifest.json`; la caché `graphify-out/cache/` y los archivos ocultos siguen fuera de Git.
+
+## Actualización del 25/12/2026 · integración backend EDU-15 {#actualizacion-2026-12-25}
+
+- **1 434 nodos · 3 558 aristas · 80 comunidades**, 93 % `EXTRACTED`, costo de tokens **0**.
+- Regenerado con `make graph` tras integrar `origin/main` en `feat/EDU-15-organization-api` (PR #34); el grafo incorpora las rutas, esquemas, repositorio, servicio y pruebas de institución, logo, sedes y jornadas junto con la pantalla frontend ya fusionada en el PR #33.
+- La caché local y los archivos ocultos de `graphify-out/` permanecen fuera de Git; solo se versionan `graph.json`, `GRAPH_REPORT.md`, `graph.html` y `manifest.json`.
+
 ## Reglas de mantenimiento
 
 1. Después de modificar código, ejecuta `make graph` y commitea `graphify-out/graph.json`, `GRAPH_REPORT.md`, `graph.html` y `manifest.json` **junto con el cambio** (PR verde incluye grafo al día).
