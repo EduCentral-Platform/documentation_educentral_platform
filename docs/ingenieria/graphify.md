@@ -67,6 +67,12 @@ uv run --project backend graphify def health
 - Regenerado con `make graph` tras integrar `origin/main` en `feat/EDU-15-organization-api` (PR #34); el grafo incorpora las rutas, esquemas, repositorio, servicio y pruebas de institución, logo, sedes y jornadas junto con la pantalla frontend ya fusionada en el PR #33.
 - La caché local y los archivos ocultos de `graphify-out/` permanecen fuera de Git; solo se versionan `graph.json`, `GRAPH_REPORT.md`, `graph.html` y `manifest.json`.
 
+## Actualización del 28/12/2026 · EDU-18 {#actualizacion-edu-18}
+
+- **1 692 nodos · 4 541 aristas · 84 comunidades**, 91 % `EXTRACTED`, costo de tokens **0**.
+- Regenerado con `make graph` sobre `feat/EDU-18-academic-configuration`; incorpora los modelos, esquemas, repositorio, servicio, rutas y pruebas de configuración académica, la migración `0006_edu18`, la pantalla frontend de catálogos y la invalidación de catálogos de asignaciones.
+- La caché local y los archivos ocultos de `graphify-out/` permanecen fuera de Git; solo se versionan `graph.json`, `GRAPH_REPORT.md`, `graph.html` y `manifest.json`.
+
 ## Reglas de mantenimiento
 
 1. Después de modificar código, ejecuta `make graph` y commitea `graphify-out/graph.json`, `GRAPH_REPORT.md`, `graph.html` y `manifest.json` **junto con el cambio** (PR verde incluye grafo al día).
